@@ -1,0 +1,17 @@
+{
+  "version": "3.0",
+  "questType": "mobile",
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "foundation": {
+    "origin": "adopt",
+    "status": "in-progress",
+    "steps": {
+      "herald": { "status": "done", "checkpoint": "approved" },
+      "loremaster": { "status": "pending", "checkpoint": "pending" },
+      "artificer": { "status": "pending", "checkpoint": "pending" },
+      "warden": { "status": "pending", "checkpoint": "pending" }
+    }
+  },
+  "features": [],
+  "deploys": []
+}

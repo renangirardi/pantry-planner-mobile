@@ -24,3 +24,6 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
+- [Record defects of adopted behavior as planned fixes](2026-12-22-adopted-defects-in-backlog.md)
+  — Product/Ideation — Pantry Planner, 2026-12-22
+

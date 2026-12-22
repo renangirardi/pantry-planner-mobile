@@ -2,7 +2,7 @@
 
 Candidate features for this Quest, in loose one-to-two-sentence
 form — not full specifications. Written by Herald in Vision Mode
-during `/quest-embark`, and added to by Herald in Feature Brief
+during `/quest-adopt`, and added to by Herald in Feature Brief
 Mode whenever `/quest-forge <feature>` forges a feature that
 wasn't already listed here. See the Product/Ideation Guild,
 "Feature backlog format," for the full rule this file follows.
@@ -12,7 +12,66 @@ Each entry: one to two sentences, tagged with a status.
 - **Status values**: `planned` (not yet forged) | `in-progress`
   (a `/quest-forge` invocation is under way) | `done`
   (implemented, tested, and reviewed).
+- **`(pre-existing)`**: the capability was in the code at adoption. It has no
+  Feature Brief and no tests from this Quest.
 
 ## Entries
 
-(none yet — populated by `/quest-embark`)
+### Fixes: data loss
+
+Found by reading the code, not yet reproduced in the running app.
+
+- **fix-backup-categories** — `planned`. Export and import leave out categories, so custom ones
+  are lost when moving to another device (`services/backup-service.ts`).
+- **fix-reseed-overwrite** — `planned`. When the item list is empty at launch, the starter data
+  overwrites the user's own categories (`services/seed.ts`).
+- **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
+  closing it, saves an outdated list and drops check-offs
+  (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
+
+### Fixes: wrong behavior
+
+- **fix-finish-list** — `planned`. "Finish" in shopping mode does not record the list as finished
+  when some items are unchecked (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-duplicate-checks** — `planned`. Duplicating a list also copies its checked items, so the
+  copy does not start fresh (`components/ShoppingListList/index.tsx`).
+- **fix-brand-search** — `planned`. Pantry search offers to search by brand but only matches the
+  item name (`services/item-service.ts`).
+- **fix-aisle-order** — `planned`. Aisle numbers accept any text, but values such as "A1" count
+  as zero in shopping mode, so those aisles are not ordered (`utils/shopping-helpers.ts`).
+- **fix-removed-item-checks** — `planned`. Removing a checked item from a list keeps its check, so
+  progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
+- **fix-deleted-item-refs** — `planned`. An item deleted from the pantry stays counted in existing
+  lists but is not shown, so those lists can never be completed (`services/item-service.ts`).
+
+### New features
+
+- **pantry-stock** — `planned`. Record how much of each item is at home, which the README already
+  promises but the app does not do.
+- **expiry-dates** — `planned`. Record when items at home expire.
+- **localization** — `planned`. Offer the whole interface in Portuguese and English. Includes the
+  stray "Aisles (Corredores)" label and deciding what to do with the unused files in `data/`.
+- **shared-lists** — `planned`. Let invited people see and use the same shopping list, with an
+  account only for those who share; needs a server and user identity, which do not exist yet.
+- **play-store-release** — `planned`. Prepare the store listing, policies and production build
+  for publication. Depends on **shared-lists**, which must be done first.
+
+### Existing capabilities
+
+- **pantry-items** — `done` (pre-existing). Create, edit, delete and search items with brand,
+  category, and an aisle for each market.
+- **markets** — `done` (pre-existing). Create, edit, delete and search markets with their aisles.
+- **categories** — `done` (pre-existing). Create, edit, delete and search item categories.
+- **shopping-lists** — `done` (pre-existing). Create, edit, delete, search and duplicate lists,
+  with an optional market and free-text quantities.
+- **shopping-mode** — `done` (pre-existing). Follow a list grouped by aisle, or by category when
+  no market is set, checking items off and adding forgotten ones.
+- **continue-or-repeat-list** — `done` (pre-existing). Resume a list in progress, or restart a
+  completed one.
+- **inline-creation** — `done` (pre-existing). Create a category, market or item without leaving
+  the form being filled in.
+- **backup-restore** — `done` (pre-existing). Save or share the data as a JSON file, and restore
+  it from one.
+- **hint-banners** — `done` (pre-existing). Show dismissible hints on the screens, which can be
+  brought back from Settings.
+- **starter-data** — `done` (pre-existing). Fill an empty app with default categories and items.
