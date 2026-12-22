@@ -14,8 +14,7 @@
 - Expo Router 6: every file in `app/` is a route. Entry: `expo-router/entry`.
 - NativeWind 4 with Tailwind CSS 3, styled through `className`.
 - Package manager: npm, with `package-lock.json`.
-- `nativewind` is declared as `latest`; the lock file holds 4.2.2. Pin it
-  before any change that reinstalls without the lock.
+- `nativewind` is pinned to 4.2.2.
 - `npm start` starts the development server. `npm run android` also opens it
   on Android.
 - There is no server code.

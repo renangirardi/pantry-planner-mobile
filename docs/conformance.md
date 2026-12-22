@@ -77,15 +77,15 @@ the entry is not in `docs/feature-backlog.md` yet.
 Decided by the developer at the Checkpoint of 2026-12-22.
 
 13. `npm audit` on the lock of `8bf88b7`: 22 high, 3 critical. With the test
-    and boundary tools: 27 high, 3 critical. CI step 9 fails. A trial of
-    `npm audit fix` (no `--force`) on a copy left 24 high, 0 critical; the
-    rest ask for Expo SDK 58. Fix now: run `npm audit fix`. The job stays
-    red, and Build does not run, until the SDK upgrade (new entry
-    **upgrade-expo-sdk**) or an accepted, recorded exception.
+    and boundary tools: 27 high, 3 critical. Done on 2026-12-22: `npm audit
+    fix` (no `--force`), holding `@react-navigation/core`, its `routers` and
+    `react-is`, because the fix moved core to a release one day old. Left: 25
+    high, 0 critical. CI step 9 stays red, and Build does not run, until the
+    SDK upgrade (**upgrade-expo-sdk**).
 14. Thresholds start at 0, the measured value, and only rise.
 15. The Guild asks for scripts that require a test per `/lib` file and per
     component with logic; every file would fail today.
-16. `package.json` declares `latest`; the lock holds 4.2.2. Pin `4.2.2`.
+16. Done on 2026-12-22: `package.json` pins `nativewind` to `4.2.2`.
 17. Work is committed to `main`, which has no protection. The repository is
     public, so protection is available. Otherwise record the direct commits
     in `docs/architecture.md`: a red CI then blocks nothing.
