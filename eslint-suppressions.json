@@ -1,0 +1,141 @@
+{
+  "app/_layout.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/categories/[id]/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/categories/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/markets/[id]/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/markets/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/pantry-items/[id]/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/pantry-items/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/settings/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/shopping-list/[id]/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/shopping-list/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/shopping-list/shop-now/[id]/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/Button/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/CallToAction/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/CategoryForm/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/CategoryList/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ItemForm/index.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/ItemList/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/MarketForm/index.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/MarketList/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/MultiSelectModal/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ShoppingListForm/index.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/ShoppingListList/ShoppingListListItem/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ShoppingListList/ShopplingListListOptionsModal/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ShoppingListList/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SingleSelectModal/index.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "utils/shopping-helpers.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  }
+}

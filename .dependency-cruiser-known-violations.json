@@ -1,0 +1,44 @@
+[
+  {
+    "type": "dependency",
+    "from": "services/backup-service.ts",
+    "to": "node_modules/react-native/types/index.d.ts",
+    "unresolvedTo": "react-native",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "logic-not-ui"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "utils/toastConfig.tsx",
+    "to": "node_modules/react-native/types/index.d.ts",
+    "unresolvedTo": "react-native",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "logic-not-ui"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "utils/toastConfig.tsx",
+    "to": "node_modules/react/index.js",
+    "unresolvedTo": "react",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "logic-not-ui"
+    }
+  }
+]

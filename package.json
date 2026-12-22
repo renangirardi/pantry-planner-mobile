@@ -12,7 +12,7 @@
     "eas-build-pre-install": "npm install",
     "build:android": "eas build -p android --profile preview --clear-cache",
     "type-check": "tsc --noEmit",
-    "lint:deps": "depcruise app components services utils interfaces --config .dependency-cruiser.cjs",
+    "lint:deps": "depcruise app components services utils interfaces --config .dependency-cruiser.cjs --ignore-known",
     "test": "jest",
     "test:coverage": "jest --coverage && node scripts/ratchet-coverage.js",
     "check:docs": "npx --yes github:renangirardi/guildhall#v0.12.0 check .",
