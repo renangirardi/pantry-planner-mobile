@@ -70,8 +70,9 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 ### Technical work
 
-- **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58, which clears the 25 high audit findings
-  that keep CI red and block `/quest-ship`.
+- **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58 and clear the high audit findings that
+  keep CI red and block `/quest-ship`. The upgrade alone leaves 16 (`plist`, `parse5`), which also
+  need npm `overrides` (untested) or upstream fixes.
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**.
 - **tidy-utils** — `planned`. Split `utils/` by responsibility, keep one `AREA_THEMES`, and remove

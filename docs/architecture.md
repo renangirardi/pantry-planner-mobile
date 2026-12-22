@@ -116,8 +116,9 @@ modal would hide the app's one (README). A nested form calls `onSuccess`
 instead of navigating.
 
 ### Screens refresh by reading again
-There is no shared state library. A screen reloads from `services/` when it
-gains focus. After saving, a form navigates with a `status` parameter.
+There is no shared state library. A list screen or shopping mode reloads from
+`services/` when it gains focus; edit screens do not
+(**fix-stale-edit-forms**). After saving, a form navigates with a `status` parameter.
 Reason not recorded.
 
 ### Logic that lives in the UI
@@ -157,8 +158,8 @@ ask for login only from people who share. What it will strain:
 7. **No owner.** No record says who it belongs to.
 8. **No schema version.** Stored data can't be upgraded safely, and two
    app versions sharing a list can't tell their formats apart.
-9. **Direct service calls.** Screens call `services/` directly and reload
-   on focus, so a change arriving from sync would not appear by itself.
+9. **Direct service calls.** Screens call `services/` directly and, except
+   for edit screens, reload on focus, so a change arriving from sync would not appear by itself.
    The good side: storage is behind `services/`, so the engine can change
    without rewriting the screens, except for the backup, which reads the
    keys itself.

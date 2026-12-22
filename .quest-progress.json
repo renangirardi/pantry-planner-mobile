@@ -1,15 +1,16 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-22T00:00:00Z",
+  "updatedAt": "2026-12-22T21:33:53Z",
   "foundation": {
     "origin": "adopt",
-    "status": "in-progress",
+    "status": "done",
+    "completedAt": "2026-12-22T21:33:53Z",
     "steps": {
       "herald": { "status": "done", "checkpoint": "approved" },
       "loremaster": { "status": "done", "checkpoint": "approved" },
       "artificer": { "status": "done", "checkpoint": "approved" },
-      "warden": { "status": "in-progress", "checkpoint": "pending" }
+      "warden": { "status": "done", "checkpoint": "approved" }
     }
   },
   "features": [],

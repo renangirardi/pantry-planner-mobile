@@ -100,7 +100,8 @@ Decided by the developer at the Checkpoint of 2026-12-22.
     fix` (no `--force`), holding `@react-navigation/core`, its `routers` and
     `react-is`, because the fix moved core to a release one day old, left 25
     high, 0 critical. The developer chose to defer them to
-    **upgrade-expo-sdk**: until then CI step 9 is red, Build does not run,
+    **upgrade-expo-sdk**, knowing that SDK 58 alone leaves 16 (`plist`,
+    `parse5`). Until all are cleared, CI step 9 is red, Build does not run
     and `/quest-ship` is blocked.
 14. Thresholds start at 0, the measured value, and only rise.
 15. The Guild asks for scripts that require a test per `/lib` file and per

@@ -8,7 +8,7 @@ Requirements: [Quest Brief](docs/quest-brief.md).
 
 - **Item Catalog:** Record items with brand, category, and their location (market and aisle) in each market. Tracking what you have at home is not done yet; it is planned as **pantry-stock** in the [backlog](docs/feature-backlog.md).
 - **Dynamic Shopping Lists:** Create, edit, duplicate, and reuse shopping lists. Items are automatically grouped and sorted by your custom market aisles or broad categories.
-- **Interactive Shopping Mode:** A step-by-step shopping experience with real-time progress tracking, inline quantity adjustments, and dynamic UI color changes based on completion status.
+- **Interactive Shopping Mode:** A step-by-step shopping experience with real-time progress tracking, quantity adjustments in the "Add" window, and dynamic UI color changes based on completion status.
 - **Contextual Shortcuts (On-the-fly Creation):** Add new categories, markets, or items without breaking your workflow using nested, context-aware native modals.
 - **Data Portability (Backup & Restore):** Export markets, items and shopping lists as a JSON file, to save locally or share via cloud or messaging apps, and import it back. Categories are not in the backup yet.
 - **Smart Tutorial System:** Unobtrusive, dismissible hint banners on every screen to guide users, which can be globally reset from the Settings menu.

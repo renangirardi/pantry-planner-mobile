@@ -9,8 +9,8 @@ Baseline: WCAG AA, as the UX/Frontend Guild defines it (`guilds/ux-frontend.md`)
 As of 2026-12-22, from reading the code; nothing was measured on a device.
 
 - **No accessibility properties.** No file in `app/` or `components/` sets one, so icon-only
-  buttons have no name, inputs are not linked to their labels, and checked, disabled or busy
-  states are not announced.
+  buttons have no name, inputs are not linked to their labels, and checked or busy states
+  are not announced. React Native announces disabled buttons by itself.
 - **Contrast below 4.5:1**, computed from the Tailwind default colors:
 
   | Text on background | Ratio |

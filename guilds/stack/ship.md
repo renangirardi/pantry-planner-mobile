@@ -48,7 +48,8 @@ EAS uses `.easignore` **instead of** every `.gitignore`: it is a copy of
   committed file. `EXPO_PUBLIC_*` values are public.
 
 ## Logs, metrics and alerts
-None. Errors go to `console.error` and are seen only during development. No
+None. Errors go to `console.error`, and four to `console.log` (settings and
+category edit screens), so they are seen only during development. No
 crash reporting or analytics is installed.
 
 ## Rollback
