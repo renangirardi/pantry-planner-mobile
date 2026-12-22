@@ -8,7 +8,7 @@
     "steps": {
       "herald": { "status": "done", "checkpoint": "approved" },
       "loremaster": { "status": "done", "checkpoint": "approved" },
-      "artificer": { "status": "pending", "checkpoint": "pending" },
+      "artificer": { "status": "done", "checkpoint": "approved" },
       "warden": { "status": "pending", "checkpoint": "pending" }
     }
   },

@@ -1,0 +1,13 @@
+# Generated output
+coverage/
+dist/
+.expo/
+
+# Written by guildhall and the quest skills
+.claude/quest-manifest.json
+.guildhall-lock.json
+.quest-progress.json
+
+# Violation baselines, written by ESLint and dependency-cruiser
+eslint-suppressions.json
+.dependency-cruiser-known-violations.json

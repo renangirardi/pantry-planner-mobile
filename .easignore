@@ -1,1 +1,43 @@
-package-lock.json
+# EAS uses this file INSTEAD OF every .gitignore. It is .gitignore copied below:
+# change both together, or git-ignored files are uploaded to the build server.
+
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+data/mock-data.json
+data/pt-br-data.json
+data/en-us-data.json
+data/renan-data.json
+
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+
+
+ios
+android
+
+# macOS
+.DS_Store
+
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
+
+# Coverage report
+coverage/
+
+# Environment files (names only live in .env.example)
+.env.*
+!.env.example

@@ -1,29 +1,29 @@
 # Stack profile — Ship
 
-> Written at adoption, 2026-12-22. The project has no CI and has not been
-> published. Artificer replaces each "missing" when it adds the tooling.
+> Written at adoption, 2026-12-22. The project has not been published.
 
 ## CI commands
-No CI workflow exists. By the step numbers of the Ops/Infra Guild:
+`.github/workflows/ci.yml`, on pull requests and pushes to `main`, Node 22.
+By the step numbers of the Ops/Infra Guild:
 
-| Step | Command today |
+| Step | Command |
 |---|---|
-| 1. Branch name | missing |
-| 2. Commit messages | missing |
-| 3. Install | `npm ci` (lock file present; not run at adoption) |
-| 4. Lint | `npx eslint "**/*.{js,jsx,ts,tsx}"`; boundary check missing |
+| 1. Branch name | `grep` in the workflow, pull requests only |
+| 2. Commit messages | `node scripts/check-commit-message.js <file>` |
+| 3. Install | `npm ci` |
+| 4. Lint | `npx eslint "**/*.{js,jsx,ts,tsx}"`, `npm run lint:deps`, `npm run check:docs` |
 | 5. Format | `npx prettier -c "**/*.{js,jsx,ts,tsx,json}"` |
-| 6. Type check | `npx tsc --noEmit` |
-| 7. Tests with coverage | missing |
-| 8. Secret scan | missing |
-| 9. Dependency audit | `npm audit` (to confirm; not run at adoption) |
-| 10. Build | `npx expo export --platform android` |
+| 6. Type check | `npm run type-check` |
+| 7. Tests with coverage | `npm run test:coverage` |
+| 8. Secret scan | `gitleaks/gitleaks-action` |
+| 9. Dependency audit | `npm audit --audit-level=high` |
+| 10. Build | `npm run export:android` |
 | 11. Accessibility audit | no tool for a native app; see `ui.md` |
 
-Step 4 also needs the Guild's markdown check, which `guildhall` prints.
-Step 5 fails today on two files written by guildhall:
-`.claude/quest-manifest.json` and `.guildhall-lock.json`.
-Step 10 builds the JavaScript bundle only, not an installable app.
+Steps 4 and 5 locally: `npm run lint` covers ESLint and Prettier.
+`check:docs` pins guildhall to the `cliVersion` of `.guildhall-lock.json`;
+update it with the lock. Step 10 builds the JavaScript bundle only, not an
+installable app. `.github/dependabot.yml` covers npm and the actions.
 
 ## Host
 EAS Build, configured in `eas.json`. The version number is kept by EAS
@@ -37,17 +37,13 @@ EAS Build, configured in `eas.json`. The version number is kept by EAS
   signing, store listing, privacy policy, review and release. These belong
   to **play-store-release**.
 
-`.easignore` lists only `package-lock.json`, with two effects to confirm in
-the EAS documentation before the next build:
-- builds install without the lock file, so versions can change between
-  builds, `nativewind` (`latest`) first;
-- EAS uses `.easignore` in place of `.gitignore`, so git-ignored files such
-  as `.env` may be uploaded to the build server.
+EAS uses `.easignore` **instead of** every `.gitignore`: it is a copy of
+`.gitignore`, so change both together. The lock file is uploaded.
+`eas-build-pre-install` still runs `npm install` before the EAS install.
 
 ## Environment variables
-- The code reads none. A git-ignored `.env` exists on the developer's
-  machine; what uses it is not known.
-- `.env.example`: missing.
+- The code reads none. The git-ignored `.env` holds a local ngrok token.
+- `.env.example` lists the names.
 - Build-time values go in EAS environment variables (to confirm), never in a
   committed file. `EXPO_PUBLIC_*` values are public.
 

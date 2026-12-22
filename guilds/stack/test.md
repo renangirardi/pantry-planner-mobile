@@ -1,33 +1,34 @@
 # Stack profile — Test
 
-> Written at adoption, 2026-12-22. The project has no test runner, no tests
-> and no `test` script. Artificer replaces each "missing" with the real
-> setup when it adds the tooling.
+> Written at adoption, 2026-12-22, with the tooling. The project has no
+> tests yet, so the suite and CI step 7 fail until the first one exists.
+> Never add `--passWithNoTests`.
 
 ## Running the suite
-- Quiet command: missing.
-- Coverage command: missing.
-- Expected-failure marker (Guilds write `it.fails`): depends on the runner.
-
-What can be checked today: `npx tsc --noEmit` and `npm run lint`.
+- Quiet command: `npm test -- --silent`.
+- Coverage command: `npm run test:coverage`.
+- Expected-failure marker (Guilds write `it.fails`): `it.failing`.
+- Every local command CI blocks on: `npm run check:ci` (it stops at the
+  first failure; secret scan, branch and commit checks are not in it).
 
 ## Tools
-None installed. Proposed for the Checkpoint, versions to confirm against
-Expo SDK 54:
-- Runner: `jest` with `jest-expo` (to confirm), Expo's own preset, so React
-  Native modules load without custom setup.
-- Components: `@testing-library/react-native` (to confirm).
+- Runner: `jest` 29 with the `jest-expo` 54 preset, in `jest.config.js`.
+- Components: `@testing-library/react-native` 13, with
+  `react-test-renderer` at exactly the version of `react`.
 
 ## Setup
-Missing. Whatever runner is chosen has to:
-- resolve imports from the project root (`services/item-service`) from the
-  one source they have, `baseUrl` in `tsconfig.json`;
-- replace AsyncStorage with a fake that is emptied between tests;
-- replace the native modules for files, sharing, the file picker and UUIDs.
+- Imports from the project root resolve through `modulePaths`.
+- `jest.setup.js` replaces AsyncStorage with its official fake;
+  `jest.setup-after-env.js` empties it before each test.
+- `jest-expo` stubs the native side of Expo modules. A test that depends on
+  what files, sharing, the file picker or UUIDs return declares its own
+  `jest.mock`.
 
 ## Coverage
-Not measured. The Guild's 80% floor for `/lib` applies here to `utils/`
-(except `toastConfig.tsx`) and `services/`. There is no code to exempt.
+The Guild's 80% floor for `/lib` applies to `utils/` (except
+`toastConfig.tsx`) and `services/`. Thresholds are in
+`coverage-thresholds.json`, 0 at adoption. `scripts/ratchet-coverage.js`
+raises them after a coverage run; commit the change. Never lower them.
 
 ## Layers
 - `utils/` — pure unit tests. Start with `groupItemsForShopping`, which
@@ -35,6 +36,7 @@ Not measured. The Guild's 80% floor for `/lib` applies here to `utils/`
 - `services/` — tests against the fake storage, failed reads included.
 - `components/` and `app/` — behavior tests for anything with state or a
   handler: look for `useState`, `useFocusEffect` or an `on*` prop.
-- Tests sit next to their source: `shopping-helpers.test.ts`. Under `app/`,
-  first confirm that Expo Router does not treat a test file as a route.
+- Tests sit next to their source: `shopping-helpers.test.ts`, under `app/`
+  too: `metro.config.js` keeps `*.test.*` and `*.spec.*` out of the bundle,
+  which Expo Router would otherwise turn into routes.
 - Device tests: no tool. Real behavior is checked by hand on Android.

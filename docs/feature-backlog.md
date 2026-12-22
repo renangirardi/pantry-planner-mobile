@@ -49,6 +49,8 @@ Found by reading the code, not yet reproduced in the running app.
   not scan `utils/` (`utils/toastConfig.tsx`, `tailwind.config.js`).
 - **fix-item-name-error** — `planned`. Saving an item with no name shows "handleSubmit" as the
   error title (`components/ItemForm/index.tsx`).
+- **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws if
+  the list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
 
 ### New features
 

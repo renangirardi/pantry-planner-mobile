@@ -1,0 +1,170 @@
+# Steps and order: Ops/Infra Guild, "CI/CD pipeline". Commands:
+# guilds/stack/ship.md. `npm run check:ci` runs the local ones.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # 1. Skipped on pushes to main and on Dependabot's PRs.
+  branch-name:
+    name: Branch name
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BRANCH: ${{ github.head_ref }}
+        run: echo "$BRANCH" | grep -Eq '^(feat|fix|chore|test|docs|refactor)/[a-z0-9-]+$'
+
+  # 2. Also checks the commits pushed directly to main.
+  commit-messages:
+    name: Commit messages
+    needs: branch-name
+    if: ${{ !failure() && !cancelled() && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # A new branch or a force push has no usable base: check the last commit.
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            commits=$(git rev-list --no-merges "$BASE..$HEAD")
+          else
+            commits=$HEAD
+          fi
+          for sha in $commits; do
+            [ "$(git log -1 --format=%an "$sha")" = "dependabot[bot]" ] && continue
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/message"
+            node scripts/check-commit-message.js "$RUNNER_TEMP/message"
+          done
+
+  # 3.
+  install:
+    name: Install
+    needs: commit-messages
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+  # 4 to 9.
+  lint:
+    name: Lint, boundaries and markdown size
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx eslint "**/*.{js,jsx,ts,tsx}"
+      - run: npm run lint:deps
+      - run: npm run check:docs
+
+  format:
+    name: Format
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prettier -c "**/*.{js,jsx,ts,tsx,json}"
+
+  type-check:
+    name: Type check
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type-check
+
+  test:
+    name: Tests with coverage
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+
+  secret-scan:
+    name: Secret scan
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+
+  audit:
+    name: Dependency audit
+    needs: install
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+
+  # 10. A JavaScript bundle for Android, not an installable app.
+  build:
+    name: Build
+    needs: [lint, format, type-check, test, secret-scan, audit]
+    if: >-
+      ${{ !cancelled() && needs.lint.result == 'success' && needs.format.result == 'success' &&
+      needs.type-check.result == 'success' && needs.test.result == 'success' &&
+      needs.secret-scan.result == 'success' && needs.audit.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run export:android

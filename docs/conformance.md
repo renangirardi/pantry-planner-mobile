@@ -30,6 +30,12 @@ files, both written by guildhall: `.claude/quest-manifest.json` and
 | 10 | Architecture, "Separation": no check | tooling | Loremaster | fix now |
 | 11 | Architecture, "Type checking": no CI job | tooling | Loremaster | fix now |
 | 12 | Architecture, external deps: no `mocks/` | `mocks/` | Loremaster | backlog |
+| 13 | Security, "Dependencies": audit | lock file | Artificer | fix now |
+| 14 | Testing/QA, `/lib` coverage of 80% | `utils/`, `services/` | Artificer | backlog |
+| 15 | Testing/QA, test-presence checks | tooling | Artificer | tooling |
+| 16 | Security, "Dependencies": `latest` | `nativewind` | Artificer | fix now |
+| 17 | Ops/Infra, pull requests into `main` | GitHub | Artificer | fix now |
+| 18 | Ops/Infra, preview build per PR | EAS | Artificer | tooling |
 
 ### Notes on Loremaster's rows
 Decided by the developer at the Checkpoint of 2026-12-22. "New" means
@@ -65,3 +71,21 @@ the entry is not in `docs/feature-backlog.md` yet.
 11. `strict` is on and passes, but no script or CI job runs the check.
 12. Nothing needs the future server yet, so fixtures would stand in for
     nothing. Create `mocks/` when **shared-lists** is forged.
+
+### Notes on Artificer's rows
+Decided by the developer at the Checkpoint of 2026-12-22.
+
+13. `npm audit` on the lock of `8bf88b7`: 22 high, 3 critical. With the test
+    and boundary tools: 27 high, 3 critical. CI step 9 fails. A trial of
+    `npm audit fix` (no `--force`) on a copy left 24 high, 0 critical; the
+    rest ask for Expo SDK 58. Fix now: run `npm audit fix`. The job stays
+    red, and Build does not run, until the SDK upgrade (new entry
+    **upgrade-expo-sdk**) or an accepted, recorded exception.
+14. Thresholds start at 0, the measured value, and only rise.
+15. The Guild asks for scripts that require a test per `/lib` file and per
+    component with logic; every file would fail today.
+16. `package.json` declares `latest`; the lock holds 4.2.2. Pin `4.2.2`.
+17. Work is committed to `main`, which has no protection. The repository is
+    public, so protection is available. Otherwise record the direct commits
+    in `docs/architecture.md`: a red CI then blocks nothing.
+18. APKs are built by hand. Automate with **play-store-release**.

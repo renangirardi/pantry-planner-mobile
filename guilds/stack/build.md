@@ -1,7 +1,8 @@
 # Stack profile — Build
 
 > How this Quest's stack meets the Guilds. Written at adoption, 2026-12-22,
-> from the tools the project already uses. "Missing" means not installed.
+> from the tools the project already uses; tooling added the same day.
+> "Missing" means not installed.
 
 ## Read only when needed
 - `guilds/stack/test.md` — writing or running tests.
@@ -36,9 +37,12 @@
 - `ios/` and `android/` are generated and git-ignored: never edit them.
 
 ## Module boundaries
-Tool: missing. Nothing checks circular imports or logic that imports the UI.
-Proposed for the Checkpoint: `dependency-cruiser` (to confirm), covering
-`app`, `components`, `services`, `utils` and `interfaces`.
+Tool: `dependency-cruiser`, config `.dependency-cruiser.cjs`, over `app`,
+`components`, `services`, `utils` and `interfaces`: `npm run lint:deps`.
+It fails on circular imports, unresolved imports, `components/` importing
+`app/`, and `utils/`, `services/` or `interfaces/` importing `app/`,
+`components/`, `react`, `react-native` or `expo-router`. The violations
+older than the rule are in `.dependency-cruiser-known-violations.json`.
 
 Imports start from the project root (`services/item-service`), through
 `baseUrl` in `tsconfig.json`. The `@/*` alias points to `app/*`; no import
@@ -51,8 +55,14 @@ using it was found.
   100 columns, 2 spaces, single quotes.
 - `npm run lint` checks both. `npm run format` fixes both and rewrites files.
 - `eslint-config-prettier` is installed but not used by the config.
-- No limit on file or function size is configured.
-- Type check: `npx tsc --noEmit`. There is no script for it.
+- Limits, in `eslint.config.js`: 300 lines a file, 50 a function, blank lines
+  and comments not counted; test files are exempt from the function limit.
+  Older violations are in `eslint-suppressions.json`
+  (`guilds/code-style/violation-baseline.md`).
+- Type check: `npm run type-check` (`tsc --noEmit`).
+- Git hooks are in `.githooks/`, set by `npm install` (`prepare`):
+  `commit-msg` runs `scripts/check-commit-message.js`, `pre-push` runs
+  `npm test`.
 
 ## Naming
 - Components: a `PascalCase` folder with an `index.tsx`. A part used by one

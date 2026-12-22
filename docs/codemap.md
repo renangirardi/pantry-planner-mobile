@@ -40,6 +40,12 @@
 - `app/shopping-list/shop-now/[id]/index.tsx` — follow a list at the market
 - `app/settings/index.tsx` — backup, restore, tutorials
 
+## Tooling
+- `scripts/` — commit message check, hook installer, coverage ratchet
+- `.githooks/` — `commit-msg`, `pre-push`
+- `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
+- `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
+
 ## External boundaries
 - `services/storage.ts` — AsyncStorage, all user records
 - `services/tutorial-service.ts` — AsyncStorage, dismissed help messages

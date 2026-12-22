@@ -100,8 +100,8 @@ Deleting a record leaves the ids that point to it:
 - **`app/`** — screens, one folder per area.
 
 Imports go one way: `app/` → `components/` → `services/` and `utils/` →
-`interfaces/`. No circular import was found by reading them; no tool
-checks it.
+`interfaces/`. `npm run lint:deps` checks this and
+circular imports; known exceptions are in its baseline.
 
 ### Forms inside forms
 `ShoppingListForm` can open `MarketForm` and `ItemForm`; `ItemForm` can

@@ -31,3 +31,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [`mocks/` waits for the first feature that uses it](2026-12-22-mocks-wait-for-first-use.md)
   — Architecture — Pantry Planner, 2026-12-22
 
+- [Audit findings at adoption are a deviation row](2026-12-22-audit-findings-at-adoption.md)
+  — Security — Pantry Planner, 2026-12-22
