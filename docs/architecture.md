@@ -50,7 +50,8 @@ How it behaves:
 - **No schema version** is stored, in the data or in the backup file.
 - **A failed read returns an empty array** (`getStorageData`), so callers
   can't tell "no data" from "could not read".
-- **Nothing checks a record's shape** on read, on write or on import.
+- **Nothing checks a record's shape** on read or on write. Import does
+  (`utils/backup-validation.ts`).
 
 ### Starter data
 At launch, `services/seed.ts` writes `data/default-data.json` when the item

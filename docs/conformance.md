@@ -48,9 +48,10 @@ the entry is not in `docs/feature-backlog.md` yet.
 2. A failed read returns an empty list, so the next save replaces the
    user's records with only the new one. Records are never checked either.
    New entry **fix-storage-read-failure** (data loss).
-3. Import only checks that three fields exist. Input validation can never be
-   in the baseline, so it is fixed now, with a failing test first. It
-   needs the test runner. Alternative: do it in **fix-backup-categories**.
+3. Import only checked that three fields exist. Done on 2026-12-22:
+   `utils/backup-validation.ts` checks every record before anything is
+   written; tests in `services/backup-service.test.ts` and
+   `utils/backup-validation.test.ts`.
 4. The backup has no `schemaVersion`, and import writes three keys one by
    one, so a failure leaves a mix of old and new data. Do it with
    **fix-backup-categories**, which already changes the format.

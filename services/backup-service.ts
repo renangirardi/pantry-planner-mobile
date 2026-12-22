@@ -3,6 +3,7 @@ import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
+import { assertValidBackup } from 'utils/backup-validation';
 import { STORAGE_KEYS } from './storage';
 
 async function getBackupDataString() {
@@ -87,9 +88,7 @@ export async function importDataFromFile() {
     const fileContent = await file.text();
     const backupData = JSON.parse(fileContent);
 
-    if (!backupData.markets || !backupData.items || !backupData.shoppingLists) {
-      throw new Error('Invalid backup file format');
-    }
+    assertValidBackup(backupData);
 
     await AsyncStorage.setItem(STORAGE_KEYS.MARKETS, JSON.stringify(backupData.markets));
     await AsyncStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(backupData.items));

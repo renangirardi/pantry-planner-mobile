@@ -11,8 +11,8 @@
 |---|---|---|
 | `interfaces/` | Types of the stored records | — |
 | `data/` | Starter data (only `default-data.json` is used) | — |
-| `services/` | Device data access, one file per record type | interfaces, data |
-| `utils/` | Mixed helpers: aisle grouping, area colors, toast layout | interfaces |
+| `services/` | Device data access, one file per record | interfaces, data, utils |
+| `utils/` | Mixed helpers: aisle grouping, backup check, colors, toast layout | interfaces |
 | `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
 | `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
 | `components/{BackButton,CallToAction,ExportButton}/` | ui: action buttons | — |
