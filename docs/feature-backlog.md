@@ -43,6 +43,12 @@ Found by reading the code, not yet reproduced in the running app.
   progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
 - **fix-deleted-item-refs** — `planned`. An item deleted from the pantry stays counted in existing
   lists but is not shown, so those lists can never be completed (`services/item-service.ts`).
+- **fix-modal-back-button** — `planned`. Android's back button probably does nothing in open
+  dialogs: no native modal sets `onRequestClose` (`components/Modal/` and four others).
+- **fix-toast-width** — `planned`. The toast width is probably not applied, because Tailwind does
+  not scan `utils/` (`utils/toastConfig.tsx`, `tailwind.config.js`).
+- **fix-item-name-error** — `planned`. Saving an item with no name shows "handleSubmit" as the
+  error title (`components/ItemForm/index.tsx`).
 
 ### New features
 
