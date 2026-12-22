@@ -25,9 +25,9 @@ The lock's `stack` is `custom`. The developer keeps the current stack
 (Quest Brief, "Constraints"), so its profile describes what is installed.
 
 Installed but imported nowhere in `app/`, `components/`, `services/` or
-`utils/`: `expo-secure-store` (also a plugin in `app.json`),
-`expo-constants` and `expo-linking`. Some may be needed by Expo Router;
-check before removing any.
+`utils/`: `expo-constants` and `expo-linking`, which `expo-router` requires
+as peer dependencies, and `expo-secure-store` (also a plugin in `app.json`),
+which is unused (`docs/conformance.md`, row 25).
 
 ## Persistence
 A database engine is not used. All records are in AsyncStorage, a plain
@@ -93,16 +93,20 @@ Deleting a record leaves the ids that point to it:
 - **`interfaces/`** — record types only.
 - **`services/`** — the only code that touches device storage or files.
   Results come back sorted, so every screen shows the same order (README).
-- **`utils/`** — three unrelated helpers: `shopping-helpers.ts` (the aisle
-  grouping, pure logic), `area-themes.ts` (colors per area) and
-  `toastConfig.tsx` (toast layout, which is UI).
+- **`utils/`** — four unrelated helpers: `shopping-helpers.ts` (the aisle
+  grouping) and `backup-validation.ts` (backup file check), both pure logic,
+  `area-themes.ts` (colors per area) and `toastConfig.tsx` (toast layout,
+  which is UI).
 - **`components/`** — reusable UI, one folder per component. Split so files
   keep one responsibility and re-render less (README).
 - **`app/`** — screens, one folder per area.
 
 Imports go one way: `app/` → `components/` → `services/` and `utils/` →
-`interfaces/`. `npm run lint:deps` checks this and
-circular imports; known exceptions are in its baseline.
+`interfaces/`. `npm run lint:deps` checks only part of this: no circular or
+unresolved import, nothing in `components/` importing `app/`, and nothing in
+`services/`, `utils/` or `interfaces/` importing UI code. It does not stop
+`utils/` or `interfaces/` importing `services/`. Known exceptions are in its
+baseline.
 
 ### Forms inside forms
 `ShoppingListForm` can open `MarketForm` and `ItemForm`; `ItemForm` can

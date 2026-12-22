@@ -3,8 +3,12 @@ coverage/
 dist/
 .expo/
 
+# Guild files and approved documents
+guilds/
+.claude/
+*.md
+
 # Written by guildhall and the quest skills
-.claude/quest-manifest.json
 .guildhall-lock.json
 .quest-progress.json
 

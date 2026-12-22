@@ -53,7 +53,8 @@ using it was found.
 - Prettier 3 with `prettier-plugin-tailwindcss`, in `prettier.config.js`:
   100 columns, 2 spaces, single quotes.
 - `npm run lint` checks both. `npm run format` fixes both and rewrites files.
-- `eslint-config-prettier` is installed but not used by the config.
+- `eslint-config-prettier` turns off preset rules that would format.
+- `.prettierignore` leaves out `guilds/`, `.claude/`, `*.md` and generated files.
 - Limits, in `eslint.config.js`: 300 lines a file, 50 a function, blank lines
   and comments not counted; test files are exempt from the function limit.
   Older violations are in `eslint-suppressions.json`

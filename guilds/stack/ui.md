@@ -17,8 +17,8 @@ The system font of the device. No custom font is loaded.
 ## Accessibility tools
 - Lint rules for React Native accessibility: missing.
 - Automated audit score: no tool for a native app, so CI step 11 does not
-  apply. That leaves the component tests, once a runner exists, and a check
-  by hand.
+  apply. That leaves component tests (none yet) and a check by hand.
+- Findings and checks: `docs/accessibility.md`.
 - By hand on Android: TalkBack, plus the largest system font size.
 
 ## Native controls and the UX/Frontend Guild

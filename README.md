@@ -1,16 +1,18 @@
 # 🛒 Pantry Planner Mobile
 
-A modern, highly modular React Native mobile application designed to simplify household grocery management. Pantry Planner helps users track their pantry inventory, organize items by specific markets and aisles, and manage dynamic shopping lists with a focus on a seamless user experience.
+A modern, highly modular React Native mobile application designed to simplify household grocery management. Pantry Planner helps users organize items by specific markets and aisles, and manage shopping lists that follow the order of the aisles.
+
+Requirements: [Quest Brief](docs/quest-brief.md).
 
 ## ✨ Key Features
 
-- **Smart Inventory Management:** Track what you have at home, including brand details, categories, and exact physical locations (Market and Aisle numbers).
+- **Item Catalog:** Record items with brand, category, and their location (market and aisle) in each market. Tracking what you have at home is not done yet; it is planned as **pantry-stock** in the [backlog](docs/feature-backlog.md).
 - **Dynamic Shopping Lists:** Create, edit, duplicate, and reuse shopping lists. Items are automatically grouped and sorted by your custom market aisles or broad categories.
 - **Interactive Shopping Mode:** A step-by-step shopping experience with real-time progress tracking, inline quantity adjustments, and dynamic UI color changes based on completion status.
 - **Contextual Shortcuts (On-the-fly Creation):** Add new categories, markets, or items without breaking your workflow using nested, context-aware native modals.
-- **Data Portability (Backup & Restore):** Fully export your database as a JSON file to save locally or share via the cloud/messaging apps, and restore it effortlessly.
+- **Data Portability (Backup & Restore):** Export markets, items and shopping lists as a JSON file, to save locally or share via cloud or messaging apps, and import it back. Categories are not in the backup yet.
 - **Smart Tutorial System:** Unobtrusive, dismissible hint banners on every screen to guide users, which can be globally reset from the Settings menu.
-- **Custom Design System & Navigation:** Features a centralized theme configuration (`AREA_THEMES`) that dynamically alters component colors based on the app's current context, paired with a custom-built Drawer Navigation.
+- **Custom Design System & Navigation:** Features a theme configuration (`AREA_THEMES`) that dynamically alters component colors based on the app's current context, paired with a custom-built Drawer Navigation.
 - **Offline-First:** Fully persistent local data storage, ensuring the app works flawlessly and lightning-fast without an internet connection.
 
 ## 🛠 Tech Stack
@@ -30,23 +32,70 @@ A modern, highly modular React Native mobile application designed to simplify ho
 As a Mid-Level Front-End Developer, I prioritized maintainability, clean code, scalability, and UX in this project:
 
 - **Component Separation:** Heavy screens and complex Modals were decoupled into independent, reusable functional components (e.g., `MultiSelectModal`, `ItemLocationCard`) to prevent unnecessary re-renders and keep files focused on a single responsibility.
-- **Centralized Styling Logic:** Instead of hardcoding Tailwind classes across multiple screens, the app uses unified UI components (`<Button />`, `<MessageBar />`) that consume a centralized `AREA_THEMES` constant. This ensures visual consistency and makes global design changes effortless.
+- **Centralized Styling Logic:** Instead of hardcoding Tailwind classes across multiple screens, the app uses unified UI components (`<Button />`, `<MessageBar />`) that pick their colors from an `AREA_THEMES` constant (today defined in three places).
 - **Optimized Data Seeding & Bulk Inserts:** Implemented a robust bulk-insert mechanism to instantly hydrate the local database with hundreds of pre-configured items, preventing UI freezes and relational ID duplication.
 - **UX-Focused Data Handling:** Services automatically handle data sorting (e.g., alphabetical ordering and natural number sorting for aisles) before it hits the UI layer, ensuring dropdowns and lists are always intuitive.
 - **Advanced Z-Index & Native Modal Handling:** Solved native overlapping issues by using isolated instances of notification components (`Toast`) inside native Modals to guarantee visibility, and properly implemented `useSafeAreaInsets` for edge-to-edge compatibility across modern devices.
 
-## 🚀 How to Run Locally
+## 🚀 Getting Started
+
+Prerequisites: Node.js 22 or later, npm, and an Android device or emulator.
 
 1. **Clone the repository:**
-   git clone https://github.com/your-username/pantry-planner-mobile.git
-2. **Install dependencies:**
+
+   ```sh
+   git clone https://github.com/renangirardi/pantry-planner-mobile.git
+   cd pantry-planner-mobile
+   ```
+
+2. **Install dependencies** (this also installs the git hooks):
+
+   ```sh
    npm install
+   ```
 
 3. **Start the Expo development server:**
-   npx expo start
 
-4. **Run on your device:**
-   Download the **Expo Go** app on your iOS or Android device and scan the QR code displayed in your terminal.
+   ```sh
+   npm start
+   ```
+
+4. **Run on your device:** scan the QR code with an **Expo Go** app that supports Expo SDK 54, or
+   run `npm run android`.
+
+The app needs no environment variable. Variable names are listed in [.env.example](.env.example).
+
+## 🧪 Available Scripts
+
+| Command | What it does |
+|---|---|
+| `npm start` | Development server |
+| `npm run android` | Development server, opened on Android |
+| `npm run lint` | ESLint and Prettier check |
+| `npm run format` | Fixes lint and formatting, rewriting files |
+| `npm run type-check` | TypeScript check |
+| `npm run lint:deps` | Module boundaries |
+| `npm test` | Tests |
+| `npm run test:coverage` | Tests with coverage |
+| `npm run check:docs` | Guild checks on the documents |
+| `npm run export:android` | Android JavaScript bundle (not an installable app) |
+| `npm run check:ci` | The checks CI runs that work locally; stops at the first failure |
+
+`check:ci` currently fails at the dependency audit: see row 13 of
+[conformance](docs/conformance.md).
+
+## 📦 Deployment
+
+Not published yet. Builds are made by hand with EAS Build (`eas.json`); there is no preview build
+per pull request. Publishing is planned as **play-store-release**.
+
+## 📐 Architecture Notes
+
+See [architecture](docs/architecture.md) and the [codemap](docs/codemap.md).
+
+## ♿ Accessibility
+
+See [accessibility](docs/accessibility.md).
 
 ## 📄 License
 

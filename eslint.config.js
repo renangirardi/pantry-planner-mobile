@@ -1,12 +1,14 @@
-/* eslint-env node */
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+const prettierConfig = require('eslint-config-prettier');
 
 // Size limits: Code Style Guild. Never loosen them to make a change pass.
 const SIZE = { skipBlankLines: true, skipComments: true };
 
 module.exports = defineConfig([
   expoConfig,
+  // Turns off any preset rule that would conflict with Prettier.
+  prettierConfig,
   {
     ignores: ['dist/*', 'coverage/*'],
   },

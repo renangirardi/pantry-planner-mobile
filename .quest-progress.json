@@ -9,7 +9,7 @@
       "herald": { "status": "done", "checkpoint": "approved" },
       "loremaster": { "status": "done", "checkpoint": "approved" },
       "artificer": { "status": "done", "checkpoint": "approved" },
-      "warden": { "status": "pending", "checkpoint": "pending" }
+      "warden": { "status": "in-progress", "checkpoint": "pending" }
     }
   },
   "features": [],

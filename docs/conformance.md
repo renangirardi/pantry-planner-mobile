@@ -30,16 +30,33 @@ files, both written by guildhall: `.claude/quest-manifest.json` and
 | 10 | Architecture, "Separation": no check | tooling | Loremaster | fix now |
 | 11 | Architecture, "Type checking": no CI job | tooling | Loremaster | fix now |
 | 12 | Architecture, external deps: no `mocks/` | `mocks/` | Loremaster | backlog |
-| 13 | Security, "Dependencies": audit | lock file | Artificer | fix now |
+| 13 | Security, "Dependencies": audit | lock file | Artificer | backlog |
 | 14 | Testing/QA, `/lib` coverage of 80% | `utils/`, `services/` | Artificer | backlog |
 | 15 | Testing/QA, test-presence checks | tooling | Artificer | tooling |
 | 16 | Security, "Dependencies": `latest` | `nativewind` | Artificer | fix now |
 | 17 | Ops/Infra, pull requests into `main` | GitHub | Artificer | fix now |
 | 18 | Ops/Infra, preview build per PR | EAS | Artificer | tooling |
+| 19 | Code Style, `max-lines`: 3 | `eslint-suppressions.json` | Warden | baseline |
+| 20 | Code Style, `max-lines-per-function`: 29 | same, 26 files | Warden | baseline |
+| 21 | Architecture, `logic-not-ui`: 3 | dependency-cruiser file | Warden | baseline |
+| 22 | Security, "Input validation": forms | `ItemForm`, `MarketForm` | Warden | backlog |
+| 23 | Security, Zod as default | `backup-validation.ts` | Warden | backlog |
+| 24 | Security, undeclared dependency | `package.json` | Warden | fix now |
+| 25 | Security, unused dependency | `expo-secure-store` | Warden | tooling |
+| 26 | Security, Dependabot limits | `dependabot.yml` | Warden | fix now |
+| 27 | Security, full-history secret scan | git history | Warden | tooling |
+| 28 | Code Style, "Tooling" | Prettier, ESLint config | Warden | fix now |
+| 29 | Code Style, hooks rule off | `eslint.config.js` | Warden | backlog |
+| 30 | Code Style, language, names, dead code | see note | Warden | backlog |
+| 31 | UX/Frontend, accessibility baseline | `app/`, `components/` | Warden | backlog |
+| 32 | UX/Frontend, design tokens | `app/`, `components/` | Warden | backlog |
+| 33 | UX/Frontend, `accessibility.md` | `docs/` | Warden | fix now |
+| 34 | Documentation, README format | `README.md` | Warden | fix now |
+| 35 | Monitoring, logs and metrics | `services/`, `app/` | Warden | backlog |
 
 ### Notes on Loremaster's rows
-Decided by the developer at the Checkpoint of 2026-12-22. "New" means
-the entry is not in `docs/feature-backlog.md` yet.
+Decided by the developer at the Checkpoint of 2026-12-22. "New entry"
+means it was added to `docs/feature-backlog.md` by this adoption.
 
 1. AsyncStorage is a plain key-value store, with no transactions or schema
    version. Its keys (`@app_lists`) are also not `snake_case` names. New entry
@@ -65,11 +82,13 @@ the entry is not in `docs/feature-backlog.md` yet.
    `components/ShoppingListForm/` and `components/ShoppingListList/`. Move
    each rule out with the `fix-*` entry that changes it, not all at once.
 9. `utils/toastConfig.tsx` is UI in a logic folder; `backup-service.ts`
-   imports `Platform` from React Native; `utils/` has three
+   imports `Platform` from React Native; `utils/` has four
    responsibilities; `AREA_THEMES` exists three times. New entry
    **tidy-utils**.
-10. No tool checks that logic never imports the UI. Artificer adds one.
-11. `strict` is on and passes, but no script or CI job runs the check.
+10. Done on 2026-12-22: `npm run lint:deps` (`.dependency-cruiser.cjs`)
+    checks that logic never imports the UI, and CI runs it.
+11. Done on 2026-12-22: `npm run type-check` runs as a job in
+    `.github/workflows/ci.yml`, which has not run on GitHub yet.
 12. Nothing needs the future server yet, so fixtures would stand in for
     nothing. Create `mocks/` when **shared-lists** is forged.
 
@@ -77,11 +96,12 @@ the entry is not in `docs/feature-backlog.md` yet.
 Decided by the developer at the Checkpoint of 2026-12-22.
 
 13. `npm audit` on the lock of `8bf88b7`: 22 high, 3 critical. With the test
-    and boundary tools: 27 high, 3 critical. Done on 2026-12-22: `npm audit
+    and boundary tools: 27 high, 3 critical. On 2026-12-22, `npm audit
     fix` (no `--force`), holding `@react-navigation/core`, its `routers` and
-    `react-is`, because the fix moved core to a release one day old. Left: 25
-    high, 0 critical. CI step 9 stays red, and Build does not run, until the
-    SDK upgrade (**upgrade-expo-sdk**).
+    `react-is`, because the fix moved core to a release one day old, left 25
+    high, 0 critical. The developer chose to defer them to
+    **upgrade-expo-sdk**: until then CI step 9 is red, Build does not run,
+    and `/quest-ship` is blocked.
 14. Thresholds start at 0, the measured value, and only rise.
 15. The Guild asks for scripts that require a test per `/lib` file and per
     component with logic; every file would fail today.
@@ -90,3 +110,26 @@ Decided by the developer at the Checkpoint of 2026-12-22.
     public, so protection is available. Otherwise record the direct commits
     in `docs/architecture.md`: a red CI then blocks nothing.
 18. APKs are built by hand. Automate with **play-store-release**.
+
+### Notes on Warden's rows
+Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
+
+19. Rows 19-21 hold existing violations only; new ones block. Row 21 goes
+    away with **tidy-utils**.
+22. Blank names, and incomplete rows dropped without a message. Do it with
+    **fix-blank-names** and **fix-dropped-rows**.
+23. Decide with **durable-storage**, which needs schemas for reads.
+24. Done on 2026-12-22: `@expo/vector-icons` is declared in `package.json`.
+25. Remove it and its plugin, unless **shared-lists** will use it.
+26. Done on 2026-12-22: `.github/dependabot.yml` ignores major and minor
+    updates of the packages Expo fixes the version of.
+27. Run `gitleaks` once over all history. `.env` was never committed.
+28. Done on 2026-12-22: `.prettierignore` completed; `eslint.config.js` lost
+    the obsolete comment and now uses `eslint-config-prettier`.
+29. 9 cases. Turn it on with **fix-stale-edit-forms**.
+30. Portuguese comments, unused props, generic names. Part of **tidy-utils**.
+31. New entry **accessibility-baseline**, before **play-store-release**.
+32. New entry **design-tokens**, with the three `AREA_THEMES` copies.
+33. Done on 2026-12-22: `docs/accessibility.md`.
+34. Done on 2026-12-22: `README.md`.
+35. With **play-store-release**; until then errors are seen in development.

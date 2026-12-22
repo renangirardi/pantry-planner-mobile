@@ -1,7 +1,7 @@
 # Stack profile — Test
 
-> Written at adoption, 2026-12-22, with the tooling. The project has no
-> tests yet, so the suite and CI step 7 fail until the first one exists.
+> Written at adoption, 2026-12-22, with the tooling. The first tests cover
+> the backup import.
 > Never add `--passWithNoTests`.
 
 ## Running the suite

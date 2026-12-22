@@ -19,7 +19,7 @@ Each entry: one to two sentences, tagged with a status.
 
 ### Fixes: data loss
 
-Found by reading the code, not yet reproduced in the running app.
+Found by reading the code, not reproduced, unless the entry says so.
 
 - **fix-backup-categories** — `planned`. Export and import leave out categories, so custom ones
   are lost when moving to another device (`services/backup-service.ts`).
@@ -28,6 +28,14 @@ Found by reading the code, not yet reproduced in the running app.
 - **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
   closing it, saves an outdated list and drops check-offs
   (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-storage-read-failure** — `planned`. A failed read looks like an empty list, so the next
+  save replaces all records with only the new one (`services/storage.ts`).
+- **fix-stale-edit-forms** — `planned`. Reopening an edit screen shows old data, and saving it
+  overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
+- **fix-silent-save-errors** — `planned`. In shopping mode a failed save shows no message, so
+  checks and added items can be lost unnoticed (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-dropped-rows** — `planned`. Saving silently discards aisles without a name and locations
+  without an aisle (`components/MarketForm/`, `components/ItemForm/`).
 
 ### Fixes: wrong behavior
 
@@ -51,6 +59,26 @@ Found by reading the code, not yet reproduced in the running app.
   error title (`components/ItemForm/index.tsx`).
 - **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws if
   the list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-second-delete-refresh** — `planned`. A second item, market or category deleted in a row
+  stays on screen until the list reloads (reproduced for items, `components/ItemList/`).
+- **fix-blank-names** — `planned`. Items and markets can be saved with a name made only of spaces
+  (`components/ItemForm/`, `components/MarketForm/`).
+- **fix-backup-messages** — `planned`. Every import error says the file is invalid, and saving
+  always says "Downloads", whatever folder was picked (`app/settings/index.tsx`).
+- **fix-toast-colors** — `planned`. List toasts use an unknown area and lose their color; two
+  delete errors use the library's default style (`utils/toastConfig.tsx`).
+
+### Technical work
+
+- **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58, which clears the 25 high audit findings
+  that keep CI red and block `/quest-ship`.
+- **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
+  timestamps, moving the data already on the phone. Do it before **shared-lists**.
+- **tidy-utils** — `planned`. Split `utils/` by responsibility, keep one `AREA_THEMES`, and remove
+  unused props and Portuguese comments.
+- **accessibility-baseline** — `planned`. Add screen reader labels and states, enough contrast and
+  48 px touch targets. Do it before **play-store-release**.
+- **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features
 
