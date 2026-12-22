@@ -1,0 +1,79 @@
+# Stack profile — Build
+
+> How this Quest's stack meets the Guilds. Written at adoption, 2026-12-22,
+> from the tools the project already uses. "Missing" means not installed.
+
+## Read only when needed
+- `guilds/stack/test.md` — writing or running tests.
+- `guilds/stack/ship.md` — CI, builds, releases, environment variables.
+- `guilds/stack/ui.md` — building or reviewing a screen or component.
+
+## Framework
+- Expo SDK 54, React Native 0.81, React 19.1, TypeScript 5.9.
+- Expo Router 6: every file in `app/` is a route. Entry: `expo-router/entry`.
+- NativeWind 4 with Tailwind CSS 3, styled through `className`.
+- Package manager: npm, with `package-lock.json`.
+- `nativewind` is declared as `latest`; the lock file holds 4.2.2. Pin it
+  before any change that reinstalls without the lock.
+- `npm start` starts the development server. `npm run android` also opens it
+  on Android.
+- There is no server code.
+
+## Folders
+| Guild name | Here |
+|---|---|
+| `/lib`, pure logic | `utils/`, except `utils/toastConfig.tsx`, which is UI |
+| `/lib`, data access | `services/`, the only code that touches storage or files |
+| types | `interfaces/` |
+| `/components` | `components/` |
+| `/app` | `app/` |
+| `testing/`, `mocks/` | missing; created when first needed |
+
+- New business rules go to `utils/`, one file per subject, with no import
+  from `react`, `react-native`, `components/` or `app/`.
+- `data/default-data.json` is the starter data. The other files in `data/`
+  are listed in `.gitignore` and unused.
+- `ios/` and `android/` are generated and git-ignored: never edit them.
+
+## Module boundaries
+Tool: missing. Nothing checks circular imports or logic that imports the UI.
+Proposed for the Checkpoint: `dependency-cruiser` (to confirm), covering
+`app`, `components`, `services`, `utils` and `interfaces`.
+
+Imports start from the project root (`services/item-service`), through
+`baseUrl` in `tsconfig.json`. The `@/*` alias points to `app/*`; no import
+using it was found.
+
+## Lint and format
+- ESLint 9 with `eslint-config-expo`, in `eslint.config.js`. It turns off
+  `react/display-name` and `react-hooks/exhaustive-deps`.
+- Prettier 3 with `prettier-plugin-tailwindcss`, in `prettier.config.js`:
+  100 columns, 2 spaces, single quotes.
+- `npm run lint` checks both. `npm run format` fixes both and rewrites files.
+- `eslint-config-prettier` is installed but not used by the config.
+- No limit on file or function size is configured.
+- Type check: `npx tsc --noEmit`. There is no script for it.
+
+## Naming
+- Components: a `PascalCase` folder with an `index.tsx`. A part used by one
+  component is a folder inside it (`ItemForm/ItemLocationCard/`).
+- Routes: `kebab-case` folders with an `index.tsx`; `[id]` for a parameter.
+- Services: `kebab-case`, `<record>-service.ts`.
+- Types: `PascalCase`, one interface per file.
+- Utilities: `kebab-case`; `toastConfig.tsx` is the exception.
+
+## Persistence
+- Engine: AsyncStorage 2.2, one JSON array per key, through
+  `getStorageData` and `setStorageData` in `services/storage.ts`.
+- Migrations: none, and no schema version.
+- Backup: a JSON file the user exports and imports
+  (`services/backup-service.ts`).
+- The engine is a recorded deviation: `docs/conformance.md`, row 1.
+
+## Security defaults
+- The JavaScript bundle, `app.json` and every bundled file reach the user's
+  device. None of them may hold a secret.
+- Expo puts variables named `EXPO_PUBLIC_*` in the bundle: treat them as
+  public. The code reads no environment variable today.
+- AsyncStorage is not encrypted: never keep a password or token in it.
+  `expo-secure-store` is installed for that purpose and is unused.

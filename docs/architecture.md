@@ -1,0 +1,173 @@
+# Architecture
+
+> Describes the code as it was at adoption, 2026-12-22, by Loremaster.
+> Index of modules: `docs/codemap.md`. Gaps against the Guilds and their
+> decisions: `docs/conformance.md`. Tools and commands: `guilds/stack/`.
+> "Reason not recorded": neither the README nor the Brief gives one.
+
+## Overview
+A single Android app with no server. Screens in `app/` read and write
+records through `services/`, which keep them in AsyncStorage on the device.
+No code makes a network call or reads an environment variable.
+
+## Stack
+| Choice | Reason |
+|---|---|
+| React Native 0.81, Expo SDK 54, React 19 | not recorded |
+| TypeScript 5.9, `strict` on | not recorded |
+| Expo Router with a drawer | not recorded |
+| NativeWind 4 (Tailwind CSS 3) | not recorded |
+| AsyncStorage 2.2 | offline use (README); why this engine: not recorded |
+| `react-native-toast-message` | not recorded |
+| EAS Build | not recorded |
+
+The lock's `stack` is `custom`. The developer keeps the current stack
+(Quest Brief, "Constraints"), so its profile describes what is installed.
+
+Installed but imported nowhere in `app/`, `components/`, `services/` or
+`utils/`: `expo-secure-store` (also a plugin in `app.json`),
+`expo-constants` and `expo-linking`. Some may be needed by Expo Router;
+check before removing any.
+
+## Persistence
+A database engine is not used. All records are in AsyncStorage, a plain
+key-value store, as one JSON array per key (`services/storage.ts`):
+
+| Key | Content |
+|---|---|
+| `@app_items` | `Item[]` |
+| `@app_markets` | `Market[]`, each with its `aisles` inside |
+| `@app_categories` | `Category[]` |
+| `@app_lists` | `ShoppingList[]` |
+
+`services/tutorial-service.ts` keeps one more key per dismissed message.
+
+How it behaves:
+- **Every write rewrites a whole collection**: the service reads the
+  array, changes one record and saves the array again.
+- **No transaction** covers two keys, and nothing orders two writes that
+  overlap.
+- **No schema version** is stored, in the data or in the backup file.
+- **A failed read returns an empty array** (`getStorageData`), so callers
+  can't tell "no data" from "could not read".
+- **Nothing checks a record's shape** on read, on write or on import.
+
+### Starter data
+At launch, `services/seed.ts` writes `data/default-data.json` when the item
+list is empty: 40 categories and 337 items. Written in bulk to avoid UI
+freezes and duplicated ids (README). Its ids are the same on every device.
+
+### Backup
+The user exports and imports a JSON file (`services/backup-service.ts`).
+Import replaces the stored collections; it does not merge. Categories are
+left out today (**fix-backup-categories**).
+
+## Data model
+Types are in `interfaces/`. Links are ids with no integrity check:
+
+- `Item.categoryId` → `Category`
+- `Item.locations[]` → a `Market` and one of its aisles, one per market
+- `ShoppingList.marketId` → `Market`, optional
+- `ShoppingList.itemsIds`, `checkedItemsIds` and the keys of
+  `itemQuantities` → `Item`
+
+Where ids come from:
+
+| Record | Id |
+|---|---|
+| Items, lists | UUID, created in the UI (`ItemForm`, `ShoppingListForm`, `ShoppingListList`) |
+| Markets, categories | UUID, created in the service |
+| Aisles | `Date.now()` text, created in `MarketForm` |
+| Starter data | 85 UUIDs; the other 292 are short codes such as `cat-01` |
+
+`ShoppingList.createdAt` is the only timestamp, set by the UI. No record
+has `updatedAt`. Quantities are free text. `Category.number` is unused.
+
+Deleting a record leaves the ids that point to it:
+- item: still counted in its lists (**fix-deleted-item-refs**);
+- market: its lists fall back to grouping by category;
+- category: its items show under "Other Items" in that grouping.
+
+## Modules
+- **`interfaces/`** — record types only.
+- **`services/`** — the only code that touches device storage or files.
+  Results come back sorted, so every screen shows the same order (README).
+- **`utils/`** — three unrelated helpers: `shopping-helpers.ts` (the aisle
+  grouping, pure logic), `area-themes.ts` (colors per area) and
+  `toastConfig.tsx` (toast layout, which is UI).
+- **`components/`** — reusable UI, one folder per component. Split so files
+  keep one responsibility and re-render less (README).
+- **`app/`** — screens, one folder per area.
+
+Imports go one way: `app/` → `components/` → `services/` and `utils/` →
+`interfaces/`. No circular import was found by reading them; no tool
+checks it.
+
+### Forms inside forms
+`ShoppingListForm` can open `MarketForm` and `ItemForm`; `ItemForm` can
+open `MarketForm` and `CategoryForm`. They open in
+`ContextualShortcutModal`, which has its own `Toast`, because a native
+modal would hide the app's one (README). A nested form calls `onSuccess`
+instead of navigating.
+
+### Screens refresh by reading again
+There is no shared state library. A screen reloads from `services/` when it
+gains focus. After saving, a form navigates with a `status` parameter.
+Reason not recorded.
+
+### Logic that lives in the UI
+Business rules are partly in screens and components, not in pure files:
+- `app/shopping-list/shop-now/[id]/index.tsx` — checking, adding, finishing
+- `components/ShoppingListForm/` — list creation, default name, quantities
+- `components/ShoppingListList/` — duplicate and restart
+- `components/MarketForm/`, `components/ItemForm/` — ids, validation
+
+### Area colors exist three times
+`utils/area-themes.ts`, `components/Button/` and `components/MiniButton/`
+each define `AREA_THEMES`. The README describes one central constant. The
+copies already differ: the default area is slate in one, blue in `Button`.
+
+## Extensibility risks
+No technology is chosen here. Each item names the backlog entry that will
+test it.
+
+### shared-lists
+Needs a server and user identity. It must work offline and sync later, and
+ask for login only from people who share. What it will strain:
+
+1. **Whole-collection writes.** Sync needs to know which record changed.
+   Today the smallest unit saved is every list at once.
+2. **Whole-list updates.** `updateShoppingList` replaces the entire list,
+   so two people checking different items would overwrite each other.
+3. **No `updatedAt`, no change history.** Nothing says which version of a
+   record is newer.
+4. **Deletes leave no trace.** A deleted record just disappears, so another
+   device could bring it back.
+5. **Ids that are not unique across people.** Aisle ids come from the
+   clock, and starter ids repeat on every device: `cat-01` renamed by one
+   person is still `cat-01` for another.
+6. **A list holds only ids.** Names, categories and aisles live in the
+   owner's other collections, so a guest needs those too or sees nothing.
+   Which ones guests see is an open question in the Brief.
+7. **No owner.** No record says who it belongs to.
+8. **No schema version.** Stored data can't be upgraded safely, and two
+   app versions sharing a list can't tell their formats apart.
+9. **Direct service calls.** Screens call `services/` directly and reload
+   on focus, so a change arriving from sync would not appear by itself.
+   The good side: storage is behind `services/`, so the engine can change
+   without rewriting the screens, except for the backup, which reads the
+   keys itself.
+
+Items 1, 3, 5 and 8 are cheaper to solve before sharing than during it.
+
+### Other entries
+- **localization** — texts are written inside components, and the "Aisle"
+  and "Other Items" titles inside `groupItemsForShopping`. Default list
+  names use a fixed `en-US` date. Starter data exists in one language.
+- **pantry-stock**, **expiry-dates** — new fields on `Item` have no
+  upgrade path for data already stored. Quantities are free text, so they
+  can't be added or subtracted.
+- **fix-aisle-order** — `ShoppingSection.aisleNumber` is a number; ordering
+  "A1" needs a different sort key.
+- **play-store-release** — after release, stored data belongs to other
+  people, and a storage change without an upgrade path would lose it.

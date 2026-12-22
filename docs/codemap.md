@@ -1,18 +1,47 @@
-# Codebase map
+# Codemap
 
-Index of this Quest's modules. Written by Loremaster during
-`/quest-embark`, updated by Artificer in every change that adds,
-moves or removes a module. Format: `guilds/architecture/codemap.md`.
+> Index of the codebase, not documentation of it: the code is the source
+> of truth. Updated 2026-12-22 by Loremaster.
+> Short names under "Depends on": a root folder without its slash, or a
+> group of `components/` folders, named at the start of its row (`ui`,
+> `forms`, `lists`, `shopping`). `ui` covers all six `ui` rows.
 
 ## Modules
-
 | Path | Responsibility | Depends on |
-| --- | --- | --- |
+|---|---|---|
+| `interfaces/` | Types of the stored records | — |
+| `data/` | Starter data (only `default-data.json` is used) | — |
+| `services/` | Device data access, one file per record type | interfaces, data |
+| `utils/` | Mixed helpers: aisle grouping, area colors, toast layout | interfaces |
+| `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
+| `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
+| `components/{BackButton,CallToAction,ExportButton}/` | ui: action buttons | — |
+| `components/{Modal,SingleSelectModal,MultiSelectModal}/` | ui: dialogs | ui |
+| `components/ContextualShortcutModal/` | ui: sheet that hosts a nested form | utils |
+| `components/MessageBar/` | ui: help message the user can dismiss | services |
+| `components/{ActiveShoppingListItem,ShoppingProgressBar}/` | shopping: display | interfaces, ui |
+| `components/*Form/` | forms: create or edit one record | interfaces, services, ui |
+| `components/*List/` | lists: records with their actions | interfaces, services, ui |
+| `app/` | Navigation shell, home screen | services, utils, ui |
+| `app/categories/` | Category screens | interfaces, services, ui, forms, lists |
+| `app/markets/` | Market screens | interfaces, services, ui, forms, lists |
+| `app/pantry-items/` | Item screens | interfaces, services, ui, forms, lists |
+| `app/shopping-list/` | List screens | interfaces, services, ui, forms, lists |
+| `app/shopping-list/shop-now/` | Shopping mode | interfaces, services, utils, ui, shopping |
+| `app/settings/` | Backup, restore, tutorial reset | services, ui |
 
 ## Entry points
-
-(none yet — populated by `/quest-embark`)
+- `app/_layout.tsx` — root layout: drawer, toasts, starter data at launch
+- `app/index.tsx` — home
+- `app/categories/index.tsx`, `create-new/`, `[id]/` — search, create, edit
+- `app/markets/index.tsx`, `create-new/`, `[id]/` — search, create, edit
+- `app/pantry-items/index.tsx`, `create-new/`, `[id]/` — search, create, edit
+- `app/shopping-list/index.tsx`, `create-new/`, `[id]/` — search, create, edit
+- `app/shopping-list/shop-now/[id]/index.tsx` — follow a list at the market
+- `app/settings/index.tsx` — backup, restore, tutorials
 
 ## External boundaries
-
-(none yet)
+- `services/storage.ts` — AsyncStorage, all user records
+- `services/tutorial-service.ts` — AsyncStorage, dismissed help messages
+- `services/backup-service.ts` — AsyncStorage, device files, share sheet, file picker
+- No network call exists. The future server: `docs/integration-contract.md`

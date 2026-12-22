@@ -26,4 +26,8 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
 - [Record defects of adopted behavior as planned fixes](2026-12-22-adopted-defects-in-backlog.md)
   — Product/Ideation — Pantry Planner, 2026-12-22
+- [A failed read is never returned as "no data"](2026-12-22-failed-read-is-not-empty.md)
+  — Data — Pantry Planner, 2026-12-22
+- [`mocks/` waits for the first feature that uses it](2026-12-22-mocks-wait-for-first-use.md)
+  — Architecture — Pantry Planner, 2026-12-22
 
