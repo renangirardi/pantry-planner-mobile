@@ -37,3 +37,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — Pantry Planner, 2026-12-23
 - [A new error needs a check of every caller](2026-12-23-new-error-needs-caller-check.md)
   — Product/Ideation — Pantry Planner, 2026-12-23
+- [Say what an import does with each backup version](2026-12-23-backup-file-version-rules.md)
+  — Data — Pantry Planner, 2026-12-23

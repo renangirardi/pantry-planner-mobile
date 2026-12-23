@@ -21,7 +21,7 @@ Each entry: one to two sentences, tagged with a status.
 
 Found by reading the code, not reproduced, unless the entry says so.
 
-- **fix-backup-categories** — `planned`. Export and import leave out categories, so custom ones
+- **fix-backup-categories** — `in-progress`. Export and import leave out categories, so custom ones
   are lost when moving to another device (`services/backup-service.ts`).
 - **fix-reseed-overwrite** — `planned`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
