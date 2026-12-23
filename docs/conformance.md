@@ -124,6 +124,7 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
 25. Remove it and its plugin, unless **shared-lists** will use it.
 26. Done on 2026-12-22: `.github/dependabot.yml` ignores major and minor
     updates of the packages Expo fixes the version of.
+    Since 2026-12-23 also React and React Native patches, and Tailwind CSS 4.
 27. Run `gitleaks` once over all history. `.env` was never committed.
 28. Done on 2026-12-22: `.prettierignore` completed; `eslint.config.js` lost
     the obsolete comment and now uses `eslint-config-prettier`.
