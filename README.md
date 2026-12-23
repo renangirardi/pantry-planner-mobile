@@ -10,7 +10,7 @@ Requirements: [Quest Brief](docs/quest-brief.md).
 - **Dynamic Shopping Lists:** Create, edit, duplicate, and reuse shopping lists. Items are automatically grouped and sorted by your custom market aisles or broad categories.
 - **Interactive Shopping Mode:** A step-by-step shopping experience with real-time progress tracking, quantity adjustments in the "Add" window, and dynamic UI color changes based on completion status.
 - **Contextual Shortcuts (On-the-fly Creation):** Add new categories, markets, or items without breaking your workflow using nested, context-aware native modals.
-- **Data Portability (Backup & Restore):** Export markets, items, categories and shopping lists as a JSON file, to save locally or share via cloud or messaging apps, and import it back. A backup made before categories were included keeps your current categories on import. If you have no items, the starter data still replaces your categories at the next launch.
+- **Data Portability (Backup & Restore):** Export markets, items, categories and shopping lists as a JSON file, to save locally or share via cloud or messaging apps, and import it back. A backup made before categories were included keeps your current categories on import.
 - **Smart Tutorial System:** Unobtrusive, dismissible hint banners on every screen to guide users, which can be globally reset from the Settings menu.
 - **Custom Design System & Navigation:** Features a theme configuration (`AREA_THEMES`) that dynamically alters component colors based on the app's current context, paired with a custom-built Drawer Navigation.
 - **Offline-First:** Fully persistent local data storage, ensuring the app works flawlessly and lightning-fast without an internet connection.

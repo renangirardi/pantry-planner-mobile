@@ -57,4 +57,5 @@
 - `services/storage.ts` — AsyncStorage, all user records
 - `services/tutorial-service.ts` — AsyncStorage, dismissed help messages
 - `services/backup-service.ts` — AsyncStorage, device files, share sheet, file picker
+- `services/seed.ts` — AsyncStorage, the first-launch write of two keys
 - No network call exists. The future server: `docs/integration-contract.md`

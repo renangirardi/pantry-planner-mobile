@@ -77,6 +77,8 @@ using it was found.
 ## Persistence
 - Engine: AsyncStorage 2.2, one JSON array per key, through
   `getStorageData` and `setStorageData` in `services/storage.ts`.
+  `readStorageData` also tells a key never written (`null`) from `[]`.
+  Import and the first launch write several keys with one `multiSet`.
 - Migrations: none, and no schema version.
 - Backup: a JSON file the user exports and imports
   (`services/backup-service.ts`).

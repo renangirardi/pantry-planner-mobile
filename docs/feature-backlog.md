@@ -23,7 +23,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 - **fix-backup-categories** — `done`. Export and import leave out categories, so custom ones
   are lost when moving to another device (`services/backup-service.ts`).
-- **fix-reseed-overwrite** — `planned`. When the item list is empty at launch, the starter data
+- **fix-reseed-overwrite** — `done`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
 - **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
   closing it, saves an outdated list and drops check-offs
@@ -108,7 +108,9 @@ Found by reading the code, not reproduced, unless the entry says so.
   before **play-store-release**.
 - **test-gaps** — `planned`. Clear the toast spy between tests, so the category save-error test can
   fail (`testing/app-router.tsx`), check the whole exception list in `eslint.config.test.js`,
-  and let `rejectReads` fail two collections at once (`testing/unreadable.ts`).
+  let `rejectReads` fail two collections at once (`testing/unreadable.ts`), check `multiSet` in
+  `services/unreadable-launch.test.ts`, and assert that the write failed in
+  `services/first-launch.test.ts`.
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features

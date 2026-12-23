@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T18:58:31Z",
+  "updatedAt": "2026-12-23T19:30:58Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -52,6 +52,20 @@
       "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 stays in fix-backup-messages, 3 needs a real import on a phone before the merge. Finding 2 was corrected at closing.",
       "baseline": { "recordedAt": "2026-12-23T18:17:19Z", "passing": 476, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-reseed-overwrite",
+      "brief": "docs/features/fix-reseed-overwrite.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T19:04:16Z",
+      "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 and 2 go to test-gaps. Finding 3 was corrected at closing.",
+      "baseline": { "recordedAt": "2026-12-23T19:04:16Z", "passing": 551, "failing": [] },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },

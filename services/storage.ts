@@ -7,13 +7,17 @@ export const STORAGE_KEYS = {
   CATEGORIES: '@app_categories',
 };
 
-// Only a key never written is an empty collection. A rejected read, or text that is not a JSON
-// array, is an error, so that no caller writes over data it could not read.
 export async function getStorageData<T>(key: string): Promise<T[]> {
+  return (await readStorageData<T>(key)) ?? [];
+}
+
+// `null` means the key was never written. A rejected read, or text that is not a JSON array, is
+// an error, so that no caller writes over data it could not read.
+export async function readStorageData<T>(key: string): Promise<T[] | null> {
   try {
     const jsonValue = await AsyncStorage.getItem(key);
 
-    return jsonValue != null ? parseList<T>(jsonValue) : [];
+    return jsonValue != null ? parseList<T>(jsonValue) : null;
   } catch (error) {
     console.error(`Error when reading data from key ${key}:`, error);
     throw error;
