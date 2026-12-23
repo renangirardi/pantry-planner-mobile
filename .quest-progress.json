@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T22:46:58Z",
+  "updatedAt": "2026-12-23T23:18:30Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -76,35 +76,16 @@
     {
       "slug": "fix-silent-save-errors",
       "brief": "docs/features/fix-silent-save-errors.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-23T19:38:04Z",
+      "note": "Also closes fix-lost-check-offs. The first Warden review had one blocking finding, fixed in a second pass; the second review was clean.",
       "baseline": { "recordedAt": "2026-12-23T21:54:52Z", "passing": 572, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
-      "fixFindings": [
-        {
-          "file": "components/ShopModeSave/index.ts",
-          "rule": "Error and edge cases are required",
-          "guild": "testing-qa",
-          "summary": "A refused save is silent when a save made after a reload is newer: newest must be compared only among saves of the same load."
-        },
-        {
-          "file": "components/ShopModeSave/UnsavedNotice/index.tsx",
-          "rule": "Accessibility baseline",
-          "guild": "ux-frontend",
-          "summary": "Android probably flattens the live region wrapper, so TalkBack may announce nothing."
-        },
-        {
-          "file": "docs/feature-backlog.md, docs/quest-brief.md, docs/accessibility.md, guilds/stack/ui.md",
-          "rule": "Codebase map and module granularity",
-          "guild": "architecture",
-          "summary": "Duplicate fix-list-without-items, criterion 2 gap removed too completely, and two stale accessibility statements."
-        }
-      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "pending", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
