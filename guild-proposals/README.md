@@ -33,3 +33,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
 - [Audit findings at adoption are a deviation row](2026-12-22-audit-findings-at-adoption.md)
   — Security — Pantry Planner, 2026-12-22
+- [An edit form starts from the stored record](2026-12-23-edit-form-starts-from-stored-record.md)
+  — UX/Frontend — Pantry Planner, 2026-12-23
