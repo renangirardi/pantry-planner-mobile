@@ -49,7 +49,7 @@
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
 - `testing/` — shared test helpers (screens in a real drawer, edit screen records,
-  fake file system)
+  fake file system, unreadable storage)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries
