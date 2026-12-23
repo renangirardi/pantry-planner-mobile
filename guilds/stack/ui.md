@@ -22,7 +22,8 @@ The system font of the device. No custom font is loaded.
 - By hand on Android: TalkBack, plus the largest system font size.
 
 ## Native controls and the UX/Frontend Guild
-- No component sets an `accessibility*` property today.
+- Only `components/ShopModeSave/UnsavedNotice/` sets `accessibility*`
+  properties today.
 - An icon-only `Pressable` needs `accessibilityLabel` and
   `accessibilityRole="button"`.
 - A `TextInput` needs `accessibilityLabel`: a `Text` above it is not linked

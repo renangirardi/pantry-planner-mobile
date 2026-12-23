@@ -1,16 +1,14 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { View, Text, SectionList, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
-import { updateShoppingList } from 'services/shopping-list-service';
-import { ShoppingList } from 'interfaces/ShoppingList';
 import { Item } from 'interfaces/Item';
 import { Market } from 'interfaces/Market';
 import { Category } from 'interfaces/Category';
 
-import { groupItemsForShopping, ShoppingSection } from 'utils/shopping-helpers';
+import { groupItemsForShopping } from 'utils/shopping-helpers';
 import ActiveShoppingListItem from 'components/ActiveShoppingListItem';
 import ShoppingProgressBar from 'components/ShoppingProgressBar';
 import MultiSelectModal from 'components/MultiSelectModal';
@@ -18,14 +16,17 @@ import Modal from 'components/Modal';
 import MiniButton from 'components/MiniButton';
 import MessageBar from 'components/MessageBar';
 import useShopModeData, { ShopModeData } from 'components/ShopModeData';
+import useShopModeSave from 'components/ShopModeSave';
+import UnsavedNotice from 'components/ShopModeSave/UnsavedNotice';
+
+const toggled = (ids: string[], id: string) =>
+  ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id];
 
 export default function ActiveShopping() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
 
-  const [list, setList] = useState<ShoppingList | null>(null);
-  const [sections, setSections] = useState<ShoppingSection[]>([]);
-  const [checkedItems, setCheckedItems] = useState<string[]>([]);
+  const { list, isUnsaved, reset, change, save } = useShopModeSave();
   const [isFinishModalOpen, setIsFinishModalOpen] = useState(false);
   const [isFinishing, setIsFinishing] = useState(false);
 
@@ -33,67 +34,48 @@ export default function ActiveShopping() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [markets, setMarkets] = useState<Market[]>([]);
   const [isItemModalOpen, setIsItemModalOpen] = useState(false);
-  const [quantities, setQuantities] = useState<Record<string, string>>({});
 
-  const show = useCallback((data: ShopModeData) => {
-    const { list, items, markets, categories } = data;
+  const checkedItems = list?.checkedItemsIds || [];
+  const quantities = list?.itemQuantities || {};
+  const sections = useMemo(
+    () => (list ? groupItemsForShopping(list, markets, allItems, categories) : []),
+    [list, markets, allItems, categories]
+  );
 
-    setList(list);
-    setMarkets(markets);
-    setAllItems(items);
-    setCategories(categories);
-    setCheckedItems(list?.checkedItemsIds || []);
-    setQuantities(list?.itemQuantities || {});
-    setSections(list ? groupItemsForShopping(list, markets, items, categories) : []);
-  }, []);
+  const show = useCallback(
+    ({ list, items, markets, categories }: ShopModeData) => {
+      reset(list);
+      setMarkets(markets);
+      setAllItems(items);
+      setCategories(categories);
+    },
+    [reset]
+  );
   const { isLoading, loadFailed } = useShopModeData(id, show);
 
-  const handleToggleCheck = async (itemId: string) => {
-    const newChecked = checkedItems.includes(itemId)
-      ? checkedItems.filter((id) => id !== itemId)
-      : [...checkedItems, itemId];
+  const handleToggleCheck = (itemId: string) =>
+    save((current) => ({
+      ...current,
+      checkedItemsIds: toggled(current.checkedItemsIds || [], itemId),
+    }));
 
-    setCheckedItems(newChecked);
-
-    if (list) {
-      await updateShoppingList({ ...list, checkedItemsIds: newChecked });
-    }
-  };
-
-  const handleToggleAddList = async (itemId: string) => {
-    if (!list) return;
-
-    const isSelected = list.itemsIds!.includes(itemId);
-    const newItemsIds = isSelected
-      ? list.itemsIds!.filter((id) => id !== itemId)
-      : [...list.itemsIds!, itemId];
-
-    const newQuantities = { ...quantities };
-    if (isSelected) {
-      delete newQuantities[itemId];
-    }
-    setQuantities(newQuantities);
-
-    const updatedList = { ...list, itemsIds: newItemsIds, itemQuantities: newQuantities };
-
-    setList(updatedList);
-    setSections(groupItemsForShopping(updatedList, markets, allItems, categories));
-
-    await updateShoppingList(updatedList);
-  };
+  const handleToggleAddList = (itemId: string) =>
+    save((current) => {
+      const itemQuantities = { ...current.itemQuantities };
+      if (current.itemsIds!.includes(itemId)) delete itemQuantities[itemId];
+      return { ...current, itemsIds: toggled(current.itemsIds!, itemId), itemQuantities };
+    });
 
   const handleQuantityChange = (itemId: string, value: string) => {
-    setQuantities((prev) => ({ ...prev, [itemId]: value }));
+    change((current) => ({
+      ...current,
+      itemQuantities: { ...current.itemQuantities, [itemId]: value },
+    }));
   };
 
-  const handleCloseItemModal = async () => {
+  const handleCloseItemModal = () => {
     setIsItemModalOpen(false);
-    if (list) {
-      const updatedList = { ...list, itemQuantities: quantities };
-      setList(updatedList);
-      setSections(groupItemsForShopping(updatedList, markets, allItems, categories));
-      await updateShoppingList(updatedList);
-    }
+    return save((current) => ({ ...current, itemQuantities: { ...current.itemQuantities } }));
   };
 
   const handleFinishShopping = () => {
@@ -199,6 +181,8 @@ export default function ActiveShopping() {
           }
         />
       </View>
+
+      <UnsavedNotice visible={isUnsaved} />
 
       <ShoppingProgressBar
         totalItems={totalItemsCount}

@@ -25,14 +25,14 @@ Found by reading the code, not reproduced, unless the entry says so.
   are lost when moving to another device (`services/backup-service.ts`).
 - **fix-reseed-overwrite** — `done`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
-- **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
-  closing it, saves an outdated list and drops check-offs
+- **fix-lost-check-offs** — `done`, with **fix-silent-save-errors**. Toggling an item in the Add
+  window of shopping mode, or closing it, saves an outdated list and drops check-offs
   (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-storage-read-failure** — `done`. A failed read looks like an empty list, so the next
   save replaces all records with only the new one (`services/storage.ts`).
 - **fix-stale-edit-forms** — `done`. Reopening an edit screen shows old data, and saving it
   overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
-- **fix-silent-save-errors** — `planned`. In shopping mode a failed save shows no message, so
+- **fix-silent-save-errors** — `done`. In shopping mode a failed save shows no message, so
   checks and added items can be lost unnoticed (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-dropped-rows** — `planned`. Saving silently discards aisles without a name and locations
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
@@ -70,8 +70,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   not scan `utils/` (`utils/toastConfig.tsx`, `tailwind.config.js`).
 - **fix-item-name-error** — `planned`. Saving an item with no name shows "handleSubmit" as the
   error title (`components/ItemForm/index.tsx`).
-- **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws if
-  the list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws, with
+  no message, if an imported list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-second-delete-refresh** — `planned`. A second item, market or category deleted in a row
   stays on screen until the list reloads (reproduced for items, `components/ItemList/`).
 - **fix-blank-names** — `planned`. Items and markets can be saved with a name made only of spaces

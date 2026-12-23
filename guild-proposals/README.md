@@ -41,3 +41,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — Pantry Planner, 2026-12-23
 - [An all-or-nothing test fails each write position](2026-12-23-atomicity-test-fails-each-write.md)
   — Testing/QA — Pantry Planner, 2026-12-23
+- [Say what a refused save shows](2026-12-23-refused-save-after-screen-change.md)
+  — UX/Frontend — Pantry Planner, 2026-12-23
