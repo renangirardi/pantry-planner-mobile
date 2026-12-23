@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T19:30:58Z",
+  "updatedAt": "2026-12-23T21:54:52Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -71,6 +71,20 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-silent-save-errors",
+      "brief": "docs/features/fix-silent-save-errors.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T19:38:04Z",
+      "baseline": { "recordedAt": "2026-12-23T21:54:52Z", "passing": 572, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
