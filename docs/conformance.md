@@ -37,7 +37,7 @@ files, both written by guildhall: `.claude/quest-manifest.json` and
 | 17 | Ops/Infra, pull requests into `main` | GitHub | Artificer | fix now |
 | 18 | Ops/Infra, preview build per PR | EAS | Artificer | tooling |
 | 19 | Code Style, `max-lines`: 3 | `eslint-suppressions.json` | Warden | baseline |
-| 20 | Code Style, `max-lines-per-function`: 29 | same, 26 files | Warden | baseline |
+| 20 | Code Style, `max-lines-per-function`: 25 | same, 22 files | Warden | baseline |
 | 21 | Architecture, `logic-not-ui`: 3 | dependency-cruiser file | Warden | baseline |
 | 22 | Security, "Input validation": forms | `ItemForm`, `MarketForm` | Warden | backlog |
 | 23 | Security, Zod as default | `backup-validation.ts` | Warden | backlog |
@@ -127,7 +127,8 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
 27. Run `gitleaks` once over all history. `.env` was never committed.
 28. Done on 2026-12-22: `.prettierignore` completed; `eslint.config.js` lost
     the obsolete comment and now uses `eslint-config-prettier`.
-29. 9 cases. Turn it on with **fix-stale-edit-forms**.
+29. On since **fix-stale-edit-forms** (2026-12-23). Still off, by file name in
+    `eslint.config.js`, in the four list screens and shopping mode: 5 cases.
 30. Portuguese comments, unused props, generic names. Part of **tidy-utils**.
 31. New entry **accessibility-baseline**, before **play-store-release**.
 32. New entry **design-tokens**, with the three `AREA_THEMES` copies.

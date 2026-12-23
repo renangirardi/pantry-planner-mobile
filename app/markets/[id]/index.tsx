@@ -1,56 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ScrollView,
-  StatusBar,
-  KeyboardAvoidingView,
-  Platform,
-  View,
-  ActivityIndicator,
-  Text,
-} from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import Toast from 'react-native-toast-message';
+import React from 'react';
+import { ScrollView, StatusBar, KeyboardAvoidingView, Platform, View } from 'react-native';
 
 import { getMarketById } from 'services/market-service';
-import { Market } from 'interfaces/Market';
 
 import ContentBox from 'components/ContentBox';
 import Container from 'components/Container';
 import MarketForm from 'components/MarketForm';
 import MessageBar from 'components/MessageBar';
+import RecordLoader from 'components/RecordLoader';
 
 export default function EditMarket() {
-  const { id } = useLocalSearchParams();
-  const router = useRouter();
-
-  const [market, setMarket] = useState<Market | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchMarketData() {
-      if (!id) return;
-
-      try {
-        const marketId = Array.isArray(id) ? id[0] : id;
-
-        const data = await getMarketById(marketId);
-        setMarket(data);
-      } catch (error) {
-        console.error(error);
-        Toast.show({
-          type: 'customError',
-          text1: 'Error',
-          text2: 'Could not load market data.',
-        });
-        router.back();
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchMarketData();
-  }, [id]);
-
   return (
     <Container>
       <MessageBar
@@ -70,18 +29,13 @@ export default function EditMarket() {
               contentContainerStyle={{ paddingBottom: 40 }}
               keyboardShouldPersistTaps="handled">
               <ContentBox>
-                {loading ? (
-                  <View className="h-60 items-center justify-center">
-                    <ActivityIndicator size="large" color="#16a34a" />
-                    <Text className="mt-4 text-zinc-500">Loading market data...</Text>
-                  </View>
-                ) : market ? (
-                  <MarketForm key={market.id} isEditing={true} initialData={market} />
-                ) : (
-                  <View className="h-40 items-center justify-center">
-                    <Text className="text-red-500">Market not found.</Text>
-                  </View>
-                )}
+                <RecordLoader
+                  read={getMarketById}
+                  loadingText="Loading market data..."
+                  notFoundText="Market not found."
+                  errorText="Could not load market data.">
+                  {(record) => <MarketForm key={record.id} isEditing={true} initialData={record} />}
+                </RecordLoader>
               </ContentBox>
             </ScrollView>
           </KeyboardAvoidingView>
