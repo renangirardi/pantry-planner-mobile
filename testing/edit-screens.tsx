@@ -152,7 +152,7 @@ export function holdReads(key: string) {
     return new Promise((resolve) => {
       held.push({
         finish: async () => act(async () => resolve(await snapshot)),
-        // Not an array, so the service throws. A rejected getItem would be swallowed by it.
+        // Not an array, so the service throws.
         fail: async () => act(async () => resolve('{}')),
       });
     });

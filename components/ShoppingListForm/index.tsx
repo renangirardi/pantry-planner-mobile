@@ -1,13 +1,12 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView, TextInput, Pressable } from 'react-native';
-import { useRouter, useFocusEffect } from 'expo-router';
+import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import { Feather } from '@expo/vector-icons';
 import * as Crypto from 'expo-crypto';
 
 import { ShoppingList } from 'interfaces/ShoppingList';
 import { Market } from 'interfaces/Market';
-import { Item } from 'interfaces/Item';
 
 import {
   createShoppingList,
@@ -27,6 +26,7 @@ import ContextualShortcutModal from 'components/ContextualShortcutModal';
 
 import MarketForm from 'components/MarketForm';
 import ItemForm from 'components/ItemForm';
+import usePickerOptions from 'components/PickerOptions';
 import MiniButton from 'components/MiniButton';
 
 interface ShoppingListFormProps {
@@ -50,8 +50,7 @@ export default function ShoppingListForm({
     initialData?.itemQuantities || {}
   );
 
-  const [markets, setMarkets] = useState<Market[]>([]);
-  const [allItems, setAllItems] = useState<Item[]>([]);
+  const { first: markets, second: allItems, reload } = usePickerOptions(getMarkets, getItems);
 
   const [showMarketModal, setShowMarketModal] = useState(false);
   const [showItemModal, setShowItemModal] = useState(false);
@@ -62,19 +61,6 @@ export default function ShoppingListForm({
 
   const [marketSelectorOpen, setMarketSelectorOpen] = useState(false);
   const [itemSelectorOpen, setItemSelectorOpen] = useState(false);
-
-  const loadData = async () => {
-    const fetchedMarkets = await getMarkets();
-    const fetchedItems = await getItems();
-    setMarkets(fetchedMarkets);
-    setAllItems(fetchedItems);
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [])
-  );
 
   const handleMarketSelect = (market: Market | null) => {
     setFormData((prev) => ({
@@ -334,7 +320,7 @@ export default function ShoppingListForm({
         <MarketForm
           onSuccess={() => {
             setShowMarketModal(false);
-            loadData();
+            reload();
           }}
         />
       </ContextualShortcutModal>
@@ -346,7 +332,7 @@ export default function ShoppingListForm({
         <ItemForm
           onSuccess={() => {
             setShowItemModal(false);
-            loadData();
+            reload();
           }}
         />
       </ContextualShortcutModal>

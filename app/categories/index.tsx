@@ -1,8 +1,6 @@
-import { View, ScrollView, ActivityIndicator, Text } from 'react-native';
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { View, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
 
-import { Category } from 'interfaces/Category';
 import { getCategories, searchCategories } from 'services/category-service';
 
 import Search from 'components/Search';
@@ -11,31 +9,12 @@ import PageDescription from 'components/PageDescription';
 import Button from 'components/Button';
 import CategoryList from 'components/CategoryList';
 import MessageBar from 'components/MessageBar';
+import ListLoader from 'components/ListLoader';
+
+const readCategories = (query: string) => (query ? searchCategories(query) : getCategories());
 
 export default function Categories() {
   const router = useRouter();
-  const { query, status } = useLocalSearchParams();
-
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const data = query ? await searchCategories(query.toString()) : await getCategories();
-      setCategories(data);
-    } catch (error) {
-      console.error('Error when loading categories:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [query, status])
-  );
 
   return (
     <Container>
@@ -62,14 +41,13 @@ export default function Categories() {
             <Search placeholder="Search categories..." />
           </View>
 
-          {loading ? (
-            <View className="items-center justify-center py-10">
-              <ActivityIndicator size="large" color="#16a34a" />
-              <Text className="mt-4 text-zinc-500">Loading categories...</Text>
-            </View>
-          ) : (
-            <CategoryList categories={categories} />
-          )}
+          <ListLoader
+            read={readCategories}
+            noun="categories"
+            loadingText="Loading categories..."
+            color="#16a34a">
+            {(categories) => <CategoryList categories={categories} />}
+          </ListLoader>
         </View>
       </ScrollView>
     </Container>

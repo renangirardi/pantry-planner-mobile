@@ -4,7 +4,7 @@
 > of truth. Updated 2026-12-23 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
-> `forms`, `lists`, `shopping`). `ui` covers all seven `ui` rows.
+> `forms`, `lists`, `shopping`). `ui` covers all nine `ui` rows.
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -21,6 +21,9 @@
 | `components/MessageBar/` | ui: help message the user can dismiss | services |
 | `components/{ActiveShoppingListItem,ShoppingProgressBar}/` | shopping: display | interfaces, ui |
 | `components/RecordLoader/` | ui: an edit screen's record, read again on each focus | — |
+| `components/ListLoader/` | ui: a list screen's records, read again on each focus | — |
+| `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
+| `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
 | `components/*Form/` | forms: create or edit one record | interfaces, services, ui |
 | `components/*List/` | lists: records with their actions | interfaces, services, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |
@@ -45,7 +48,8 @@
 - `scripts/` — commit message check, hook installer, coverage ratchet
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
-- `testing/` — shared test helpers (screens in a real drawer, edit screen records)
+- `testing/` — shared test helpers (screens in a real drawer, edit screen records,
+  fake file system, unreadable storage)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries

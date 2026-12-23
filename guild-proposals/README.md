@@ -35,3 +35,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Security — Pantry Planner, 2026-12-22
 - [An edit form starts from the stored record](2026-12-23-edit-form-starts-from-stored-record.md)
   — UX/Frontend — Pantry Planner, 2026-12-23
+- [A new error needs a check of every caller](2026-12-23-new-error-needs-caller-check.md)
+  — Product/Ideation — Pantry Planner, 2026-12-23

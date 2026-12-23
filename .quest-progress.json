@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T12:33:37Z",
+  "updatedAt": "2026-12-23T17:53:59Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -21,6 +21,21 @@
       "forgedAt": "2026-12-23T10:41:22Z",
       "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 and 2 go to test-gaps, 6 to accessibility-baseline, 3 and 5 need no action. Finding 4 was corrected at closing.",
       "baseline": { "recordedAt": "2026-12-23T11:07:09Z", "passing": 80, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-storage-read-failure",
+      "brief": "docs/features/fix-storage-read-failure.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T14:39:56Z",
+      "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 goes to test-gaps, 2 to fix-overlapping-loads, 6 to fix-silent-save-errors. Findings 3, 4 and 5 were corrected at closing. Also closes fix-failed-shop-reload.",
+      "baseline": { "recordedAt": "2026-12-23T15:01:00Z", "passing": 230, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

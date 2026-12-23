@@ -7,27 +7,7 @@
       "count": 1
     }
   },
-  "app/categories/index.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/markets/index.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/pantry-items/index.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/settings/index.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/shopping-list/index.tsx": {
     "max-lines-per-function": {
       "count": 1
     }

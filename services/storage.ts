@@ -7,14 +7,30 @@ export const STORAGE_KEYS = {
   CATEGORIES: '@app_categories',
 };
 
+// Only a key never written is an empty collection. A rejected read, or text that is not a JSON
+// array, is an error, so that no caller writes over data it could not read.
 export async function getStorageData<T>(key: string): Promise<T[]> {
   try {
     const jsonValue = await AsyncStorage.getItem(key);
-    return jsonValue != null ? JSON.parse(jsonValue) : [];
+
+    return jsonValue != null ? parseList<T>(jsonValue) : [];
   } catch (error) {
     console.error(`Error when reading data from key ${key}:`, error);
-    return [];
+    throw error;
   }
+}
+
+// The parser's message quotes the stored text, which is user data and must not reach the log.
+function parseList<T>(jsonValue: string): T[] {
+  let value: unknown;
+  try {
+    value = JSON.parse(jsonValue);
+  } catch {
+    value = undefined;
+  }
+
+  if (!Array.isArray(value)) throw new Error('Stored data is not a JSON array');
+  return value as T[];
 }
 
 export async function setStorageData<T>(key: string, value: T[]): Promise<void> {

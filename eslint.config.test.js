@@ -14,14 +14,13 @@ const COVERED = [
   'app/categories/[id]/index.tsx',
   'components/RecordLoader/index.tsx',
   'services/storage.ts',
-];
-const EXCEPTIONS = [
   'app/shopping-list/index.tsx',
   'app/markets/index.tsx',
   'app/pantry-items/index.tsx',
   'app/categories/index.tsx',
   'app/shopping-list/shop-now/[id]/index.tsx',
 ];
+const EXCEPTIONS = [];
 
 // ESLint loads its config with import(), which Jest cannot run, so ask a plain Node process.
 const SCRIPT = `

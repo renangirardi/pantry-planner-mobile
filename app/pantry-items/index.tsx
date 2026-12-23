@@ -1,8 +1,5 @@
-import { View, ScrollView, ActivityIndicator, Text } from 'react-native';
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
-
-import { Item } from 'interfaces/Item';
+import { View, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import Search from 'components/Search';
 import Container from 'components/Container';
@@ -11,31 +8,12 @@ import Button from 'components/Button';
 import ItemList from 'components/ItemList';
 import { getItems, searchItems } from 'services/item-service';
 import MessageBar from 'components/MessageBar';
+import ListLoader from 'components/ListLoader';
+
+const readItems = (query: string) => (query ? searchItems(query) : getItems());
 
 export default function Markets() {
   const router = useRouter();
-  const { query, status } = useLocalSearchParams();
-
-  const [items, setItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const data = query ? await searchItems(query.toString()) : await getItems();
-      setItems(data);
-    } catch (error) {
-      console.error('Error when loading items:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [query, status])
-  );
 
   return (
     <Container>
@@ -63,14 +41,9 @@ export default function Markets() {
             <Search placeholder="Search by item name or brand..."></Search>
           </View>
 
-          {loading ? (
-            <View className="items-center justify-center py-10">
-              <ActivityIndicator size="large" color="#16a34a" />
-              <Text className="mt-4 text-zinc-500">Loading items...</Text>
-            </View>
-          ) : (
-            <ItemList items={items} />
-          )}
+          <ListLoader read={readItems} noun="items" loadingText="Loading items..." color="#16a34a">
+            {(items) => <ItemList items={items} />}
+          </ListLoader>
         </View>
       </ScrollView>
     </Container>
