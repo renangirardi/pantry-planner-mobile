@@ -75,8 +75,6 @@ Known gaps against the criteria, found by reading the code and not by running th
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
 - Criterion 2: check-offs can be lost after using the Add window in shopping mode.
-- Criterion 3: with no items stored, the next launch writes the starter categories over restored
-  ones (**fix-reseed-overwrite**).
 
 Assumptions, for the developer to correct:
 

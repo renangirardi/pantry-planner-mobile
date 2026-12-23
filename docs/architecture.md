@@ -45,9 +45,9 @@ key-value store, as one JSON array per key (`services/storage.ts`):
 How it behaves:
 - **Every write rewrites a whole collection**: the service reads the
   array, changes one record and saves the array again.
-- **Only backup import writes several keys at once** (one transaction on
-  Android). No other write covers two keys, and nothing orders two writes that
-  overlap.
+- **Only backup import and the first-launch seed write several keys at once**
+  (one transaction on Android). No other write covers two keys, and nothing
+  orders two writes that overlap.
 - **No schema version** is stored with the data; only the backup file has one.
 - **A failed read is an error** (`getStorageData`): a rejected read, or
   stored text that is not a JSON array. Only a key never written, or `[]`,
@@ -58,10 +58,11 @@ How it behaves:
   (`utils/backup-validation.ts`).
 
 ### Starter data
-At launch, `services/seed.ts` writes `data/default-data.json` when the item
-list is empty and both items and categories could be read: 40 categories
-and 337 items. Written in bulk to avoid UI
-freezes and duplicated ids (README). Its ids are the same on every device.
+At launch, `services/seed.ts` writes `data/default-data.json` only if neither
+the items key nor the categories key was ever written (a key holding `[]` was
+written) and both could be read: 40 categories and 337 items, both keys in one
+`multiSet` call. Written in bulk to avoid UI freezes and duplicated ids
+(README). Its ids are the same on every device.
 
 ### Backup
 The user exports and imports a JSON file (`services/backup-service.ts`) with
@@ -69,9 +70,7 @@ the four collections and `schemaVersion: 1`. Import replaces the stored
 collections; it does not merge. It writes them in one `multiSet` call, all or
 nothing on Android, and does not read what is stored, so it also replaces
 damaged data. A file with no version is an old backup: the stored categories are
-left as they are. A version above 1 is refused. With no items stored, the next
-launch still writes the starter categories over the restored ones
-(**fix-reseed-overwrite**, "Starter data" above).
+left as they are. A version above 1 is refused.
 
 ## Data model
 Types are in `interfaces/`. Links are ids with no integrity check:

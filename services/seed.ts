@@ -1,22 +1,23 @@
-import { STORAGE_KEYS, getStorageData, setStorageData } from './storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { STORAGE_KEYS, readStorageData } from './storage';
 import mockData from 'data/default-data.json';
 
 export async function populateDatabaseWhenEmpty() {
   try {
-    const items = await getStorageData(STORAGE_KEYS.ITEMS);
+    // Both are read before deciding: either one being unreadable must stop the seed.
+    const items = await readStorageData(STORAGE_KEYS.ITEMS);
+    const categories = await readStorageData(STORAGE_KEYS.CATEGORIES);
 
-    if (items.length === 0) {
-      // Throws when the categories are unreadable, so the starter data never replaces them.
-      await getStorageData(STORAGE_KEYS.CATEGORIES);
-
+    // An empty list was emptied by the user or by an import, so it is not a first launch.
+    if (items === null && categories === null) {
       console.log('Empty database, creating mass mock...');
 
-      if (mockData.categories) {
-        await setStorageData(STORAGE_KEYS.CATEGORIES, mockData.categories);
-      }
-      if (mockData.items) {
-        await setStorageData(STORAGE_KEYS.ITEMS, mockData.items);
-      }
+      // Must stay one call: on Android it is one SQLite transaction, so both keys are written or
+      // neither is, and the next launch can try again.
+      await AsyncStorage.multiSet([
+        [STORAGE_KEYS.CATEGORIES, JSON.stringify(mockData.categories)],
+        [STORAGE_KEYS.ITEMS, JSON.stringify(mockData.items)],
+      ]);
 
       console.log('Massive Mock created successfully! 🎉');
     } else {
