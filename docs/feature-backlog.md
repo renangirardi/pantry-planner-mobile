@@ -62,8 +62,6 @@ Found by reading the code, not reproduced, unless the entry says so.
   as zero in shopping mode, so those aisles are not ordered (`utils/shopping-helpers.ts`).
 - **fix-removed-item-checks** — `planned`. Removing a checked item from a list keeps its check, so
   progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
-- **fix-list-without-items** — `planned`. An imported list with no `itemsIds` is accepted, but in
-  shopping mode adding an item to it fails with no message (`shop-now/[id]/index.tsx`).
 - **fix-deleted-item-refs** — `planned`. An item deleted from the pantry stays counted in existing
   lists but is not shown, so those lists can never be completed (`services/item-service.ts`).
 - **fix-modal-back-button** — `planned`. Android's back button probably does nothing in open
@@ -72,8 +70,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   not scan `utils/` (`utils/toastConfig.tsx`, `tailwind.config.js`).
 - **fix-item-name-error** — `planned`. Saving an item with no name shows "handleSubmit" as the
   error title (`components/ItemForm/index.tsx`).
-- **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws if
-  the list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-list-without-items** — `planned`. In shopping mode, adding or removing an item throws, with
+  no message, if an imported list has no `itemsIds` (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-second-delete-refresh** — `planned`. A second item, market or category deleted in a row
   stays on screen until the list reloads (reproduced for items, `components/ItemList/`).
 - **fix-blank-names** — `planned`. Items and markets can be saved with a name made only of spaces

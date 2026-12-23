@@ -16,11 +16,11 @@ export default function useShopModeSave() {
   const [isUnsaved, setIsUnsaved] = useState(false);
   // Edits start from the ref: a handler of an older render must not bring back older values.
   const latest = useRef<ShoppingList | null>(null);
-  const newestSave = useRef(0);
-  const loads = useRef(0);
+  // One object per load: a save is newer than another only within the same load.
+  const load = useRef({ saves: 0 });
 
   const reset = useCallback((loaded: ShoppingList | null) => {
-    loads.current += 1;
+    load.current = { saves: 0 };
     latest.current = loaded;
     setList(loaded);
     setIsUnsaved(false);
@@ -38,15 +38,15 @@ export default function useShopModeSave() {
     const updated = change(edit);
     if (!updated) return;
 
-    const thisSave = ++newestSave.current;
-    const savedAfterLoad = loads.current;
+    const savedIn = load.current;
+    const thisSave = ++savedIn.saves;
     // services/storage.ts logs the cause.
     const isRefused = await updateShoppingList(updated).then(
       () => false,
       () => true
     );
-    // A newer save carries the same changes, so only its result counts.
-    if (thisSave !== newestSave.current) return;
+    // A newer save of the same load carries the same changes, so only its result counts.
+    if (thisSave !== savedIn.saves) return;
 
     if (isRefused) {
       Toast.show({
@@ -56,7 +56,7 @@ export default function useShopModeSave() {
       });
     }
     // A list loaded since then shows what is stored, so the notice no longer applies to it.
-    if (savedAfterLoad === loads.current) setIsUnsaved(isRefused);
+    if (savedIn === load.current) setIsUnsaved(isRefused);
   };
 
   return { list, isUnsaved, reset, change, save };

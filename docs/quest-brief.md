@@ -74,6 +74,7 @@ Known gaps against the criteria, found by reading the code and not by running th
 `planned` fix in `docs/feature-backlog.md`:
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
+- Criterion 2: two saves at almost the same time can erase a check-off (**fix-overlapping-saves**).
 
 Assumptions, for the developer to correct:
 
