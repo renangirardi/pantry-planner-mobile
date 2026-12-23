@@ -1,2 +1,2 @@
-# Git runs these with sh: keep LF on Windows.
-.githooks/* text eol=lf
+# LF everywhere: Prettier rejects CRLF, and Git runs the files in .githooks/ with sh.
+* text=auto eol=lf
