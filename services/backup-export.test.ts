@@ -18,6 +18,7 @@ const collections = {
   ],
   items: [{ id: 'i1', name: 'Milk', categoryId: 'c1' }],
   shoppingLists: [{ id: 'l1', name: 'Week', checkedItemsIds: ['i1'] }],
+  categories: [{ id: 'c1', name: 'Pet food' }],
 };
 
 const EXPORTS = [
@@ -33,17 +34,22 @@ beforeEach(async () => {
   await AsyncStorage.setItem(STORAGE_KEYS.MARKETS, JSON.stringify(collections.markets));
   await AsyncStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(collections.items));
   await AsyncStorage.setItem(STORAGE_KEYS.SHOPPINGLISTS, JSON.stringify(collections.shoppingLists));
+  await AsyncStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(collections.categories));
 });
 
 describe.each(EXPORTS)('export by $name', ({ platform, run }) => {
-  it('writes the three collections as stored', async () => {
+  it('writes the four collections as stored', async () => {
     jest.replaceProperty(Platform, 'OS', platform);
 
     await expect(run()).resolves.toBe(true);
 
     const [content] = [...files.values()];
     expect(files.size).toBe(1);
-    expect(JSON.parse(content)).toEqual({ ...collections, exportDate: expect.any(String) });
+    expect(JSON.parse(content)).toEqual({
+      schemaVersion: 1,
+      ...collections,
+      exportDate: expect.any(String),
+    });
   });
 });
 
