@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T19:25:32Z",
+  "updatedAt": "2026-12-23T19:30:58Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -62,14 +62,15 @@
     {
       "slug": "fix-reseed-overwrite",
       "brief": "docs/features/fix-reseed-overwrite.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-23T19:04:16Z",
+      "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 and 2 go to test-gaps. Finding 3 was corrected at closing.",
       "baseline": { "recordedAt": "2026-12-23T19:04:16Z", "passing": 551, "failing": [] },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "pending", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

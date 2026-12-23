@@ -49,7 +49,8 @@ How it behaves:
   (one transaction on Android). No other write covers two keys, and nothing
   orders two writes that overlap.
 - **No schema version** is stored with the data; only the backup file has one.
-- **A failed read is an error** (`getStorageData`): a rejected read, or
+- **A failed read is an error** (`readStorageData`, which
+  `getStorageData` uses): a rejected read, or
   stored text that is not a JSON array. Only a key never written, or `[]`,
   is empty. So create, update, delete, the launch seed and export write
   nothing over data they could not read. Import reads nothing stored.
