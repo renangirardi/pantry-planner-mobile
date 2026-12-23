@@ -32,7 +32,7 @@ Found by reading the code, not reproduced, unless the entry says so.
   save replaces all records with only the new one (`services/storage.ts`).
 - **fix-stale-edit-forms** — `done`. Reopening an edit screen shows old data, and saving it
   overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
-- **fix-silent-save-errors** — `planned`. In shopping mode a failed save shows no message, so
+- **fix-silent-save-errors** — `in-progress`. In shopping mode a failed save shows no message, so
   checks and added items can be lost unnoticed (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-dropped-rows** — `planned`. Saving silently discards aisles without a name and locations
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
