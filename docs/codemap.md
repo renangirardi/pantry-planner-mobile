@@ -45,7 +45,8 @@
 - `scripts/` — commit message check, hook installer, coverage ratchet
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
-- `testing/` — shared test helpers (screens in a real drawer, edit screen records)
+- `testing/` — shared test helpers (screens in a real drawer, edit screen records,
+  fake file system)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries
