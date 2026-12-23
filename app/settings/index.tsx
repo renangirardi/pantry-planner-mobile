@@ -10,8 +10,9 @@ import Button from 'components/Button';
 import Modal from 'components/Modal';
 import MessageBar from 'components/MessageBar';
 import ExportButton from 'components/ExportButton';
+import ImportBackupModal from 'components/ImportBackupModal';
 
-import { exportDataToShare, exportDataToDevice, importDataFromFile } from 'services/backup-service';
+import { exportDataToShare, exportDataToDevice } from 'services/backup-service';
 import { resetAllTutorials } from 'services/tutorial-service';
 export default function Settings() {
   const router = useRouter();
@@ -64,34 +65,6 @@ export default function Settings() {
         type: 'customError',
         text1: 'Error saving to device.',
         text2: 'Could not save the backup file.',
-      });
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  const handleConfirmImport = async () => {
-    setIsProcessing(true);
-    try {
-      const success = await importDataFromFile();
-      if (success) {
-        setIsImportModalOpen(false);
-        Toast.show({
-          type: 'customSuccess',
-          text1: 'Your data has been restored!',
-          text2: 'It is time to shop!',
-        });
-        router.replace('/');
-      } else {
-        setIsImportModalOpen(false);
-      }
-    } catch (error) {
-      console.log('Error: ', error);
-      setIsImportModalOpen(false);
-      Toast.show({
-        type: 'customError',
-        text1: 'The selected file is invalid.',
-        text2: 'Please select a valid backup file to import.',
       });
     } finally {
       setIsProcessing(false);
@@ -182,8 +155,8 @@ export default function Settings() {
                 <Text className="text-lg font-bold text-zinc-100">Data Management</Text>
               </View>
               <Text className="mb-6 text-sm text-zinc-400">
-                Create a backup of your markets, items, and shopping lists to avoid losing your data
-                if you change phones or reinstall the app.
+                Create a backup of your markets, items, categories, and shopping lists to avoid
+                losing your data if you change phones or reinstall the app.
               </Text>
 
               <View className="gap-4">
@@ -265,20 +238,12 @@ export default function Settings() {
         </Button>
       </Modal>
 
-      <Modal
+      <ImportBackupModal
         isOpen={isImportModalOpen}
         onClose={() => setIsImportModalOpen(false)}
-        onConfirm={handleConfirmImport}
-        title="Import Warning"
-        confirmText="Yes, Replace"
-        confirmVariant="danger"
-        isLoading={isProcessing}>
-        <Text className="text-base text-zinc-300">
-          Importing a backup file will{' '}
-          <Text className="font-bold text-red-400">replace and delete</Text> all your current data.
-          Do you wish to continue?
-        </Text>
-      </Modal>
+        isProcessing={isProcessing}
+        onProcessingChange={setIsProcessing}
+      />
 
       <Modal
         isOpen={isResetTutorialModalOpen}

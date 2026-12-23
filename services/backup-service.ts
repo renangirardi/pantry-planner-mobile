@@ -3,7 +3,7 @@ import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import { assertValidBackup } from 'utils/backup-validation';
+import { BACKUP_VERSION, assertValidBackup, type Backup } from 'utils/backup-validation';
 import { STORAGE_KEYS, getStorageData } from './storage';
 
 async function getBackupDataString() {
@@ -11,15 +11,34 @@ async function getBackupDataString() {
   const markets = await getStorageData(STORAGE_KEYS.MARKETS);
   const items = await getStorageData(STORAGE_KEYS.ITEMS);
   const shoppingLists = await getStorageData(STORAGE_KEYS.SHOPPINGLISTS);
+  const categories = await getStorageData(STORAGE_KEYS.CATEGORIES);
 
   const backupData = {
+    schemaVersion: BACKUP_VERSION,
     markets,
     items,
     shoppingLists,
+    categories,
     exportDate: new Date().toISOString(),
   };
 
   return JSON.stringify(backupData, null, 2);
+}
+
+// Reads nothing stored, so it also replaces damaged data.
+async function replaceStoredData(backup: Backup) {
+  const collections: [string, unknown[]][] = [
+    [STORAGE_KEYS.MARKETS, backup.markets],
+    [STORAGE_KEYS.ITEMS, backup.items],
+    [STORAGE_KEYS.SHOPPINGLISTS, backup.shoppingLists],
+  ];
+  // An old backup has no categories: the stored ones are not written at all.
+  if (backup.schemaVersion === BACKUP_VERSION) {
+    collections.push([STORAGE_KEYS.CATEGORIES, backup.categories]);
+  }
+
+  // Must stay one call: on Android it is one SQLite transaction, so every key changes or none does.
+  await AsyncStorage.multiSet(collections.map(([key, value]) => [key, JSON.stringify(value)]));
 }
 
 export async function exportDataToShare() {
@@ -91,12 +110,7 @@ export async function importDataFromFile() {
 
     assertValidBackup(backupData);
 
-    await AsyncStorage.setItem(STORAGE_KEYS.MARKETS, JSON.stringify(backupData.markets));
-    await AsyncStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(backupData.items));
-    await AsyncStorage.setItem(
-      STORAGE_KEYS.SHOPPINGLISTS,
-      JSON.stringify(backupData.shoppingLists)
-    );
+    await replaceStoredData(backupData);
 
     return true;
   } catch (error) {

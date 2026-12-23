@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T17:53:59Z",
+  "updatedAt": "2026-12-23T18:58:31Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -36,6 +36,21 @@
       "forgedAt": "2026-12-23T14:39:56Z",
       "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 goes to test-gaps, 2 to fix-overlapping-loads, 6 to fix-silent-save-errors. Findings 3, 4 and 5 were corrected at closing. Also closes fix-failed-shop-reload.",
       "baseline": { "recordedAt": "2026-12-23T15:01:00Z", "passing": 230, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-backup-categories",
+      "brief": "docs/features/fix-backup-categories.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T18:02:04Z",
+      "note": "Warden findings accepted as-is by the developer on 2026-12-23: 1 stays in fix-backup-messages, 3 needs a real import on a phone before the merge. Finding 2 was corrected at closing.",
+      "baseline": { "recordedAt": "2026-12-23T18:17:19Z", "passing": 476, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

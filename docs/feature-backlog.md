@@ -21,7 +21,7 @@ Each entry: one to two sentences, tagged with a status.
 
 Found by reading the code, not reproduced, unless the entry says so.
 
-- **fix-backup-categories** — `planned`. Export and import leave out categories, so custom ones
+- **fix-backup-categories** — `done`. Export and import leave out categories, so custom ones
   are lost when moving to another device (`services/backup-service.ts`).
 - **fix-reseed-overwrite** — `planned`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
@@ -76,7 +76,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   stays on screen until the list reloads (reproduced for items, `components/ItemList/`).
 - **fix-blank-names** — `planned`. Items and markets can be saved with a name made only of spaces
   (`components/ItemForm/`, `components/MarketForm/`).
-- **fix-backup-messages** — `planned`. Every import error says the file is invalid, and saving
+- **fix-backup-messages** — `planned`. Every import error says the file is invalid, even a full
+  disk, so a good backup may be thrown away (`components/ImportBackupModal/index.tsx`). Saving
   always says "Downloads", whatever folder was picked (`app/settings/index.tsx`).
 - **fix-toast-colors** — `planned`. List toasts use an unknown area and lose their color; two
   delete errors use the library's default style (`utils/toastConfig.tsx`).
@@ -86,7 +87,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-cancel-backup-error** — `planned`. Cancelling the folder choice when saving a backup shows
   an error, because Android reports it as a failure (`services/backup-service.ts`).
 - **fix-import-error-log** — `planned`. Importing a broken backup logs the parser's error, which may
-  quote user data (`services/backup-service.ts`, `app/settings/index.tsx`).
+  quote user data (`services/backup-service.ts`, `components/ImportBackupModal/index.tsx`).
 - **fix-tutorial-reset-message** — `planned`. Settings says "Tutorials Reset!" even when the reset
   failed, because the error is hidden (`services/tutorial-service.ts`).
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
@@ -98,7 +99,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   keep CI red and block `/quest-ship`. The upgrade alone leaves 16 (`plist`, `parse5`), which also
   need npm `overrides` (untested) or upstream fixes.
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
-  timestamps, moving the data already on the phone. Do it before **shared-lists**.
+  timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
+  read back a collection over about 2 MB (not tested; the starter items take 23 KB).
 - **tidy-utils** — `planned`. Split `utils/` by responsibility, keep one `AREA_THEMES`, and remove
   unused props and Portuguese comments.
 - **accessibility-baseline** — `planned`. Add screen reader labels and states, enough contrast and

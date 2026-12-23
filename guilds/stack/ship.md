@@ -49,7 +49,7 @@ EAS uses `.easignore` **instead of** every `.gitignore`: it is a copy of
 
 ## Logs, metrics and alerts
 None. Errors go to `console.error`, and three to `console.log` (settings
-screen), so they are seen only during development. No
+screen and import dialog), so they are seen only during development. No
 crash reporting or analytics is installed.
 
 ## Rollback

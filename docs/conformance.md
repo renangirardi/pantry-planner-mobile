@@ -21,7 +21,7 @@ files, both written by guildhall: `.claude/quest-manifest.json` and
 | 1 | Data, "Storage engine and schema history" | `storage.ts` | Loremaster | backlog |
 | 2 | Data, "Records that fail their schema" | `storage.ts` | Loremaster | backlog |
 | 3 | Data, "Durability": import validated | `backup-service.ts` | Loremaster | fix now |
-| 4 | Data, "Durability": version, atomic | `backup-service.ts` | Loremaster | backlog |
+| 4 | Data, "Durability": version, atomic | `backup-service.ts` | Loremaster | fix now |
 | 5 | Data, "Modeling": UUID ids | `MarketForm`, `data/` | Loremaster | backlog |
 | 6 | Data, "Modeling": timestamps | `interfaces/`, list UI | Loremaster | backlog |
 | 7 | Data, deletion of a referenced record | `services/` | Loremaster | backlog |
@@ -72,9 +72,10 @@ means it was added to `docs/feature-backlog.md` by this adoption.
    `utils/backup-validation.ts` checks every record before anything is
    written; tests in `services/backup-service.test.ts` and
    `utils/backup-validation.test.ts`.
-4. The backup has no `schemaVersion`, and import writes three keys one by
-   one, so a failure leaves a mix of old and new data. Do it with
-   **fix-backup-categories**, which already changes the format.
+4. The backup had no `schemaVersion`, and import wrote three keys one by
+   one. Done on 2026-12-23 by **fix-backup-categories**: the file has
+   `schemaVersion: 1`, and import writes every key in one `multiSet` call, all
+   or nothing on Android (not checked on iOS).
 5. Aisle ids come from the clock (`components/MarketForm/index.tsx:37,51`),
    and 292 of 377 starter ids are short codes. Part of **durable-storage**.
 6. Only lists have `createdAt`, set by the UI; nothing has `updatedAt`.

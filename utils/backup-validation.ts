@@ -1,6 +1,25 @@
 // Shape of a backup file. It rejects only what would crash or corrupt the app:
 // optional fields may be missing or null, and unknown fields are kept.
 
+export const BACKUP_VERSION = 1;
+
+interface Records {
+  markets: unknown[];
+  items: unknown[];
+  shoppingLists: unknown[];
+}
+
+// A file with no version is an old backup: it was made before categories were included.
+export type Backup = Records &
+  ({ schemaVersion?: undefined } | { schemaVersion: typeof BACKUP_VERSION; categories: unknown[] });
+
+export class NewerBackupError extends Error {
+  constructor() {
+    super('Backup made by a newer version of the app');
+    this.name = 'NewerBackupError';
+  }
+}
+
 type Fields = Record<string, unknown>;
 
 function isObject(value: unknown): value is Fields {
@@ -43,9 +62,23 @@ const isShoppingList = (value: unknown) =>
   isOptional(value.checkedItemsIds, (ids) => isListOf(ids, isText)) &&
   isOptional(value.itemQuantities, isQuantities);
 
-export function assertValidBackup(backup: unknown): void {
+const isNewerVersion = (version: unknown) =>
+  Number.isInteger(version) && (version as number) > BACKUP_VERSION;
+
+// A category is only an id and a name here: its number is not checked.
+const hasCategoriesOfItsVersion = (backup: Fields) =>
+  backup.schemaVersion === undefined ||
+  (backup.schemaVersion === BACKUP_VERSION && isListOf(backup.categories, isRecord));
+
+export function assertValidBackup(backup: unknown): asserts backup is Backup {
+  // Before the records: a newer version may have given them another shape.
+  if (isObject(backup) && isNewerVersion(backup.schemaVersion)) {
+    throw new NewerBackupError();
+  }
+
   const valid =
     isObject(backup) &&
+    hasCategoriesOfItsVersion(backup) &&
     isListOf(backup.markets, isMarket) &&
     isListOf(backup.items, isItem) &&
     isListOf(backup.shoppingLists, isShoppingList);
