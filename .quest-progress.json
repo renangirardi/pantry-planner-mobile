@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-22T21:33:53Z",
+  "updatedAt": "2026-12-23T11:07:09Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -13,6 +13,21 @@
       "warden": { "status": "done", "checkpoint": "approved" }
     }
   },
-  "features": [],
+  "features": [
+    {
+      "slug": "fix-stale-edit-forms",
+      "brief": "docs/features/fix-stale-edit-forms.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T10:41:22Z",
+      "baseline": { "recordedAt": "2026-12-23T11:07:09Z", "passing": 80, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
+      }
+    }
+  ],
   "deploys": []
 }
