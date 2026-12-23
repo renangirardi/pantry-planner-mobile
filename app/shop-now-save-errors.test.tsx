@@ -1,35 +1,33 @@
 // Brief fix-silent-save-errors, through the real shopping mode screen. The list has Milk, with
-// quantity "2 un", and Bread, nothing checked.
-import { Text } from 'react-native';
+// quantity "2 un", and Bread, nothing checked. The order of results: shop-now-save-order.test.tsx.
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
 
-import ShopNow from 'app/shopping-list/shop-now/[id]';
 import { STORAGE_KEYS } from 'services/storage';
-import { renderApp, seed, stored, visit } from 'testing/app-router';
-import { holdReads, list, press, seedAll } from 'testing/edit-screens';
+import { visit } from 'testing/app-router';
+import { list, press } from 'testing/edit-screens';
 import { UNREADABLE, raw, repairReads } from 'testing/unreadable';
+import {
+  PATH,
+  READ_LOG,
+  REFUSED,
+  WRITE_LOG,
+  checked,
+  expectLogged,
+  notice,
+  open,
+  storedList,
+  toasts,
+} from 'testing/shop-mode';
 
 const { SHOPPINGLISTS } = STORAGE_KEYS;
-const both = { ...list, itemsIds: ['i1', 'i2'] };
-const PATH = '/shopping-list/shop-now/l1';
-const NOTICE = 'Not saved yet. Your next change will try again.';
-const REFUSED = {
-  type: 'customError',
-  text1: 'Error saving list',
-  text2: 'Your latest changes are not saved.',
-};
 // The brand in parentheses is written only in the Add window, never in the list behind it.
 const BREAD_OPTION = /\(Oven\)/;
 
 const setItem = jest.mocked(AsyncStorage.setItem);
-const realSet = setItem.getMockImplementation()!;
 const refuseWrites = () =>
   void setItem.mockImplementation(() => Promise.reject(new Error('disk full')));
-const WRITE_LOG = `Error when saving data to key ${SHOPPINGLISTS}:`;
-const READ_LOG = `Error when reading data from key ${SHOPPINGLISTS}:`;
-
 /** Each refuses every save until repaired; `logged` proves that the stubbed failure happened. */
 const REFUSALS = [
   {
@@ -47,28 +45,6 @@ const REFUSALS = [
   })),
 ];
 
-type Held = { finish: () => Promise<void>; fail: () => Promise<void> }[];
-
-/** Holds every write until the test ends it. */
-function holdWrites() {
-  const held: Held = [];
-  setItem.mockImplementation(
-    (key, value) =>
-      new Promise((resolve, reject) => {
-        held.push({
-          finish: async () => act(async () => resolve(await realSet(key, value))),
-          fail: async () => act(async () => reject(new Error('disk full'))),
-        });
-      })
-  );
-  return held;
-}
-
-const HELD = [
-  { how: 'a failed write', logged: WRITE_LOG, hold: holdWrites },
-  { how: 'an unreadable collection', logged: READ_LOG, hold: () => holdReads(SHOPPINGLISTS).held },
-];
-
 beforeEach(() => jest.spyOn(console, 'error').mockImplementation(() => {}));
 
 afterEach(() => {
@@ -76,31 +52,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function open(record: typeof list = both) {
-  await seedAll();
-  await seed(SHOPPINGLISTS, [record]);
-  renderApp({
-    'shopping-list/index': () => <Text>Every list</Text>,
-    'shopping-list/shop-now/[id]/index': ShopNow,
-  });
-  await visit(PATH);
-  await screen.findByText(/Milk/);
-  jest.mocked(Toast.show).mockClear();
-}
-
-/** Presses without waiting for the save, which the test holds open. */
-const tap = async (text: string | RegExp) =>
-  act(async () => void fireEvent.press(screen.getByText(text)));
-
 const typeQuantity = async (from: string, to: string) =>
   act(async () => fireEvent.changeText(screen.getByDisplayValue(from), to));
-
-const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => options);
-const notice = () => screen.queryByText(NOTICE);
-const storedList = async () => (await stored(SHOPPINGLISTS))[0];
-const checked = async () => (await storedList()).checkedItemsIds;
-const expectLogged = (message: string) =>
-  expect(console.error).toHaveBeenCalledWith(message, expect.anything());
 
 describe.each(REFUSALS)('shopping mode when saves are refused by $how', ({ refuse, logged }) => {
   it('criterion 1: a refused check is reported and kept', async () => {
@@ -211,77 +164,6 @@ it('criterion 3: neither save of the Add window drops a check', async () => {
   await press('Done');
   expect(setItem).toHaveBeenCalledTimes(2);
   expect(await checked()).toEqual(['i1']);
-});
-
-describe.each(HELD)('two running saves, the older refused by $how', ({ hold, logged }) => {
-  it('criterion 5: an older failure after a newer success changes nothing', async () => {
-    await open();
-    const held = hold();
-    await tap(/Milk/);
-    await tap(/Bread/);
-    expect(held).toHaveLength(2);
-
-    await held[1].finish();
-    await held[0].fail();
-
-    expectLogged(logged);
-    expect(JSON.parse((await raw(SHOPPINGLISTS))!)[0].checkedItemsIds).toEqual(['i1', 'i2']);
-    expect(toasts()).toEqual([]);
-    expect(notice()).toBeNull();
-  });
-});
-
-describe('shopping mode, the order of results', () => {
-  it('keeps the notice when an older save succeeds after the newer one failed', async () => {
-    await open();
-    const held = holdWrites();
-    await tap(/Milk/);
-    await tap(/Bread/);
-
-    await held[1].fail();
-    await held[0].finish();
-
-    expectLogged(WRITE_LOG);
-    expect(await checked()).toEqual(['i1']);
-    expect(notice()).toBeTruthy();
-    expect(toasts()).toEqual([REFUSED]);
-  });
-
-  it('says nothing about an older failure while the newer save is running', async () => {
-    await open();
-    const held = holdWrites();
-    await tap(/Milk/);
-    await tap(/Bread/);
-
-    await held[0].fail();
-
-    expectLogged(WRITE_LOG);
-    expect(notice()).toBeNull();
-    expect(toasts()).toEqual([]);
-    await held[1].fail();
-    expect(notice()).toBeTruthy();
-    expect(toasts()).toEqual([REFUSED]);
-  });
-
-  it.each([
-    { when: 'while the user is away', returnsFirst: false },
-    { when: 'after the user came back', returnsFirst: true },
-  ])('shows the toast but no notice for a save that fails $when', async ({ returnsFirst }) => {
-    await open();
-    const held = holdWrites();
-    await tap(/Milk/);
-    await visit('/');
-    if (returnsFirst) await visit(PATH);
-    jest.mocked(Toast.show).mockClear();
-
-    await held[0].fail();
-    if (!returnsFirst) await visit(PATH);
-
-    expectLogged(WRITE_LOG);
-    expect(await screen.findByText('0 of 2 items')).toBeTruthy();
-    expect(toasts()).toEqual([REFUSED]);
-    expect(notice()).toBeNull();
-  });
 });
 
 describe('shopping mode, later changes and quick taps', () => {
