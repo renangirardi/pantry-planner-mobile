@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T18:58:31Z",
+  "updatedAt": "2026-12-23T19:09:18Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -57,6 +57,19 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-reseed-overwrite",
+      "brief": "docs/features/fix-reseed-overwrite.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T19:04:16Z",
+      "baseline": { "recordedAt": "2026-12-23T19:04:16Z", "passing": 551, "failing": [] },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],

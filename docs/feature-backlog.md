@@ -23,7 +23,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 - **fix-backup-categories** — `done`. Export and import leave out categories, so custom ones
   are lost when moving to another device (`services/backup-service.ts`).
-- **fix-reseed-overwrite** — `planned`. When the item list is empty at launch, the starter data
+- **fix-reseed-overwrite** — `in-progress`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
 - **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
   closing it, saves an outdated list and drops check-offs
