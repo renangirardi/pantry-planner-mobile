@@ -62,6 +62,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   as zero in shopping mode, so those aisles are not ordered (`utils/shopping-helpers.ts`).
 - **fix-removed-item-checks** — `planned`. Removing a checked item from a list keeps its check, so
   progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
+- **fix-list-without-items** — `planned`. An imported list with no `itemsIds` is accepted, but in
+  shopping mode adding an item to it fails with no message (`shop-now/[id]/index.tsx`).
 - **fix-deleted-item-refs** — `planned`. An item deleted from the pantry stays counted in existing
   lists but is not shown, so those lists can never be completed (`services/item-service.ts`).
 - **fix-modal-back-button** — `planned`. Android's back button probably does nothing in open

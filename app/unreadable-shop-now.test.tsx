@@ -105,7 +105,7 @@ describe.each(UNREADABLE)('a check tapped in an open list after $how', ({ damage
     await damage(SHOPPINGLISTS);
     const before = await raw(SHOPPINGLISTS);
 
-    // The handler may reject (fix-silent-save-errors); only the stored text is under test.
+    // What a refused save shows is fix-silent-save-errors; only the stored text is under test.
     await press(/Milk/).catch(() => {});
 
     expect(await raw(SHOPPINGLISTS)).toBe(before);

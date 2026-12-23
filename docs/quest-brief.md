@@ -74,7 +74,6 @@ Known gaps against the criteria, found by reading the code and not by running th
 `planned` fix in `docs/feature-backlog.md`:
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
-- Criterion 2: check-offs can be lost after using the Add window in shopping mode.
 
 Assumptions, for the developer to correct:
 

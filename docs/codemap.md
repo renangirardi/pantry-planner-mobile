@@ -25,6 +25,7 @@
 | `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
 | `components/ImportBackupModal/` | ui: import dialog and error toasts | services, utils, ui |
 | `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
+| `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services |
 | `components/*Form/` | forms: create or edit one record | interfaces, services, ui |
 | `components/*List/` | lists: records with their actions | interfaces, services, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |
