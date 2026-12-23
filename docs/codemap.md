@@ -4,7 +4,7 @@
 > of truth. Updated 2026-12-23 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
-> `forms`, `lists`, `shopping`). `ui` covers all seven `ui` rows.
+> `forms`, `lists`, `shopping`). `ui` covers all nine `ui` rows.
 
 ## Modules
 | Path | Responsibility | Depends on |

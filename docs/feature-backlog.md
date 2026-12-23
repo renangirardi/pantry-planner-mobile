@@ -28,7 +28,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
   closing it, saves an outdated list and drops check-offs
   (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
-- **fix-storage-read-failure** — `in-progress`. A failed read looks like an empty list, so the next
+- **fix-storage-read-failure** — `done`. A failed read looks like an empty list, so the next
   save replaces all records with only the new one (`services/storage.ts`).
 - **fix-stale-edit-forms** — `done`. Reopening an edit screen shows old data, and saving it
   overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
@@ -38,14 +38,17 @@ Found by reading the code, not reproduced, unless the entry says so.
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
 - **fix-false-save-success** — `planned`. Saving a record that is no longer found writes nothing but
   still shows "Updated!" (the update functions in `services/`).
-- **fix-failed-shop-reload** — `planned`. If shopping mode fails to reload a list, the next check
-  saves the older copy with only that check (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-failed-shop-reload** — `done`, with **fix-storage-read-failure**. If shopping mode fails to
+  reload a list, the next check saves the older copy with only that check
+  (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-overlapping-saves** — `planned`. Two saves at almost the same time can erase each other,
   such as a check-off and "Update List"; a late save also moves the user to the list screen
   (reproduced with delayed writes, `services/` and the forms).
 - **fix-overlapping-loads** — `planned`. Opening a second list quickly in shopping mode can show the
   first one, and checks go to it (`app/shopping-list/shop-now/[id]/index.tsx`). On list screens, an
-  older search can replace a newer result. A late failure can also hide what loaded after it.
+  older search can replace a newer result. A late failure can also hide what loaded after it, a late
+  "not found" can navigate after the user left, and pickers can drop a record just created. Ignore
+  results from earlier visits, as `components/RecordLoader/` does.
 
 ### Fixes: wrong behavior
 
@@ -82,6 +85,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   edit screen does the same (`app/*/[id]/index.tsx`).
 - **fix-cancel-backup-error** — `planned`. Cancelling the folder choice when saving a backup shows
   an error, because Android reports it as a failure (`services/backup-service.ts`).
+- **fix-import-error-log** — `planned`. Importing a broken backup logs the parser's error, which may
+  quote user data (`services/backup-service.ts`, `app/settings/index.tsx`).
 - **fix-tutorial-reset-message** — `planned`. Settings says "Tutorials Reset!" even when the reset
   failed, because the error is hidden (`services/tutorial-service.ts`).
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
@@ -100,7 +105,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   48 px touch targets, and announce loading and "not found" (`components/RecordLoader/`). Do it
   before **play-store-release**.
 - **test-gaps** — `planned`. Clear the toast spy between tests, so the category save-error test can
-  fail (`testing/app-router.tsx`), and check the whole exception list in `eslint.config.test.js`.
+  fail (`testing/app-router.tsx`), check the whole exception list in `eslint.config.test.js`,
+  and let `rejectReads` fail two collections at once (`testing/unreadable.ts`).
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features

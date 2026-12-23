@@ -27,7 +27,9 @@
 | types | `interfaces/` |
 | `/components` | `components/` |
 | `/app` | `app/` |
-| `testing/`, `mocks/` | missing; created when first needed |
+| `testing/` | `testing/`, shared test helpers |
+| `mocks/` | missing; created when first needed |
+| hooks | `components/<Name>/index.ts`, exported as `use<Name>` |
 
 - New business rules go to `utils/`, one file per subject, with no import
   from `react`, `react-native`, `components/` or `app/`.
