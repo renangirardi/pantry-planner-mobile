@@ -28,7 +28,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-lost-check-offs** — `planned`. Toggling an item in the Add window of shopping mode, or
   closing it, saves an outdated list and drops check-offs
   (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
-- **fix-storage-read-failure** — `planned`. A failed read looks like an empty list, so the next
+- **fix-storage-read-failure** — `in-progress`. A failed read looks like an empty list, so the next
   save replaces all records with only the new one (`services/storage.ts`).
 - **fix-stale-edit-forms** — `done`. Reopening an edit screen shows old data, and saving it
   overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
@@ -43,6 +43,9 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-overlapping-saves** — `planned`. Two saves at almost the same time can erase each other,
   such as a check-off and "Update List"; a late save also moves the user to the list screen
   (reproduced with delayed writes, `services/` and the forms).
+- **fix-overlapping-loads** — `planned`. Opening a second list quickly in shopping mode can show the
+  first one, and checks go to it (`app/shopping-list/shop-now/[id]/index.tsx`). On list screens, an
+  older search can replace a newer result.
 
 ### Fixes: wrong behavior
 
@@ -77,6 +80,12 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-category-delete-return** — `planned`. Deleting a category from its edit screen goes to Home,
   not the category list (reproduced, `components/CategoryForm/index.tsx`). A failed read on any
   edit screen does the same (`app/*/[id]/index.tsx`).
+- **fix-cancel-backup-error** — `planned`. Cancelling the folder choice when saving a backup shows
+  an error, because Android reports it as a failure (`services/backup-service.ts`).
+- **fix-tutorial-reset-message** — `planned`. Settings says "Tutorials Reset!" even when the reset
+  failed, because the error is hidden (`services/tutorial-service.ts`).
+- **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
+  (`app/shopping-list/shop-now/[id]/index.tsx`).
 
 ### Technical work
 
