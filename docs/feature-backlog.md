@@ -30,12 +30,16 @@ Found by reading the code, not reproduced, unless the entry says so.
   (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-storage-read-failure** — `planned`. A failed read looks like an empty list, so the next
   save replaces all records with only the new one (`services/storage.ts`).
-- **fix-stale-edit-forms** — `planned`. Reopening an edit screen shows old data, and saving it
+- **fix-stale-edit-forms** — `in-progress`. Reopening an edit screen shows old data, and saving it
   overwrites newer changes such as check-offs (reproduced for lists, `app/*/[id]/index.tsx`).
 - **fix-silent-save-errors** — `planned`. In shopping mode a failed save shows no message, so
   checks and added items can be lost unnoticed (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-dropped-rows** — `planned`. Saving silently discards aisles without a name and locations
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
+- **fix-false-save-success** — `planned`. Saving a record that is no longer found writes nothing but
+  still shows "Updated!" (the update functions in `services/`).
+- **fix-failed-shop-reload** — `planned`. If shopping mode fails to reload a list, the next check
+  saves the older copy with only that check (`app/shopping-list/shop-now/[id]/index.tsx`).
 
 ### Fixes: wrong behavior
 
@@ -67,6 +71,9 @@ Found by reading the code, not reproduced, unless the entry says so.
   always says "Downloads", whatever folder was picked (`app/settings/index.tsx`).
 - **fix-toast-colors** — `planned`. List toasts use an unknown area and lose their color; two
   delete errors use the library's default style (`utils/toastConfig.tsx`).
+- **fix-category-delete-return** — `planned`. Deleting a category from its edit screen goes to Home,
+  not the category list (reproduced, `components/CategoryForm/index.tsx`). A failed read on any
+  edit screen does the same (`app/*/[id]/index.tsx`).
 
 ### Technical work
 
