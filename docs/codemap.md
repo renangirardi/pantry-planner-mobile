@@ -21,6 +21,9 @@
 | `components/MessageBar/` | ui: help message the user can dismiss | services |
 | `components/{ActiveShoppingListItem,ShoppingProgressBar}/` | shopping: display | interfaces, ui |
 | `components/RecordLoader/` | ui: an edit screen's record, read again on each focus | — |
+| `components/ListLoader/` | ui: a list screen's records, read again on each focus | — |
+| `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
+| `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
 | `components/*Form/` | forms: create or edit one record | interfaces, services, ui |
 | `components/*List/` | lists: records with their actions | interfaces, services, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |

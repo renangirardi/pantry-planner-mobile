@@ -7,8 +7,8 @@
   },
   "./services/": {
     "lines": 92,
-    "statements": 92,
+    "statements": 93,
     "functions": 94,
-    "branches": 77
+    "branches": 82
   }
 }

@@ -1,14 +1,12 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import * as Crypto from 'expo-crypto';
 
 import { createItem, updateItem, deleteItem } from 'services/item-service';
 import { getMarkets } from 'services/market-service';
 import { getCategories } from 'services/category-service';
-import { Market } from 'interfaces/Market';
-import { Category } from 'interfaces/Category';
 import { ItemLocation } from 'interfaces/ItemLocation';
 import { Item } from 'interfaces/Item';
 
@@ -20,6 +18,7 @@ import SingleSelectModal from 'components/SingleSelectModal';
 import ContextualShortcutModal from 'components/ContextualShortcutModal';
 
 import CategoryForm from 'components/CategoryForm';
+import usePickerOptions from 'components/PickerOptions';
 import MarketForm from 'components/MarketForm';
 
 import ItemLocationCard from './ItemLocationCard';
@@ -51,8 +50,11 @@ export default function ItemForm({
     locations: initialData.locations || [],
   });
 
-  const [availableMarkets, setAvailableMarkets] = useState<Market[]>([]);
-  const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
+  const {
+    first: availableMarkets,
+    second: availableCategories,
+    reload,
+  } = usePickerOptions(getMarkets, getCategories);
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
   const [showMarketModal, setShowMarketModal] = useState(false);
@@ -66,18 +68,6 @@ export default function ItemForm({
     type: 'MARKET' | 'AISLE' | 'CATEGORY' | null;
     rowIndex: number | null;
   }>({ isOpen: false, type: null, rowIndex: null });
-
-  const loadData = async () => {
-    const [markets, categories] = await Promise.all([getMarkets(), getCategories()]);
-    setAvailableMarkets(markets);
-    setAvailableCategories(categories);
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [])
-  );
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -387,7 +377,7 @@ export default function ItemForm({
         <CategoryForm
           onSuccess={() => {
             setShowCategoryModal(false);
-            loadData();
+            reload();
           }}
         />
       </ContextualShortcutModal>
@@ -399,7 +389,7 @@ export default function ItemForm({
         <MarketForm
           onSuccess={() => {
             setShowMarketModal(false);
-            loadData();
+            reload();
           }}
         />
       </ContextualShortcutModal>

@@ -4,17 +4,18 @@ import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { assertValidBackup } from 'utils/backup-validation';
-import { STORAGE_KEYS } from './storage';
+import { STORAGE_KEYS, getStorageData } from './storage';
 
 async function getBackupDataString() {
-  const markets = (await AsyncStorage.getItem(STORAGE_KEYS.MARKETS)) || '[]';
-  const items = (await AsyncStorage.getItem(STORAGE_KEYS.ITEMS)) || '[]';
-  const shoppingLists = (await AsyncStorage.getItem(STORAGE_KEYS.SHOPPINGLISTS)) || '[]';
+  // Each read throws on an unreadable collection, so a backup is never missing one.
+  const markets = await getStorageData(STORAGE_KEYS.MARKETS);
+  const items = await getStorageData(STORAGE_KEYS.ITEMS);
+  const shoppingLists = await getStorageData(STORAGE_KEYS.SHOPPINGLISTS);
 
   const backupData = {
-    markets: JSON.parse(markets),
-    items: JSON.parse(items),
-    shoppingLists: JSON.parse(shoppingLists),
+    markets,
+    items,
+    shoppingLists,
     exportDate: new Date().toISOString(),
   };
 

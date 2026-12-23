@@ -37,7 +37,7 @@ files, both written by guildhall: `.claude/quest-manifest.json` and
 | 17 | Ops/Infra, pull requests into `main` | GitHub | Artificer | fix now |
 | 18 | Ops/Infra, preview build per PR | EAS | Artificer | tooling |
 | 19 | Code Style, `max-lines`: 3 | `eslint-suppressions.json` | Warden | baseline |
-| 20 | Code Style, `max-lines-per-function`: 25 | same, 22 files | Warden | baseline |
+| 20 | Code Style, `max-lines-per-function`: 21 | same, 18 files | Warden | baseline |
 | 21 | Architecture, `logic-not-ui`: 3 | dependency-cruiser file | Warden | baseline |
 | 22 | Security, "Input validation": forms | `ItemForm`, `MarketForm` | Warden | backlog |
 | 23 | Security, Zod as default | `backup-validation.ts` | Warden | backlog |
@@ -62,9 +62,12 @@ means it was added to `docs/feature-backlog.md` by this adoption.
    version. Its keys (`@app_lists`) are also not `snake_case` names. New entry
    **durable-storage**, before **shared-lists**. It must move the data already
    on the developer's phone.
-2. A failed read returns an empty list, so the next save replaces the
-   user's records with only the new one. Records are never checked either.
-   New entry **fix-storage-read-failure** (data loss).
+2. A failed read returned an empty list, so the next save replaced the
+   user's records with only the new one. Done on 2026-12-23 by
+   **fix-storage-read-failure**: a rejected read, bad JSON or a value that
+   is not an array is an error, and nothing is written over it (tests in
+   `services/`). Still open, with **durable-storage** and its schemas:
+   single records are not checked on read.
 3. Import only checked that three fields exist. Done on 2026-12-22:
    `utils/backup-validation.ts` checks every record before anything is
    written; tests in `services/backup-service.test.ts` and
@@ -129,8 +132,7 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
 27. Run `gitleaks` once over all history. `.env` was never committed.
 28. Done on 2026-12-22: `.prettierignore` completed; `eslint.config.js` lost
     the obsolete comment and now uses `eslint-config-prettier`.
-29. On since **fix-stale-edit-forms** (2026-12-23). Still off, by file name in
-    `eslint.config.js`, in the four list screens and shopping mode: 5 cases.
+29. Done on 2026-12-23: on for every file since **fix-storage-read-failure**.
 30. Portuguese comments, unused props, generic names. Part of **tidy-utils**.
 31. New entry **accessibility-baseline**, before **play-store-release**.
 32. New entry **design-tokens**, with the three `AREA_THEMES` copies.

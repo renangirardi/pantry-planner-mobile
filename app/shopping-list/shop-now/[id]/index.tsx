@@ -1,13 +1,10 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, SectionList, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
-import { getShoppingListById, updateShoppingList } from 'services/shopping-list-service';
-import { getMarkets } from 'services/market-service';
-import { getItems } from 'services/item-service';
-import { getCategories } from 'services/category-service';
+import { updateShoppingList } from 'services/shopping-list-service';
 import { ShoppingList } from 'interfaces/ShoppingList';
 import { Item } from 'interfaces/Item';
 import { Market } from 'interfaces/Market';
@@ -20,6 +17,7 @@ import MultiSelectModal from 'components/MultiSelectModal';
 import Modal from 'components/Modal';
 import MiniButton from 'components/MiniButton';
 import MessageBar from 'components/MessageBar';
+import useShopModeData, { ShopModeData } from 'components/ShopModeData';
 
 export default function ActiveShopping() {
   const { id } = useLocalSearchParams();
@@ -37,60 +35,18 @@ export default function ActiveShopping() {
   const [isItemModalOpen, setIsItemModalOpen] = useState(false);
   const [quantities, setQuantities] = useState<Record<string, string>>({});
 
-  const [isLoading, setIsLoading] = useState(true);
+  const show = useCallback((data: ShopModeData) => {
+    const { list, items, markets, categories } = data;
 
-  useFocusEffect(
-    useCallback(() => {
-      async function fetchAndGroupData() {
-        if (!id) return;
-
-        setIsLoading(true);
-        setCheckedItems([]);
-
-        try {
-          const listId = Array.isArray(id) ? id[0] : id;
-          const currentList = await getShoppingListById(listId);
-
-          if (!currentList) {
-            Toast.show({
-              type: 'customError',
-              text1: 'List not found.',
-              text2: 'The shopping list you are trying to access does not exist.',
-            });
-            router.back();
-            return;
-          }
-
-          const fetchedMarkets = await getMarkets();
-          const fetchedItems = await getItems();
-          const fetchedCategories = await getCategories();
-
-          setList(currentList);
-          setMarkets(fetchedMarkets);
-          setAllItems(fetchedItems);
-          setCategories(fetchedCategories);
-
-          setCheckedItems(currentList.checkedItemsIds || []);
-          setQuantities(currentList.itemQuantities || {});
-
-          setSections(
-            groupItemsForShopping(currentList, fetchedMarkets, fetchedItems, fetchedCategories)
-          );
-        } catch (error) {
-          console.error(error);
-          Toast.show({
-            type: 'customError',
-            text1: 'Failed to load shopping list.',
-            text2: 'Please try again later.',
-          });
-        } finally {
-          setIsLoading(false);
-        }
-      }
-
-      fetchAndGroupData();
-    }, [id])
-  );
+    setList(list);
+    setMarkets(markets);
+    setAllItems(items);
+    setCategories(categories);
+    setCheckedItems(list?.checkedItemsIds || []);
+    setQuantities(list?.itemQuantities || {});
+    setSections(list ? groupItemsForShopping(list, markets, items, categories) : []);
+  }, []);
+  const { isLoading, loadFailed } = useShopModeData(id, show);
 
   const handleToggleCheck = async (itemId: string) => {
     const newChecked = checkedItems.includes(itemId)
@@ -172,6 +128,16 @@ export default function ActiveShopping() {
       <SafeAreaView className="flex-1 items-center justify-center bg-zinc-950">
         <ActivityIndicator size="large" color="#16a34a" />
       </SafeAreaView>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <View className="flex-1 items-center justify-center bg-zinc-950 p-10">
+        <Text className="text-center text-lg text-zinc-400">
+          Could not load this shopping list.
+        </Text>
+      </View>
     );
   }
 

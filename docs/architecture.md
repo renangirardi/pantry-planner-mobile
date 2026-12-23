@@ -48,14 +48,18 @@ How it behaves:
 - **No transaction** covers two keys, and nothing orders two writes that
   overlap.
 - **No schema version** is stored, in the data or in the backup file.
-- **A failed read returns an empty array** (`getStorageData`), so callers
-  can't tell "no data" from "could not read".
-- **Nothing checks a record's shape** on read or on write. Import does
+- **A failed read is an error** (`getStorageData`): a rejected read, or
+  stored text that is not a JSON array. Only a key never written, or `[]`,
+  is empty. So create, update, delete, the launch seed and export write
+  nothing over data they could not read. Import reads nothing stored.
+- **Nothing checks a record's shape** on read or on write: a read only
+  checks that the value is an array. Import does check each record
   (`utils/backup-validation.ts`).
 
 ### Starter data
 At launch, `services/seed.ts` writes `data/default-data.json` when the item
-list is empty: 40 categories and 337 items. Written in bulk to avoid UI
+list is empty and both items and categories could be read: 40 categories
+and 337 items. Written in bulk to avoid UI
 freezes and duplicated ids (README). Its ids are the same on every device.
 
 ### Backup
@@ -117,7 +121,10 @@ instead of navigating.
 
 ### Screens refresh by reading again
 There is no shared state library. List screens, shopping mode and edit screens
-read again from `services/` when they gain focus. Edit screens do it through
+read again from `services/` when they gain focus. List screens do it through
+`components/ListLoader/`, shopping mode through `components/ShopModeData/`,
+and the pickers of the item and list forms through
+`components/PickerOptions/`. Edit screens do it through
 `components/RecordLoader/`, which also removes the form on blur, so unsaved
 edits are discarded. After saving, a form navigates with a `status` parameter.
 Reason not recorded.

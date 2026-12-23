@@ -3,7 +3,7 @@ import { Category } from 'interfaces/Category';
 import * as Crypto from 'expo-crypto';
 
 export async function getCategories(): Promise<Category[]> {
-  const categories = (await getStorageData<Category>(STORAGE_KEYS.CATEGORIES)) || [];
+  const categories = await getStorageData<Category>(STORAGE_KEYS.CATEGORIES);
 
   return categories.sort((a, b) => a.name.localeCompare(b.name));
 }

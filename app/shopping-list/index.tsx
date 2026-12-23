@@ -1,8 +1,6 @@
-import { View, ScrollView, ActivityIndicator, Text } from 'react-native';
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { View, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
 
-import { ShoppingList } from 'interfaces/ShoppingList';
 import { getShoppingLists, searchShoppingLists } from 'services/shopping-list-service';
 
 import Search from 'components/Search';
@@ -11,36 +9,17 @@ import PageDescription from 'components/PageDescription';
 import Button from 'components/Button';
 import ShoppingListsList from 'components/ShoppingListList';
 import MessageBar from 'components/MessageBar';
+import ListLoader from 'components/ListLoader';
+
+// Newest first.
+async function readShoppingLists(query: string) {
+  const lists = await (query ? searchShoppingLists(query) : getShoppingLists());
+
+  return lists.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
 
 export default function ShoppingLists() {
   const router = useRouter();
-  const { query, status } = useLocalSearchParams();
-
-  const [lists, setLists] = useState<ShoppingList[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const data = query ? await searchShoppingLists(query.toString()) : await getShoppingLists();
-
-      const sortedData = data.sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
-
-      setLists(sortedData);
-    } catch (error) {
-      console.error('Error when loading shopping lists:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [query, status])
-  );
 
   return (
     <Container>
@@ -70,14 +49,13 @@ export default function ShoppingLists() {
             <Search placeholder="Search lists by name..." />
           </View>
 
-          {loading ? (
-            <View className="items-center justify-center py-10">
-              <ActivityIndicator size="large" color="#2b7fff" />
-              <Text className="mt-4 text-zinc-500">Loading your lists...</Text>
-            </View>
-          ) : (
-            <ShoppingListsList lists={lists} />
-          )}
+          <ListLoader
+            read={readShoppingLists}
+            noun="shopping lists"
+            loadingText="Loading your lists..."
+            color="#2b7fff">
+            {(lists) => <ShoppingListsList lists={lists} />}
+          </ListLoader>
         </View>
       </ScrollView>
     </Container>

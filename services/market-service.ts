@@ -3,7 +3,7 @@ import { Market } from 'interfaces/Market';
 import * as Crypto from 'expo-crypto';
 
 export async function getMarkets(): Promise<Market[]> {
-  const markets = (await getStorageData<Market>(STORAGE_KEYS.MARKETS)) || [];
+  const markets = await getStorageData<Market>(STORAGE_KEYS.MARKETS);
 
   markets.sort((a, b) => a.name.localeCompare(b.name));
 

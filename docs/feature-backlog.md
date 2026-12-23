@@ -45,7 +45,7 @@ Found by reading the code, not reproduced, unless the entry says so.
   (reproduced with delayed writes, `services/` and the forms).
 - **fix-overlapping-loads** — `planned`. Opening a second list quickly in shopping mode can show the
   first one, and checks go to it (`app/shopping-list/shop-now/[id]/index.tsx`). On list screens, an
-  older search can replace a newer result.
+  older search can replace a newer result. A late failure can also hide what loaded after it.
 
 ### Fixes: wrong behavior
 

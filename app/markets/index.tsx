@@ -1,8 +1,5 @@
-import { View, ScrollView, ActivityIndicator, Text } from 'react-native';
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
-
-import { Market } from 'interfaces/Market';
+import { View, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import Search from 'components/Search';
 import Container from 'components/Container';
@@ -11,31 +8,12 @@ import Button from 'components/Button';
 import MarketList from 'components/MarketList';
 import { getMarkets, searchMarkets } from 'services/market-service';
 import MessageBar from 'components/MessageBar';
+import ListLoader from 'components/ListLoader';
+
+const readMarkets = (query: string) => (query ? searchMarkets(query) : getMarkets());
 
 export default function Markets() {
   const router = useRouter();
-  const { query, status } = useLocalSearchParams();
-
-  const [markets, setMarkets] = useState<Market[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const data = query ? await searchMarkets(query.toString()) : await getMarkets();
-      setMarkets(data);
-    } catch (error) {
-      console.error('Error when loading markets:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadData();
-    }, [query, status])
-  );
 
   return (
     <Container>
@@ -63,14 +41,13 @@ export default function Markets() {
             <Search placeholder="Search by market name..."></Search>
           </View>
 
-          {loading ? (
-            <View className="items-center justify-center py-10">
-              <ActivityIndicator size="large" color="#16a34a" />
-              <Text className="mt-4 text-zinc-500">Loading markets...</Text>
-            </View>
-          ) : (
-            <MarketList markets={markets} />
-          )}
+          <ListLoader
+            read={readMarkets}
+            noun="markets"
+            loadingText="Loading markets..."
+            color="#16a34a">
+            {(markets) => <MarketList markets={markets} />}
+          </ListLoader>
         </View>
       </ScrollView>
     </Container>
