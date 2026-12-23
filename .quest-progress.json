@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T22:06:30Z",
+  "updatedAt": "2026-12-23T22:21:08Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -83,7 +83,7 @@
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
