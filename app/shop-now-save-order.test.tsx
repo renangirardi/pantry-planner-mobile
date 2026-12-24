@@ -61,22 +61,24 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function leaveAndOpen(path: string, name: string) {
+/** The list loads again, and only shows once the saves called before this have ended. */
+async function leaveAndReturn(path: string) {
   await visit('/');
   await visit(path);
-  expect(await screen.findByText(name)).toBeTruthy();
 }
 
-describe.each(HELD)('two running saves, the older refused by $how', ({ hold, logged }) => {
-  it('criterion 5: an older failure after a newer success changes nothing', async () => {
+const shown = async (name: string) => expect(await screen.findByText(name)).toBeTruthy();
+
+describe.each(HELD)('two saves in a row, the older refused by $how', ({ hold, logged }) => {
+  it('criterion 5: an older failure before a newer success changes nothing', async () => {
     await open();
     const held = hold();
     await tap(/Milk/);
     await tap(/Bread/);
-    expect(held).toHaveLength(2);
+    expect(held).toHaveLength(1);
 
-    await held[1].finish();
     await held[0].fail();
+    await held[1].finish();
 
     expectLogged(logged);
     expect(JSON.parse((await raw(SHOPPINGLISTS))!)[0].checkedItemsIds).toEqual(['i1', 'i2']);
@@ -86,14 +88,14 @@ describe.each(HELD)('two running saves, the older refused by $how', ({ hold, log
 });
 
 describe('shopping mode, the order of results', () => {
-  it('keeps the notice when an older save succeeds after the newer one failed', async () => {
+  it('keeps the notice when the newer save fails after the older one succeeded', async () => {
     await open();
     const held = holdWrites();
     await tap(/Milk/);
     await tap(/Bread/);
 
-    await held[1].fail();
     await held[0].finish();
+    await held[1].fail();
 
     expectLogged(WRITE_LOG);
     expect(await checked()).toEqual(['i1']);
@@ -138,26 +140,27 @@ describe('shopping mode, the order of results', () => {
   });
 });
 
-describe('shopping mode, a save that fails after its list was loaded again', () => {
+describe('shopping mode, a save that fails while its list is loading again', () => {
   it.each([
     { again: 'the same list', path: PATH, name: 'Week', id: 'l1' },
     { again: 'another list', path: '/shopping-list/shop-now/l2', name: 'Other', id: 'l2' },
   ])(
-    'toasts the old refusal, with no notice, after a newer save of $again worked',
+    'toasts the old refusal, with no notice, and then saves $again',
     async ({ path, name, id }) => {
       await open(both, second);
       const held = holdWrites();
       await tap(/Milk/);
       expect(held).toHaveLength(1);
       releaseWrites();
-      await leaveAndOpen(path, name);
-      await press(/Bread/);
-      const lists: (typeof both)[] = await stored(SHOPPINGLISTS);
-      expect(lists.find((other) => other.id === id)?.checkedItemsIds).toEqual(['i2']);
+      await leaveAndReturn(path);
       jest.mocked(Toast.show).mockClear();
 
       await held[0].fail();
+      await shown(name);
+      await press(/Bread/);
 
+      const lists: (typeof both)[] = await stored(SHOPPINGLISTS);
+      expect(lists.find((other) => other.id === id)?.checkedItemsIds).toEqual(['i2']);
       expectLogged(WRITE_LOG);
       expect(toasts()).toEqual([REFUSED]);
       expect(notice()).toBeNull();
@@ -169,33 +172,31 @@ describe('shopping mode, a save that fails after its list was loaded again', () 
     const held = holdWrites();
     await tap(/Milk/);
     await tap(/Bread/);
-    expect(held).toHaveLength(2);
-    await held[1].finish();
+    expect(held).toHaveLength(1);
     releaseWrites();
-    await leaveAndOpen(PATH, 'Week');
+    await leaveAndReturn(PATH);
+    await held[0].fail();
+    await shown('Week');
     expect(screen.getByText('2 of 2 items')).toBeTruthy();
     await press(/Milk/);
     expect(await checked()).toEqual(['i2']);
-
-    await held[0].fail();
 
     expectLogged(WRITE_LOG);
     expect(toasts()).toEqual([]);
     expect(notice()).toBeNull();
   });
 
-  it('keeps the notice of a newer refused save when the old refusal arrives', async () => {
+  it('keeps the notice of a newer refused save made after the old refusal arrived', async () => {
     await open();
     const held = holdWrites();
     await tap(/Milk/);
     releaseWrites();
-    await leaveAndOpen(PATH, 'Week');
+    await leaveAndReturn(PATH);
+    await held[0].fail();
+    await shown('Week');
+    expect(toasts()).toEqual([REFUSED]);
     refuseWrites();
     await press(/Bread/);
-    expect(toasts()).toEqual([REFUSED]);
-    expect(notice()).toBeTruthy();
-
-    await held[0].fail();
 
     const refusals = jest.mocked(console.error).mock.calls.filter(([log]) => log === WRITE_LOG);
     expect(refusals).toHaveLength(2);

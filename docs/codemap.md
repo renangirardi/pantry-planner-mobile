@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-23 by Artificer.
+> of truth. Updated 2026-12-24 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
 > `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.
@@ -11,7 +11,7 @@
 |---|---|---|
 | `interfaces/` | Types of the stored records | — |
 | `data/` | Starter data (only `default-data.json` is used) | — |
-| `services/` | Device data access, one file per record | interfaces, data, utils |
+| `services/` | Device data access, one file per record, saves in order | interfaces, data, utils |
 | `utils/` | Mixed helpers: aisle grouping, backup check, colors, toast layout | interfaces |
 | `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
 | `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
@@ -51,7 +51,7 @@
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
 - `testing/` — shared test helpers (screens in a real drawer, edit screen records,
-  fake file system, unreadable storage, backup files, shopping mode)
+  fake file system, unreadable and held storage, record collections, backup files, shopping mode)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries

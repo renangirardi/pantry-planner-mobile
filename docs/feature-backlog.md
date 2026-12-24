@@ -41,14 +41,17 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-failed-shop-reload** — `done`, with **fix-storage-read-failure**. If shopping mode fails to
   reload a list, the next check saves the older copy with only that check
   (`app/shopping-list/shop-now/[id]/index.tsx`).
-- **fix-overlapping-saves** — `planned`. Two saves at almost the same time can erase each other,
-  such as a check-off and "Update List"; a late save also moves the user to the list screen
-  (reproduced with delayed writes, `services/` and the forms).
+- **fix-overlapping-saves** — `done`. Two saves at almost the same time can erase each other,
+  such as a check-off and "Update List" (reproduced with delayed writes, `services/`).
+- **fix-late-save-navigation** — `planned`. A save, delete or list restart that ends after the user
+  left still moves them to another screen, or closes a shortcut window opened since (moving to the
+  list screen reproduced with delayed writes; the forms, `components/ShoppingListList/`).
 - **fix-overlapping-loads** — `planned`. Opening a second list quickly in shopping mode can show the
-  first one, and checks go to it (`app/shopping-list/shop-now/[id]/index.tsx`). On list screens, an
-  older search can replace a newer result. A late failure can also hide what loaded after it, a late
-  "not found" can navigate after the user left, and pickers can drop a record just created. Ignore
-  results from earlier visits, as `components/RecordLoader/` does.
+  first one, and checks go to it (`components/ShopModeData/`). A late load from an earlier visit to
+  the same list brings back old checks, and the next check saves them (reproduced with a delayed
+  read). On list screens, an older search can replace a newer result. A late failure can also hide
+  what loaded after it, a late "not found" can navigate after the user left, and pickers can drop a
+  record just created. Ignore results from earlier visits, as `components/RecordLoader/` does.
 
 ### Fixes: wrong behavior
 

@@ -70,11 +70,12 @@ Approved by the developer. They describe the target, not the current state.
 
 Type: no conflict. `.guildhall-lock.json` says `mobile`, matching the code and the developer.
 
-Known gaps against the criteria, found by reading the code and not by running the app. Each has a
-`planned` fix in `docs/feature-backlog.md`:
+Known gaps against the criteria, not seen in the running app. Each has a `planned` fix in
+`docs/feature-backlog.md`:
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
-- Criterion 2: two saves at almost the same time can erase a check-off (**fix-overlapping-saves**).
+- Criterion 2: in shopping mode, a load from an earlier visit that ends late can bring back an old
+  list, and the next check saves it (**fix-overlapping-loads**).
 
 Assumptions, for the developer to correct:
 
