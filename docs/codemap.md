@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-23 by Artificer.
+> of truth. Updated 2026-12-24 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
 > `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.
@@ -11,7 +11,7 @@
 |---|---|---|
 | `interfaces/` | Types of the stored records | — |
 | `data/` | Starter data (only `default-data.json` is used) | — |
-| `services/` | Device data access, one file per record | interfaces, data, utils |
+| `services/` | Device data access, one file per record, saves in order | interfaces, data, utils |
 | `utils/` | Mixed helpers: aisle grouping, backup check, colors, toast layout | interfaces |
 | `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
 | `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
@@ -59,4 +59,6 @@
 - `services/tutorial-service.ts` — AsyncStorage, dismissed help messages
 - `services/backup-service.ts` — AsyncStorage, device files, share sheet, file picker
 - `services/seed.ts` — AsyncStorage, the first-launch write of two keys
+- `services/save-order.ts` — no storage access: record saves take turns here, and reads of
+  records wait for the saves called before them
 - No network call exists. The future server: `docs/integration-contract.md`

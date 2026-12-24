@@ -46,8 +46,13 @@ How it behaves:
 - **Every write rewrites a whole collection**: the service reads the
   array, changes one record and saves the array again.
 - **Only backup import and the first-launch seed write several keys at once**
-  (one transaction on Android). No other write covers two keys, and nothing
-  orders two writes that overlap.
+  (one transaction on Android). No other write covers two keys.
+- **Saves run one at a time** (`services/save-order.ts`), in the order they were
+  called: every create, update and delete of the four collections, the import's
+  write and the seed. A read of records, export included, waits for the saves
+  called before it. The order is in memory only, is not a transaction and has no
+  time limit: a save that never ends blocks every later save and read until the
+  app is closed. Work inside a turn must not call a waiting read or another save.
 - **No schema version** is stored with the data; only the backup file has one.
 - **A failed read is an error** (`readStorageData`, which
   `getStorageData` uses): a rejected read, or

@@ -5,8 +5,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { BACKUP_VERSION, assertValidBackup, type Backup } from 'utils/backup-validation';
 import { STORAGE_KEYS, getStorageData } from './storage';
+import { readAfterSaves, saveInTurn } from './save-order';
 
-async function getBackupDataString() {
+// Does not wait for saves: see `getBackupDataString`.
+async function readBackupDataString() {
   // Each read throws on an unreadable collection, so a backup is never missing one.
   const markets = await getStorageData(STORAGE_KEYS.MARKETS);
   const items = await getStorageData(STORAGE_KEYS.ITEMS);
@@ -23,6 +25,11 @@ async function getBackupDataString() {
   };
 
   return JSON.stringify(backupData, null, 2);
+}
+
+// The file holds every save called before the export.
+function getBackupDataString() {
+  return readAfterSaves(readBackupDataString);
 }
 
 // Reads nothing stored, so it also replaces damaged data.
@@ -110,7 +117,8 @@ export async function importDataFromFile() {
 
     assertValidBackup(backupData);
 
-    await replaceStoredData(backupData);
+    // Only the write takes a turn: an open file picker must not block the app.
+    await saveInTurn(() => replaceStoredData(backupData));
 
     return true;
   } catch (error) {
