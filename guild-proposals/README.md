@@ -43,3 +43,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — Pantry Planner, 2026-12-23
 - [Say what a refused save shows](2026-12-23-refused-save-after-screen-change.md)
   — UX/Frontend — Pantry Planner, 2026-12-23
+- [Saves that rewrite a whole collection run in order](2026-12-24-ordered-collection-saves.md)
+  — Data — Pantry Planner, 2026-12-24
