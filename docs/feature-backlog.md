@@ -46,12 +46,13 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-late-save-navigation** — `planned`. A save, delete or list restart that ends after the user
   left still moves them to another screen, or closes a shortcut window opened since (moving to the
   list screen reproduced with delayed writes; the forms, `components/ShoppingListList/`).
-- **fix-overlapping-loads** — `planned`. Opening a second list quickly in shopping mode can show the
-  first one, and checks go to it (`components/ShopModeData/`). A late load from an earlier visit to
-  the same list brings back old checks, and the next check saves them (reproduced with a delayed
-  read). On list screens, an older search can replace a newer result. A late failure can also hide
-  what loaded after it, a late "not found" can navigate after the user left, and pickers can drop a
-  record just created. Ignore results from earlier visits, as `components/RecordLoader/` does.
+- **fix-overlapping-loads** — `in-progress`. In shopping mode, a late load can show another list or
+  old checks, which the next check saves, or hide the list, show a toast or navigate after the user
+  left (`components/ShopModeData/`; old checks reproduced with a delayed read).
+- **fix-overlapping-list-loads** — `planned`. On list screens, an older search or reload can
+  replace or hide a newer result; "Repeat List" can save the old copy (`components/ListLoader/`).
+- **fix-overlapping-picker-loads** — `planned`. In forms, the first picker load can end late and
+  drop a record just created in a shortcut window (`components/PickerOptions/`).
 
 ### Fixes: wrong behavior
 

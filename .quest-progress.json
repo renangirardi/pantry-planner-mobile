@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-23T23:18:30Z",
+  "updatedAt": "2026-12-24T20:26:58Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -100,6 +100,20 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-overlapping-loads",
+      "brief": "docs/features/fix-overlapping-loads.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-24T20:26:58Z",
+      "note": "Split in three approved by the developer on 2026-12-24: list screens moved to fix-overlapping-list-loads, form pickers to fix-overlapping-picker-loads.",
+      "baseline": { "recordedAt": "2026-12-24T20:14:29Z", "passing": 696, "failing": [] },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
