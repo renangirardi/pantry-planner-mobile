@@ -105,7 +105,7 @@ of them fails, the code is wrong, not the test.
   catches this for each operation.
 - **A save that never ends** blocks every later save and read until the app is closed. Screens stay
   loading, waiting saves are lost, and shopping mode shows no notice because nothing was refused.
-  Today only that one save would be stuck. See question 1.
+  Today only that one save would be stuck. Accepted by the developer, below.
 - **A slow save** delays the next screen, which shows its usual loading indicator.
 - **App closed with saves waiting**: they are lost, as an unfinished save is today.
 - **An operation that throws before writing**, such as on an unreadable collection, ends its turn.
@@ -118,7 +118,7 @@ of them fails, the code is wrong, not the test.
   each test ends what it holds.
 
 ## Open questions / assumptions
-Decided by the developer on 2026-12-24, on the split proposal:
+Decided by the developer on 2026-12-24:
 
 - The entry is split. This is the first slice; **fix-late-save-navigation** is the second.
 - Reads wait for earlier saves. Set aside: "Update List" saving only the fields it edits, which
@@ -126,12 +126,9 @@ Decided by the developer on 2026-12-24, on the split proposal:
 - All four record types, the import and the seed share one order. Set aside: lists only, which
   leaves the same defect in the other three.
 - After a refused save the next still runs, and each reports its own result.
-
-For the developer to confirm. The brief is written with the recommended option:
-
-1. **A save that never ends.** Recommended: no time limit, and accept the risk above. A save given
-   up on could still reach the storage later and erase a newer one, which is this same defect. Set
-   aside: a time limit that reports the save as refused.
+- A save that never ends has no time limit, and the risk above is accepted. Set aside: a time limit
+  that reports the save as refused. A save given up on could still reach the storage later and erase
+  a newer one, which is this same defect.
 
 Assumptions:
 
