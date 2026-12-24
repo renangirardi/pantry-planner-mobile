@@ -91,15 +91,15 @@
     {
       "slug": "fix-overlapping-saves",
       "brief": "docs/features/fix-overlapping-saves.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T18:17:20Z",
-      "note": "Split approved by the developer on 2026-12-24: late saves that navigate moved to fix-late-save-navigation.",
+      "note": "Split approved by the developer on 2026-12-24: late saves that navigate moved to fix-late-save-navigation. Warden found nothing blocking; its three documentation findings were corrected at closing.",
       "baseline": { "recordedAt": "2026-12-24T18:17:20Z", "passing": 608, "failing": [] },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

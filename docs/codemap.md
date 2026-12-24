@@ -51,7 +51,7 @@
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
 - `testing/` — shared test helpers (screens in a real drawer, edit screen records,
-  fake file system, unreadable storage, backup files, shopping mode)
+  fake file system, unreadable and held storage, record collections, backup files, shopping mode)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries
@@ -59,6 +59,4 @@
 - `services/tutorial-service.ts` — AsyncStorage, dismissed help messages
 - `services/backup-service.ts` — AsyncStorage, device files, share sheet, file picker
 - `services/seed.ts` — AsyncStorage, the first-launch write of two keys
-- `services/save-order.ts` — no storage access: record saves take turns here, and reads of
-  records wait for the saves called before them
 - No network call exists. The future server: `docs/integration-contract.md`
