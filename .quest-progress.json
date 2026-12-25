@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-24T20:26:58Z",
+  "updatedAt": "2026-12-25T02:10:15Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -109,8 +109,9 @@
       "forgedAt": "2026-12-24T20:26:58Z",
       "note": "Split in three approved by the developer on 2026-12-24: list screens moved to fix-overlapping-list-loads, form pickers to fix-overlapping-picker-loads.",
       "baseline": { "recordedAt": "2026-12-24T20:14:29Z", "passing": 696, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "pending" },
       "steps": {
-        "herald": { "status": "done", "checkpoint": "pending" },
+        "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "pending", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
