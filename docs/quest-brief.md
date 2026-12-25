@@ -74,8 +74,8 @@ Known gaps against the criteria, not seen in the running app. Each has a `planne
 `docs/feature-backlog.md`:
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
-- Criterion 2: in shopping mode, a load from an earlier visit that ends late can bring back an old
-  list, and the next check saves it (**fix-overlapping-loads**).
+- Criterion 2: on the list screens, an older result that ends late can replace a newer one, and
+  "Repeat List" then saves the old copy (**fix-overlapping-list-loads**).
 
 Assumptions, for the developer to correct:
 

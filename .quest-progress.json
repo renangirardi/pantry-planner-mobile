@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-25T02:31:33Z",
+  "updatedAt": "2026-12-25T02:36:54Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -105,16 +105,16 @@
     {
       "slug": "fix-overlapping-loads",
       "brief": "docs/features/fix-overlapping-loads.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T20:26:58Z",
-      "note": "Split in three approved by the developer on 2026-12-24: list screens moved to fix-overlapping-list-loads, form pickers to fix-overlapping-picker-loads. On 2026-12-25 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it.",
+      "note": "Split in three approved by the developer on 2026-12-24: list screens moved to fix-overlapping-list-loads, form pickers to fix-overlapping-picker-loads. On 2026-12-25 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it. Warden found nothing blocking; the developer accepted finding 2 as-is on 2026-12-25 and it goes to test-gaps. Its documentation findings were corrected at closing.",
       "baseline": { "recordedAt": "2026-12-25T02:10:15Z", "passing": 700, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

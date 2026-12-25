@@ -138,7 +138,8 @@ and the pickers of the item and list forms through
 `components/PickerOptions/`. Edit screens do it through
 `components/RecordLoader/`, which also removes the form on blur, so unsaved
 edits are discarded. After saving, a form navigates with a `status` parameter.
-Reason not recorded.
+Shopping mode and edit screens ignore a read from an earlier visit that ends
+late; list screens and pickers do not yet. Reason not recorded.
 
 ### Logic that lives in the UI
 Business rules are partly in screens and components, not in pure files:

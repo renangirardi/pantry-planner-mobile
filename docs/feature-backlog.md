@@ -46,7 +46,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-late-save-navigation** — `planned`. A save, delete or list restart that ends after the user
   left still moves them to another screen, or closes a shortcut window opened since (moving to the
   list screen reproduced with delayed writes; the forms, `components/ShoppingListList/`).
-- **fix-overlapping-loads** — `in-progress`. In shopping mode, a late load can show another list or
+- **fix-overlapping-loads** — `done`. In shopping mode, a late load can show another list or
   old checks, which the next check saves, or hide the list, show a toast or navigate after the user
   left (`components/ShopModeData/`; old checks reproduced with a delayed read).
 - **fix-overlapping-list-loads** — `planned`. On list screens, an older search or reload can
@@ -100,8 +100,8 @@ Found by reading the code, not reproduced, unless the entry says so.
 ### Technical work
 
 - **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58 and clear the high audit findings that
-  keep CI red and block `/quest-ship`. The upgrade alone leaves 16 (`plist`, `parse5`), which also
-  need npm `overrides` (untested) or upstream fixes.
+  keep CI red and block `/quest-ship` (13 on 2026-12-25). Measure again what the upgrade leaves:
+  some, such as `parse5`, may also need npm `overrides` (untested) or upstream fixes.
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
   read back a collection over about 2 MB (not tested; the starter items take 23 KB).
@@ -112,9 +112,9 @@ Found by reading the code, not reproduced, unless the entry says so.
   before **play-store-release**.
 - **test-gaps** — `planned`. Clear the toast spy between tests, so the category save-error test can
   fail (`testing/app-router.tsx`), check the whole exception list in `eslint.config.test.js`,
-  let `rejectReads` fail two collections at once (`testing/unreadable.ts`), check `multiSet` in
-  `services/unreadable-launch.test.ts`, and assert that the write failed in
-  `services/first-launch.test.ts`.
+  let `rejectReads` fail two collections at once (`testing/unreadable.ts`), and assert more in
+  `services/unreadable-launch.test.ts` (`multiSet`), `services/first-launch.test.ts` (the write
+  failed) and `app/shop-now-overlapping-loads-edges.test.tsx` (missing list: what is on screen).
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features
