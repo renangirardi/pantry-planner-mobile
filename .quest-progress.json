@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-25T02:36:54Z",
+  "updatedAt": "2026-12-25T02:42:29Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -115,6 +115,19 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-overlapping-list-loads",
+      "brief": "docs/features/fix-overlapping-list-loads.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-25T02:42:29Z",
+      "baseline": { "recordedAt": "2026-12-25T02:42:29Z", "passing": 723, "failing": [] },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],

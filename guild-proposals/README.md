@@ -45,3 +45,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — Pantry Planner, 2026-12-23
 - [Saves that rewrite a whole collection run in order](2026-12-24-ordered-collection-saves.md)
   — Data — Pantry Planner, 2026-12-24
+- [Only the latest load changes the screen](2026-12-25-only-latest-load-counts.md)
+  — UX/Frontend — Pantry Planner, 2026-12-25

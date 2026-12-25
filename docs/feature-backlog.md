@@ -49,7 +49,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **fix-overlapping-loads** — `done`. In shopping mode, a late load can show another list or
   old checks, which the next check saves, or hide the list, show a toast or navigate after the user
   left (`components/ShopModeData/`; old checks reproduced with a delayed read).
-- **fix-overlapping-list-loads** — `planned`. On list screens, an older search or reload can
+- **fix-overlapping-list-loads** — `in-progress`. On list screens, an older search or reload can
   replace or hide a newer result; "Repeat List" can save the old copy (`components/ListLoader/`).
 - **fix-overlapping-picker-loads** — `planned`. In forms, the first picker load can end late and
   drop a record just created in a shortcut window (`components/PickerOptions/`).
