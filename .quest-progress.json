@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-25T02:14:58Z",
+  "updatedAt": "2026-12-25T02:22:31Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -112,8 +112,8 @@
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "done", "checkpoint": "pending" },
-        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
