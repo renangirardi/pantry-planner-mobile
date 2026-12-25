@@ -20,6 +20,17 @@ export interface ShopModeData {
 
 const NOTHING: ShopModeData = { list: null, items: [], markets: [], categories: [] };
 
+const NOT_FOUND = {
+  type: 'customError',
+  text1: 'List not found.',
+  text2: 'The shopping list you are trying to access does not exist.',
+};
+const LOAD_FAILED = {
+  type: 'customError',
+  text1: 'Failed to load shopping list.',
+  text2: 'Please try again later.',
+};
+
 /**
  * Throws when the list or the items cannot be read. Markets and categories only order the
  * items, so without them the list still opens.
@@ -42,6 +53,7 @@ async function readShopModeData(listId: string) {
 /**
  * Reads shopping mode's data on each focus and hands it to `show`, which first gets nothing:
  * a list from an earlier visit must not survive a failed read, or it could be saved again.
+ * Only the latest visit's load has any effect, so a late one cannot bring back an old list.
  * `show` must keep its identity between renders.
  */
 export default function useShopModeData(
@@ -54,6 +66,8 @@ export default function useShopModeData(
 
   useFocusEffect(
     useCallback(() => {
+      let isLatestVisit = true;
+
       async function load() {
         if (!id) return;
 
@@ -63,13 +77,10 @@ export default function useShopModeData(
 
         try {
           const result = await readShopModeData(Array.isArray(id) ? id[0] : id);
+          if (!isLatestVisit) return;
 
           if (!result) {
-            Toast.show({
-              type: 'customError',
-              text1: 'List not found.',
-              text2: 'The shopping list you are trying to access does not exist.',
-            });
+            Toast.show(NOT_FOUND);
             router.back();
             return;
           }
@@ -80,18 +91,19 @@ export default function useShopModeData(
           }
         } catch (error) {
           console.error(error);
+          if (!isLatestVisit) return;
           setLoadFailed(true);
-          Toast.show({
-            type: 'customError',
-            text1: 'Failed to load shopping list.',
-            text2: 'Please try again later.',
-          });
+          Toast.show(LOAD_FAILED);
         } finally {
-          setIsLoading(false);
+          if (isLatestVisit) setIsLoading(false);
         }
       }
 
       load();
+
+      return () => {
+        isLatestVisit = false;
+      };
     }, [id, show, router])
   );
 
