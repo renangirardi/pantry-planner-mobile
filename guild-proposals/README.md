@@ -47,3 +47,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — Pantry Planner, 2026-12-24
 - [Only the latest load changes the screen](2026-12-25-only-latest-load-counts.md)
   — UX/Frontend — Pantry Planner, 2026-12-25
+- [Break the code to prove a test that already passes](2026-12-27-break-tests-that-already-pass.md)
+  — Testing/QA — Pantry Planner, 2026-12-27
