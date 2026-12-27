@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from 'expo-router/testing-library';
+import { fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
 import CreateNewShoppingList from 'app/shopping-list/create-new';
