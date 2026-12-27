@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer.
+> of truth. Updated 2026-12-27 by Sentinel.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
 > `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.
@@ -51,7 +51,8 @@
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
 - `testing/` — shared test helpers (screens in a real drawer, edit screen records,
-  fake file system, unreadable and held storage, record collections, backup files, shopping mode)
+  fake file system, unreadable and held storage, record collections, backup files, shopping mode,
+  list screens)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries

@@ -11,7 +11,10 @@ interface Props<T> {
   children: (records: T[]) => ReactNode;
 }
 
-/** `undefined` while reading; without `records` when the read failed. */
+/**
+ * `undefined` while reading; without `records` when the read failed. Only the latest load has
+ * any effect, so a late one cannot bring back an old list that could then be saved again.
+ */
 function useListOnFocus<T>(read: Props<T>['read'], noun: Props<T>['noun']) {
   // A duplicate or delete sets `status`, to have the list read again.
   const { query, status } = useLocalSearchParams();
@@ -19,18 +22,26 @@ function useListOnFocus<T>(read: Props<T>['read'], noun: Props<T>['noun']) {
 
   useFocusEffect(
     useCallback(() => {
+      // Cleared on blur, and before a changed search or `status` starts the next load.
+      let isLatestVisit = true;
+
       async function load() {
         setResult(undefined);
         try {
-          setResult({ records: await read(query ? query.toString() : '') });
+          const records = await read(query ? query.toString() : '');
+          if (isLatestVisit) setResult({ records });
         } catch (error) {
           console.error(`Error when loading ${noun}:`, error);
-          setResult({});
+          if (isLatestVisit) setResult({});
         }
       }
 
       void status;
       load();
+
+      return () => {
+        isLatestVisit = false;
+      };
     }, [read, noun, query, status])
   );
 
