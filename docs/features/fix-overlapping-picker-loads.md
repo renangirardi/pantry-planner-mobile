@@ -10,7 +10,7 @@ just created in a shortcut window can disappear from its picker, and a location 
 Likely module: `components/PickerOptions/` only. `components/ItemForm/` and
 `components/ShoppingListForm/` use it and should not need to change.
 
-Why it happens, from reading the code (not reproduced):
+Why it happens (found by reading the code, then reproduced in tests with a delayed read):
 
 - A form reads the options of its two pickers when it opens, and both again after a create in a
   shortcut window. Every read that ends replaces its picker's options, whichever load it is from.

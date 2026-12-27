@@ -47,8 +47,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   left (`components/ShopModeData/`; old checks reproduced with a delayed read).
 - **fix-overlapping-list-loads** — `done`. A late search or reload could replace a newer result,
   and "Repeat List" saved the old copy (`components/ListLoader/`; reproduced with a delayed read).
-- **fix-overlapping-picker-loads** — `in-progress`. In forms, the first picker load can end late and
-  drop a record just created in a shortcut window (`components/PickerOptions/`).
+- **fix-overlapping-picker-loads** — `done`. In forms, a late first load could drop a record just
+  created in a shortcut window (`components/PickerOptions/`; reproduced with a delayed read).
 
 ### Fixes: wrong behavior
 
