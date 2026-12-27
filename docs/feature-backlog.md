@@ -99,9 +99,9 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 ### Technical work
 
-- **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58 and clear the high audit findings that
-  keep CI red and block `/quest-ship` (13 on 2026-12-25). Measure again what the upgrade leaves:
-  some, such as `parse5`, may also need npm `overrides` (untested) or upstream fixes.
+- **async-ready-tests** — `in-progress`. Prepare the tests for Testing Library 14, on SDK 54.
+- **upgrade-expo-sdk** — `planned`, after **async-ready-tests**. Move to Expo SDK 58 and clear the
+  high audit findings that keep CI red and block `/quest-ship` (13 on 2026-12-27).
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
   read back a collection over about 2 MB (not tested; the starter items take 23 KB).
