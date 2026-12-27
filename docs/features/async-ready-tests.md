@@ -106,3 +106,11 @@ Assumptions:
 - **What version 14 does was not tested here.** It comes from the trial, and from the async variants
   that 13.3.3 already ships (`renderAsync`, `fireEventAsync`). The upgrade may still need small
   changes in `testing/`, the `void fireEvent...` calls included.
+
+Accepted as-is by the developer on 2026-12-27, after the review. Both belong to **test-gaps**:
+
+- **The lint rule misses some forms**, none of them used today: a call returned by a callback that
+  nobody awaits (`forEach`, an unawaited `.map` or `.then`, `setTimeout`, `expect(() => ...)`), the
+  left side of `&&` or `??`, a member named by a template literal, and `RNTL.render(...)`.
+- **`getNearestIcon` crashes when there is no such icon**, instead of naming the missing one
+  (`testing/lookups.ts`).

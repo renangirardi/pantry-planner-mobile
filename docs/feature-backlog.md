@@ -99,7 +99,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 ### Technical work
 
-- **async-ready-tests** — `in-progress`. Prepare the tests for Testing Library 14, on SDK 54.
+- **async-ready-tests** — `done`. Prepare the tests for Testing Library 14, on SDK 54.
 - **upgrade-expo-sdk** — `planned`, after **async-ready-tests**. Move to Expo SDK 58 and clear the
   high audit findings that keep CI red and block `/quest-ship` (13 on 2026-12-27).
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
@@ -110,11 +110,12 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **accessibility-baseline** — `planned`. Add screen reader labels and states, enough contrast and
   48 px touch targets, and announce loading and "not found" (`components/RecordLoader/`). Do it
   before **play-store-release**.
-- **test-gaps** — `planned`. Clear the toast spy between tests, so the category save-error test can
-  fail (`testing/app-router.tsx`), check the whole exception list in `eslint.config.test.js`,
-  let `rejectReads` fail two collections at once (`testing/unreadable.ts`), and assert more in
-  `services/unreadable-launch.test.ts` (`multiSet`), `services/first-launch.test.ts` (the write
-  failed) and `app/shop-now-overlapping-loads-edges.test.tsx` (missing list: what is on screen).
+- **test-gaps** — `planned`. Clear the toast spy between tests (`testing/app-router.tsx`), check the
+  whole exception list in `eslint.config.test.js`, let `rejectReads` fail two collections at once
+  (`testing/unreadable.ts`), and assert more in `services/unreadable-launch.test.ts` (`multiSet`),
+  `services/first-launch.test.ts` (the write failed) and
+  `app/shop-now-overlapping-loads-edges.test.tsx` (missing list: what is on screen). Close the
+  review findings of **async-ready-tests**, listed at the end of its Brief.
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features
