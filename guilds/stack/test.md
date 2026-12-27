@@ -13,6 +13,7 @@
 
 ## Tools
 - Runner: `jest` 29 with the `jest-expo` 58 preset, in `jest.config.js`.
+  `npm ci` warns that a package under `jest-expo` wants jest 30; nothing fails.
 - Components: `@testing-library/react-native` 14, with `test-renderer`.
   `render`, `fireEvent` and `act` are async.
 

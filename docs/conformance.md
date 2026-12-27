@@ -134,7 +134,7 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
 26. Done on 2026-12-22: `.github/dependabot.yml` ignores major and minor
     updates of the packages Expo fixes the version of.
     Since 2026-12-23 also patches of React, React Native and its worklets, and
-    every major npm update.
+    every major npm update. Since 2026-12-27 also patches of Reanimated.
 27. Run `gitleaks` once over all history. `.env` was never committed.
 28. Done on 2026-12-22: `.prettierignore` completed; `eslint.config.js` lost
     the obsolete comment and now uses `eslint-config-prettier`.

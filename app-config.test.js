@@ -9,7 +9,8 @@ const { expo } = require('./app.json');
 const pluginOptions = (name) =>
   expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === name)?.[1];
 
-// Decided at the code Checkpoint: the records are not copied to Google or to another phone.
+// Decided by the developer: the records are not copied to the Google account. On some phones
+// Android can still transfer them straight to a new phone, which is allowed.
 it('keeps Android backup off', () => {
   expect(expo.android.allowBackup).toBe(false);
 });

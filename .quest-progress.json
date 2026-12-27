@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-27T22:34:35Z",
+  "updatedAt": "2026-12-27T22:39:16Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -166,13 +166,13 @@
       "brief": "docs/features/upgrade-expo-sdk.md",
       "status": "in-progress",
       "forgedAt": "2026-12-27T21:24:30Z",
-      "note": "Second slice, after async-ready-tests; split approved by the developer on 2026-12-27. Brief approved the same day, with its eight recommendations. At the code Checkpoint the developer chose to keep Android backup off (allowBackup false).",
+      "note": "Second slice, after async-ready-tests; split approved by the developer on 2026-12-27. Brief approved the same day, with its eight recommendations. At the code Checkpoint the developer chose to keep Android backup off (allowBackup false). At the review Checkpoint the developer accepted that Android may transfer the records straight to a new phone; the texts were corrected. Left before done: a green CI and the phone check of criterion 5.",
       "baseline": { "recordedAt": "2026-12-27T21:05:30Z", "passing": 902, "failing": [] },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

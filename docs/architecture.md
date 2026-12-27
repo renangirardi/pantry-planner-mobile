@@ -78,8 +78,8 @@ nothing on Android, and does not read what is stored, so it also replaces
 damaged data. A file with no version is an old backup: the stored categories are
 left as they are. A version above 1 is refused.
 
-Android's own backup is off (`allowBackup: false` in `app.json`), so this file is
-the only copy of the records outside the phone. Decided by the developer, 2026-12-27.
+The Google backup is off (`allowBackup: false` in `app.json`). On some phones Android
+can still copy the records straight to a new phone. Decided by the developer, 2026-12-27.
 
 ## Data model
 Types are in `interfaces/`. Links are ids with no integrity check:

@@ -7,7 +7,7 @@ updates:
     commit-message:
       prefix: chore
     # Expo SDK fixes these versions: they move together, in an SDK upgrade
-    # (`npx expo install --check`). Patches are still proposed, except for React and
+    # (`npx expo install --check`). Patches are still proposed, except for React,
     # React Native, Reanimated and Worklets, which SDK 58 fixes exactly.
     ignore:
       - dependency-name: 'expo'
