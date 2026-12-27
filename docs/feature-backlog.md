@@ -113,9 +113,8 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **test-gaps** — `planned`. Clear the toast spy between tests (`testing/app-router.tsx`), check the
   whole exception list in `eslint.config.test.js`, let `rejectReads` fail two collections at once
   (`testing/unreadable.ts`), and assert more in `services/unreadable-launch.test.ts` (`multiSet`),
-  `services/first-launch.test.ts` (the write failed) and
-  `app/shop-now-overlapping-loads-edges.test.tsx` (missing list: what is on screen). Close the
-  review findings of **async-ready-tests**, listed at the end of its Brief.
+  `services/first-launch.test.ts` (the write failed) and, for a missing list,
+  `app/shop-now-overlapping-loads-edges.test.tsx`. Close what `async-ready-tests` left open.
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features
