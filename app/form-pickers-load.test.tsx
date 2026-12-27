@@ -1,15 +1,22 @@
 // The pickers of the item and list forms with loads that do not overlap, as before
 // fix-overlapping-picker-loads.
 import { fireEvent, screen } from 'expo-router/testing-library';
-import { Feather } from '@expo/vector-icons';
-import Toast from 'react-native-toast-message';
 
-import CreateNewShoppingList from 'app/shopping-list/create-new';
-import CreateNewItem from 'app/pantry-items/create-new';
 import { Market } from 'interfaces/Market';
 import { STORAGE_KEYS } from 'services/storage';
-import { renderApp, seed, visit } from 'testing/app-router';
-import { holdReads, list as seeded, press, seedAll } from 'testing/edit-screens';
+import { seed } from 'testing/app-router';
+import { holdReads, press, seedAll } from 'testing/edit-screens';
+import {
+  FAILED,
+  FORMS,
+  MARKET_SELECT,
+  closeWindow,
+  createItemFromList,
+  idOf,
+  open,
+  savedItem,
+  savedList,
+} from 'testing/form-pickers';
 import { storedRecords } from 'testing/record-collections';
 import { createCategory, createMarket, newNameIn, openShortcut } from 'testing/shortcut-windows';
 import { repairReads, toastTitles } from 'testing/unreadable';
@@ -20,13 +27,7 @@ jest.mock('expo-crypto', () => {
   return { randomUUID: () => `created-${++count}` };
 });
 
-const { MARKETS, ITEMS, CATEGORIES, SHOPPINGLISTS } = STORAGE_KEYS;
-const FAILED = 'Could not load some options.';
-const MARKET_SELECT = 'Select a market (or leave blank)';
-const FORMS = {
-  list: { route: 'shopping-list', Screen: CreateNewShoppingList },
-  item: { route: 'pantry-items', Screen: CreateNewItem },
-};
+const { MARKETS, ITEMS, CATEGORIES } = STORAGE_KEYS;
 
 beforeEach(async () => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -37,44 +38,6 @@ afterEach(() => {
   repairReads();
   jest.restoreAllMocks();
 });
-
-async function open({ route, Screen }: (typeof FORMS)['list']) {
-  renderApp({ [`${route}/create-new/index`]: Screen });
-  jest.mocked(Toast.show).mockClear();
-  await visit(`/${route}/create-new`);
-}
-
-async function idOf(key: string, name: string) {
-  const records: { id: string; name: string }[] = await storedRecords(key);
-  const found = records.find((record) => record.name === name);
-  expect(found?.id).toBeTruthy();
-  return found!.id;
-}
-
-/** The list the form saved, next to the seeded one. */
-async function savedList() {
-  await press('Save List');
-  const lists: { id: string }[] = await storedRecords(SHOPPINGLISTS);
-  expect(lists).toHaveLength(2);
-  return lists.find(({ id }) => id !== seeded.id) as typeof seeded;
-}
-
-async function savedItem(name: string) {
-  await newNameIn('Ex: Tomato Sauce', name);
-  await press('Create Item');
-  const records: { name: string }[] = await storedRecords(ITEMS);
-  return records.find((record) => record.name === name);
-}
-
-/** In a shortcut window of the list form; the item is Newitem, of the category Fridge. */
-async function createItemFromList() {
-  await press('Add Items');
-  await openShortcut('Register New Item');
-  await newNameIn('Ex: Tomato Sauce', 'Newitem');
-  await press('Select a category...');
-  await press('Fridge');
-  await press('Create Item');
-}
 
 describe('a record created in a shortcut window and then selected', () => {
   it('a market in the list form is stored by its id', async () => {
@@ -234,13 +197,6 @@ describe('a load whose two reads fail', () => {
     expect(toastTitles()).toEqual([FAILED]);
   });
 });
-
-/** Presses the "x" next to the title of a shortcut window. */
-function closeWindow(title: string) {
-  let header = screen.getByText(title).parent!;
-  while (header.findAllByType(Feather).length === 0) header = header.parent!;
-  fireEvent.press(header.findByType(Feather));
-}
 
 describe('the item window of the list form, closed while its load is held', () => {
   it('shows no toast when that load then fails', async () => {
