@@ -15,9 +15,9 @@ const SCREENS = [
 
 describe.each(SCREENS)('create-new screen of $route', ({ route, Screen, name }) => {
   it('starts empty again on the next visit', async () => {
-    renderApp({ [`${route}/create-new/index`]: Screen });
+    await renderApp({ [`${route}/create-new/index`]: Screen });
     await visit(`/${route}/create-new`);
-    fireEvent.changeText(screen.getByPlaceholderText(name), 'Left behind');
+    await fireEvent.changeText(screen.getByPlaceholderText(name), 'Left behind');
 
     await visit('/');
     await visit(`/${route}/create-new`);

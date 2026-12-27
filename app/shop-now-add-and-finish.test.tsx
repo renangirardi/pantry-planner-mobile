@@ -22,7 +22,7 @@ const BREAD_OPTION = /\(Oven\)/;
 async function open(record: typeof list) {
   await seedAll();
   await seed(SHOPPINGLISTS, [record, other]);
-  renderApp({
+  await renderApp({
     'shopping-list/index': () => <Text>Every list</Text>,
     'shopping-list/shop-now/[id]/index': ShopNow,
   });

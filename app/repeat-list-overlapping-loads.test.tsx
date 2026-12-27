@@ -10,6 +10,7 @@ import { everywhere, list, press, seedAll } from 'testing/edit-screens';
 import { holdLoads } from 'testing/list-screens';
 import { storedRecords } from 'testing/record-collections';
 import { toastTitles } from 'testing/unreadable';
+import { getIcon } from 'testing/lookups';
 
 const { SHOPPINGLISTS } = STORAGE_KEYS;
 const week = { ...list, itemsIds: ['i1', 'i2'], checkedItemsIds: ['i1', 'i2'] };
@@ -18,7 +19,7 @@ const month = { ...week, name: 'Month', marketId: 'm2' };
 beforeEach(async () => {
   await seedAll();
   await seed(SHOPPINGLISTS, [week]);
-  renderApp({
+  await renderApp({
     'shopping-list/index': ShoppingLists,
     'shopping-list/[id]/index': EditShoppingList,
     'shopping-list/shop-now/[id]/index': () => <Text>Shopping mode</Text>,
@@ -56,7 +57,7 @@ describe('after the first load of the list screen ends late', () => {
   it('"Duplicate List" copies the list the latest load read', async () => {
     await renameThenEndFirstLoad();
 
-    await act(async () => fireEvent.press(screen.UNSAFE_getByProps({ name: 'more-vertical' })));
+    await act(async () => fireEvent.press(getIcon('more-vertical')));
     await press('Duplicate List');
 
     await waitFor(() => expect(toastTitles()).toContain('List duplicated!'));

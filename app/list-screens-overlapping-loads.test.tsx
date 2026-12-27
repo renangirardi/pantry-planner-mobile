@@ -1,18 +1,16 @@
 // The acceptance criteria 1, 3, 4 and 5 of fix-overlapping-list-loads, on the four list screens.
-import { ActivityIndicator } from 'react-native';
 import { screen } from 'expo-router/testing-library';
 
 import { seed, visit } from 'testing/app-router';
 import { everywhere } from 'testing/edit-screens';
 import { SCREENS, holdLoads, openApp, records, typeSearch, type Spec } from 'testing/list-screens';
+import { queryLoadingIndicator as indicator } from 'testing/lookups';
 
 beforeEach(() => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
 });
 
 afterEach(() => jest.restoreAllMocks());
-
-const indicator = () => screen.UNSAFE_queryByType(ActivityIndicator);
 
 function expectRecords(...shown: string[]) {
   for (const { name } of records) {

@@ -1,8 +1,8 @@
 /* global jest */
 // Two lists in shopping mode, for the tests of fix-overlapping-loads: A is "Week" (l1) and B is
 // "Other" (l2). Both have Milk (i1) and Bread (i2), nothing checked.
-import { ActivityIndicator, Text } from 'react-native';
-import { act, screen } from 'expo-router/testing-library';
+import { Text } from 'react-native';
+import { act } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
 import ShopNow from 'app/shopping-list/shop-now/[id]';
@@ -10,6 +10,7 @@ import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
 import { holdReads, list, seedAll } from 'testing/edit-screens';
 import { storedRecords } from 'testing/record-collections';
+import { queryLoadingIndicator } from 'testing/lookups';
 
 export const A = '/shopping-list/shop-now/l1';
 export const B = '/shopping-list/shop-now/l2';
@@ -23,7 +24,7 @@ const other = { ...week, id: 'l2', name: 'Other' };
 export async function openApp() {
   await seedAll();
   await seed(STORAGE_KEYS.SHOPPINGLISTS, [week, other]);
-  const app = renderApp({
+  const app = await renderApp({
     'shopping-list/index': () => <Text>Every list</Text>,
     'shopping-list/shop-now/[id]/index': ShopNow,
   });
@@ -50,7 +51,7 @@ export const flush = () =>
     for (let turn = 0; turn < 100; turn++) await Promise.resolve();
   });
 
-export const indicator = () => screen.UNSAFE_queryByType(ActivityIndicator);
+export const indicator = queryLoadingIndicator;
 
 /** The checked ids of the stored lists, A then B. */
 export async function checkedByList() {

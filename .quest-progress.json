@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-27T17:46:07Z",
+  "updatedAt": "2026-12-27T21:06:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -140,6 +140,20 @@
       "note": "On 2026-12-27 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it. Warden found nothing blocking; the same day the developer accepted finding 4 as-is (two strings repeated in tests). Its documentation findings were corrected at closing, and the branch name for the pull request.",
       "baseline": { "recordedAt": "2026-12-27T18:44:51Z", "passing": 822, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "async-ready-tests",
+      "brief": "docs/features/async-ready-tests.md",
+      "status": "done",
+      "forgedAt": "2026-12-27T19:41:00Z",
+      "note": "First slice of upgrade-expo-sdk; split approved by the developer on 2026-12-27. Brief approved the same day, with a testID as the only app edit allowed (none was needed). Warden found nothing blocking; the developer accepted its findings as-is on 2026-12-27: 1 and 2 go to test-gaps, 3 and 6 need no action, 4 and 5 were corrected at closing. npm audit still fails: no dependency changed, and upgrade-expo-sdk owns it.",
+      "baseline": { "recordedAt": "2026-12-27T19:30:09Z", "passing": 863, "failing": [] },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },

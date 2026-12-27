@@ -1,5 +1,4 @@
 // Brief fix-stale-edit-forms, criteria 4 and 5 and the edge cases about reads in flight.
-import { ActivityIndicator } from 'react-native';
 import { fireEvent, screen } from 'expo-router/testing-library';
 import { router } from 'expo-router';
 import Toast from 'react-native-toast-message';
@@ -14,19 +13,20 @@ import {
   routeOf,
   seedAll,
 } from 'testing/edit-screens';
+import { getLoadingIndicator } from 'testing/lookups';
 
 describe.each(EDIT_SCREENS)('reading on the edit $screenName screen', (spec) => {
   const { route, key, record, changed, earlier, later } = spec;
   const path = `/${route}/${record.id}`;
   const second = { ...record, id: 'second', name: 'Second record' };
   let reads: ReturnType<typeof holdReads> | undefined;
-  let app: ReturnType<typeof renderApp>;
+  let app: Awaited<ReturnType<typeof renderApp>>;
 
   beforeEach(async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     await seedAll();
     await seed(key, [record, second]);
-    app = renderApp({ [routeOf(spec)]: spec.Screen });
+    app = await renderApp({ [routeOf(spec)]: spec.Screen });
   });
 
   afterEach(() => {
@@ -37,7 +37,7 @@ describe.each(EDIT_SCREENS)('reading on the edit $screenName screen', (spec) => 
 
   const openAndLeave = async () => {
     await visit(path);
-    fireEvent.changeText(await screen.findByDisplayValue(earlier.values[0]), 'Typed name');
+    await fireEvent.changeText(await screen.findByDisplayValue(earlier.values[0]), 'Typed name');
     await visit(`/${route}`);
   };
 
@@ -59,7 +59,7 @@ describe.each(EDIT_SCREENS)('reading on the edit $screenName screen', (spec) => 
 
     expectNoForm(spec);
     expect(screen.queryByDisplayValue('Typed name', everywhere)).toBeNull();
-    expect(screen.UNSAFE_getByType(ActivityIndicator)).toBeTruthy();
+    expect(getLoadingIndicator()).toBeTruthy();
     await reads.held[0].finish();
     expectForm(earlier.values[0]);
   });

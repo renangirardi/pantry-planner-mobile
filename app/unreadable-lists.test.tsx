@@ -68,7 +68,7 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key, noun, empty,
   describe.each(UNREADABLE)('after $how', ({ damage }) => {
     it('drops the earlier records, says it could not load, and recovers on focus', async () => {
       await seed(key, records);
-      renderApp({ [`${route}/index`]: Screen });
+      await renderApp({ [`${route}/index`]: Screen });
       await visit(`/${route}`);
       expect(await screen.findByText('Alpha')).toBeTruthy();
       await visit('/');
@@ -87,7 +87,7 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key, noun, empty,
     it('says it could not load on the first visit', async () => {
       await seed(key, records);
       await damage(key);
-      renderApp({ [`${route}/index`]: Screen });
+      await renderApp({ [`${route}/index`]: Screen });
 
       await visit(`/${route}`);
 
@@ -96,12 +96,12 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key, noun, empty,
 
     it('says it could not load when the read of a search fails', async () => {
       await seed(key, records);
-      renderApp({ [`${route}/index`]: Screen });
+      await renderApp({ [`${route}/index`]: Screen });
       await visit(`/${route}`);
       await screen.findByText('Alpha');
       await damage(key);
 
-      fireEvent.changeText(screen.getByPlaceholderText(search), 'alp');
+      await fireEvent.changeText(screen.getByPlaceholderText(search), 'alp');
 
       await expectFailure();
     });

@@ -45,7 +45,7 @@ const SCREENS = [
 ];
 
 async function open(route: string, Screen: () => React.ReactElement) {
-  renderApp({ [`${route}/index`]: Screen });
+  await renderApp({ [`${route}/index`]: Screen });
   await visit(`/${route}`);
 }
 
@@ -71,7 +71,7 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key, empty, searc
     await open(route, Screen);
     await screen.findByText('Alpha');
 
-    fireEvent.changeText(screen.getByPlaceholderText(search), 'brav');
+    await fireEvent.changeText(screen.getByPlaceholderText(search), 'brav');
 
     await waitFor(() => expect(screen.queryByText('Alpha')).toBeNull());
     expect(await screen.findByText('Bravo')).toBeTruthy();
@@ -82,7 +82,7 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key, empty, searc
     await open(route, Screen);
     await screen.findByText('Alpha');
 
-    fireEvent.changeText(screen.getByPlaceholderText(search), 'zzz');
+    await fireEvent.changeText(screen.getByPlaceholderText(search), 'zzz');
 
     expect(await screen.findByText(empty)).toBeTruthy();
   });

@@ -9,6 +9,7 @@ import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
 import { list, press } from 'testing/edit-screens';
 import { UNREADABLE, raw, repairReads, toastTitles } from 'testing/unreadable';
+import { getIcon } from 'testing/lookups';
 
 const { SHOPPINGLISTS } = STORAGE_KEYS;
 const finished = { ...list, checkedItemsIds: ['i1'] };
@@ -20,14 +21,14 @@ beforeEach(() => {
 afterEach(repairReads);
 
 async function open(route: string, Screen: () => React.ReactElement, name: string) {
-  renderApp({ [`${route}/index`]: Screen });
+  await renderApp({ [`${route}/index`]: Screen });
   await visit(`/${route}`);
   await screen.findByText(name);
 }
 
 /** Opens the menu of the only list; its button has no text, so it is found by its icon. */
 async function openOptions() {
-  await act(async () => fireEvent.press(screen.UNSAFE_getByProps({ name: 'more-vertical' })));
+  await act(async () => fireEvent.press(getIcon('more-vertical')));
 }
 
 async function confirmListDelete() {

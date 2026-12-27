@@ -21,9 +21,9 @@ describe('edit list screen', () => {
     await seed(STORAGE_KEYS.ITEMS, [{ id: 'i1', name: 'Milk', categoryId: 'c1', locations: [] }]);
     await seed(STORAGE_KEYS.CATEGORIES, [{ id: 'c1', name: 'Fridge' }]);
     await seed(STORAGE_KEYS.SHOPPINGLISTS, [list]);
-    renderApp({ 'shopping-list/[id]/index': EditShoppingList });
+    await renderApp({ 'shopping-list/[id]/index': EditShoppingList });
     await visit('/shopping-list/l1');
-    fireEvent.changeText(await screen.findByDisplayValue('Week'), 'Typed name');
+    await fireEvent.changeText(await screen.findByDisplayValue('Week'), 'Typed name');
   });
 
   it('keeps checkedItemsIds and createdAt when saving', async () => {
@@ -39,7 +39,10 @@ describe('edit list screen', () => {
   it('keeps the typed name and offers a market created in the shortcut window', async () => {
     await press('Select a market (or leave blank)');
     await press('Register New Market');
-    fireEvent.changeText(await screen.findByPlaceholderText('Ex: Supermarket Zaffari'), 'New shop');
+    await fireEvent.changeText(
+      await screen.findByPlaceholderText('Ex: Supermarket Zaffari'),
+      'New shop'
+    );
     await act(async () => fireEvent.press(screen.getByText('Create Market')));
 
     expect(screen.getByDisplayValue('Typed name')).toBeTruthy();
@@ -50,7 +53,7 @@ describe('edit list screen', () => {
   it('keeps the typed name and offers an item created in the shortcut window', async () => {
     await press('Add Items');
     await press('Register New Item');
-    fireEvent.changeText(await screen.findByPlaceholderText('Ex: Tomato Sauce'), 'Bread');
+    await fireEvent.changeText(await screen.findByPlaceholderText('Ex: Tomato Sauce'), 'Bread');
     await press('Select a category...');
     await press('Fridge');
     await act(async () => fireEvent.press(screen.getByText('Create Item')));

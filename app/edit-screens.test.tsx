@@ -93,7 +93,7 @@ const SCREENS = [
 
 describe.each(SCREENS)('edit $screenName screen', (spec) => {
   const { route, key, records, shownValues } = spec;
-  let app: ReturnType<typeof renderApp>;
+  let app: Awaited<ReturnType<typeof renderApp>>;
   const [first] = shownValues;
   const ids = async () => (await stored(key)).map((record: { id: string }) => record.id);
 
@@ -102,7 +102,7 @@ describe.each(SCREENS)('edit $screenName screen', (spec) => {
     await seed(STORAGE_KEYS.CATEGORIES, [category]);
     await seed(STORAGE_KEYS.ITEMS, [item]);
     await seed(key, records);
-    app = renderApp({ [`${route}/[id]/index`]: spec.Screen });
+    app = await renderApp({ [`${route}/[id]/index`]: spec.Screen });
   });
 
   const open = async (id: string = records[0].id) => {
@@ -153,7 +153,7 @@ describe.each(SCREENS)('edit $screenName screen', (spec) => {
 
   it('saves, shows the success toast and goes to the list screen', async () => {
     await open();
-    fireEvent.changeText(screen.getByDisplayValue(first), 'Renamed');
+    await fireEvent.changeText(screen.getByDisplayValue(first), 'Renamed');
 
     await act(async () => fireEvent.press(screen.getByText(spec.update)));
 
@@ -169,7 +169,7 @@ describe.each(SCREENS)('edit $screenName screen', (spec) => {
   it('keeps the typed value and shows the error toast when saving fails', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     await open();
-    fireEvent.changeText(screen.getByDisplayValue(first), 'Renamed');
+    await fireEvent.changeText(screen.getByDisplayValue(first), 'Renamed');
     jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
 
     await act(async () => fireEvent.press(screen.getByText(spec.update)));
@@ -184,7 +184,7 @@ describe.each(SCREENS)('edit $screenName screen', (spec) => {
   it('keeps the record when the delete confirmation is cancelled', async () => {
     await open();
 
-    fireEvent.press(screen.getByText('Delete'));
+    await fireEvent.press(screen.getByText('Delete'));
     expect(screen.getByText(spec.deleteTitle)).toBeTruthy();
     await act(async () => fireEvent.press(screen.getByText('Cancel')));
 

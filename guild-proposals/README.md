@@ -49,3 +49,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — Pantry Planner, 2026-12-25
 - [Break the code to prove a test that already passes](2026-12-27-break-tests-that-already-pass.md)
   — Testing/QA — Pantry Planner, 2026-12-27
+- [Make the tests ready before an upgrade](2026-12-27-tests-ready-before-upgrade.md)
+  — Testing/QA — Pantry Planner, 2026-12-27

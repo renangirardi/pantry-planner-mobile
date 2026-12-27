@@ -29,10 +29,10 @@ const FORMS = {
 };
 
 async function open({ route, Screen, name }: (typeof FORMS)['list']) {
-  renderApp({ [`${route}/create-new/index`]: Screen });
+  await renderApp({ [`${route}/create-new/index`]: Screen });
   jest.mocked(Toast.show).mockClear();
   await visit(`/${route}/create-new`);
-  fireEvent.changeText(screen.getByPlaceholderText(name), 'Typed name');
+  await fireEvent.changeText(screen.getByPlaceholderText(name), 'Typed name');
 }
 
 const MARKET_SELECT = 'Select a market (or leave blank)';

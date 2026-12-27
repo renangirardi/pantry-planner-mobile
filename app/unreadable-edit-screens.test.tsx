@@ -18,14 +18,14 @@ afterEach(repairReads);
 describe.each(EDIT_SCREENS)('edit $screenName screen with a rejected read', (spec) => {
   const path = `/${spec.route}/${spec.record.id}`;
 
-  const open = () => {
-    const app = renderApp({ [routeOf(spec)]: spec.Screen });
+  const open = async () => {
+    const app = await renderApp({ [routeOf(spec)]: spec.Screen });
     jest.mocked(Toast.show).mockClear();
     return app;
   };
 
   it('shows its error toast and goes back, not "not found"', async () => {
-    const app = open();
+    const app = await open();
     rejectReads(spec.key);
 
     await visit(path);
@@ -38,16 +38,16 @@ describe.each(EDIT_SCREENS)('edit $screenName screen with a rejected read', (spe
   });
 
   const openThenBreak = async () => {
-    const app = open();
+    const app = await open();
     await visit(path);
     await screen.findByDisplayValue(spec.earlier.values[0]);
-    fireEvent.changeText(screen.getByDisplayValue(spec.earlier.values[0]), 'Typed name');
+    await fireEvent.changeText(screen.getByDisplayValue(spec.earlier.values[0]), 'Typed name');
     rejectReads(spec.key);
     jest.mocked(Toast.show).mockClear();
     return app;
   };
 
-  const expectRefused = async (app: ReturnType<typeof open>, before: string | null) => {
+  const expectRefused = async (app: Awaited<ReturnType<typeof open>>, before: string | null) => {
     expect(toastTitles()).toHaveLength(1);
     expect(jest.mocked(Toast.show).mock.calls[0][0]).toMatchObject({ type: 'customError' });
     expect(app.getPathname()).toBe(path);
@@ -80,7 +80,7 @@ describe('saving an edit while a picker cannot be read', () => {
   it('keeps the category and locations of an item', async () => {
     rejectReads(STORAGE_KEYS.CATEGORIES);
     rejectReads(STORAGE_KEYS.MARKETS);
-    renderApp({ 'pantry-items/[id]/index': EditItem });
+    await renderApp({ 'pantry-items/[id]/index': EditItem });
     await visit('/pantry-items/i1');
     await screen.findByDisplayValue('Milk');
 
@@ -93,7 +93,7 @@ describe('saving an edit while a picker cannot be read', () => {
 
   it('keeps the market and items of a list', async () => {
     rejectReads(STORAGE_KEYS.MARKETS);
-    renderApp({ 'shopping-list/[id]/index': EditShoppingList });
+    await renderApp({ 'shopping-list/[id]/index': EditShoppingList });
     await visit('/shopping-list/l1');
     await screen.findByDisplayValue('Week');
 

@@ -20,7 +20,7 @@ afterEach(() => {
 it('criterion 2: a check-off whose write is held survives "Update List"', async () => {
   await seedAll();
   await seed(SHOPPINGLISTS, [both]);
-  renderApp({
+  await renderApp({
     'shopping-list/index': () => <Text>Every list</Text>,
     'shopping-list/[id]/index': EditShoppingList,
     'shopping-list/shop-now/[id]/index': ShopNow,

@@ -1,6 +1,7 @@
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const prettierConfig = require('eslint-config-prettier');
+const asyncTesting = require('./scripts/eslint-async-testing');
 
 // Size limits: Code Style Guild. Never loosen them to make a change pass.
 const SIZE = { skipBlankLines: true, skipComments: true };
@@ -25,5 +26,10 @@ module.exports = defineConfig([
     rules: {
       'max-lines-per-function': 'off',
     },
+  },
+  {
+    files: ['**/*.{test,spec}.{js,jsx,ts,tsx}', '**/__tests__/**', 'testing/**'],
+    plugins: { local: { rules: { 'async-testing': asyncTesting } } },
+    rules: { 'local/async-testing': 'error' },
   },
 ]);

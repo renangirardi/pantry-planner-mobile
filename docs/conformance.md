@@ -107,6 +107,10 @@ Decided by the developer at the Checkpoint of 2026-12-22.
     **upgrade-expo-sdk**, knowing that SDK 58 alone leaves 16 (`plist`,
     `parse5`). Until all are cleared, CI step 9 is red, Build does not run
     and `/quest-ship` is blocked.
+    Measured on 2026-12-27: 13 high. In a trial copy, SDK 58 left 4 (`parse5`, development
+    only), and the npm override `parse5: ^8.1.1` cleared them (tests not run with it).
+    For that upgrade: the suite fakes `expo-file-system`, so check the backup by hand, on
+    a release APK installed over the old app.
 14. Thresholds start at 0, the measured value, and only rise.
 15. The Guild asks for scripts that require a test per `/lib` file and per
     component with logic; every file would fail today.

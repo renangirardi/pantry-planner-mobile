@@ -1,11 +1,11 @@
 // What one load of a list screen shows while it runs, as before fix-overlapping-list-loads.
-import { ActivityIndicator } from 'react-native';
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 
 import { renderApp, seed, visit } from 'testing/app-router';
 import { everywhere, holdReads } from 'testing/edit-screens';
 import { SCREENS, records, type Spec } from 'testing/list-screens';
 import { rejectReads, repairReads } from 'testing/unreadable';
+import { queryLoadingIndicator } from 'testing/lookups';
 
 let restoreReads: (() => void) | undefined;
 
@@ -44,7 +44,7 @@ async function leaveAndReturn({ route, key }: Spec) {
 
 async function searchFor({ key, search }: Spec) {
   const held = hold(key);
-  fireEvent.changeText(screen.getByPlaceholderText(search), 'brav');
+  await fireEvent.changeText(screen.getByPlaceholderText(search), 'brav');
   // The search waits before it is applied.
   await act(async () => jest.advanceTimersByTime(300));
   return held;
@@ -99,12 +99,12 @@ describe.each(SCREENS)('$route list screen while its only load is held', (spec) 
     'shows only the loading indicator and its text on $loadKind',
     async ({ start, shown }) => {
       await seed(spec.key, records);
-      renderApp({ [`${spec.route}/index`]: spec.Screen });
+      await renderApp({ [`${spec.route}/index`]: spec.Screen });
 
       const held = await start(spec);
       await waitFor(() => expect(held).toHaveLength(1));
 
-      expect(screen.UNSAFE_queryByType(ActivityIndicator)).toBeTruthy();
+      expect(queryLoadingIndicator()).toBeTruthy();
       expect(screen.getByText(spec.loading)).toBeTruthy();
       expect(screen.queryByText('Alpha', everywhere)).toBeNull();
       expect(screen.queryByText('Bravo', everywhere)).toBeNull();
@@ -114,7 +114,7 @@ describe.each(SCREENS)('$route list screen while its only load is held', (spec) 
       await held[0].finish();
 
       for (const name of shown) expect(screen.getByText(name)).toBeTruthy();
-      expect(screen.UNSAFE_queryByType(ActivityIndicator)).toBeNull();
+      expect(queryLoadingIndicator()).toBeNull();
       expect(screen.queryByText(spec.loading)).toBeNull();
     }
   );

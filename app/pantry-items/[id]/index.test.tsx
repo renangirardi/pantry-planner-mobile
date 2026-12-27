@@ -13,15 +13,15 @@ describe('edit item screen shortcut windows', () => {
   beforeEach(async () => {
     await seed(STORAGE_KEYS.CATEGORIES, [{ id: 'c1', name: 'Fridge' }]);
     await seed(STORAGE_KEYS.ITEMS, [item]);
-    renderApp({ 'pantry-items/[id]/index': EditItem });
+    await renderApp({ 'pantry-items/[id]/index': EditItem });
     await visit('/pantry-items/i1');
-    fireEvent.changeText(await screen.findByDisplayValue('Milk'), 'Typed name');
+    await fireEvent.changeText(await screen.findByDisplayValue('Milk'), 'Typed name');
   });
 
   it('keeps the typed name and offers a category created in the shortcut window', async () => {
     await press('Fridge');
     await press('Register New Category');
-    fireEvent.changeText(await screen.findByPlaceholderText('Ex: Dairy & Eggs'), 'Bakery');
+    await fireEvent.changeText(await screen.findByPlaceholderText('Ex: Dairy & Eggs'), 'Bakery');
     await act(async () => fireEvent.press(screen.getByText('Create Category')));
 
     expect(screen.getByDisplayValue('Typed name')).toBeTruthy();
@@ -33,7 +33,10 @@ describe('edit item screen shortcut windows', () => {
     await press('Add location');
     await press('Select a market...');
     await press('Register New Market');
-    fireEvent.changeText(await screen.findByPlaceholderText('Ex: Supermarket Zaffari'), 'New shop');
+    await fireEvent.changeText(
+      await screen.findByPlaceholderText('Ex: Supermarket Zaffari'),
+      'New shop'
+    );
     await act(async () => fireEvent.press(screen.getByText('Create Market')));
 
     expect(screen.getByDisplayValue('Typed name')).toBeTruthy();

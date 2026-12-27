@@ -20,7 +20,7 @@ describe('an item whose category does not exist', () => {
   it('is under Other Items when shopping without a market', async () => {
     const record = { ...list, marketId: '', itemsIds: ['i1', 'i2'], itemQuantities: {} };
     await seed(STORAGE_KEYS.SHOPPINGLISTS, [record]);
-    renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
+    await renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
     await visit('/shopping-list/shop-now/l1');
     await screen.findByText('Other Items');
 
@@ -32,7 +32,7 @@ describe('an item whose category does not exist', () => {
   });
 
   it('asks for a category in its form and keeps the stored one on save', async () => {
-    renderApp({ 'pantry-items/[id]/index': EditItem });
+    await renderApp({ 'pantry-items/[id]/index': EditItem });
     // The spy outlives each test; only this test's toasts may count.
     jest.mocked(Toast.show).mockClear();
     await visit('/pantry-items/i1');

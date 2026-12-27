@@ -29,7 +29,7 @@ const SCREENS = [
 
 describe.each(SCREENS)('$route list screen', ({ route, Screen, key }) => {
   it('reads the records again when status changes while focused', async () => {
-    renderApp({ [`${route}/index`]: Screen });
+    await renderApp({ [`${route}/index`]: Screen });
     await visit(`/${route}`);
     await seed(key, [record]);
     expect(screen.queryByText(/Added later/)).toBeNull();

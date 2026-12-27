@@ -58,7 +58,7 @@ describe('criterion 1: a new record stays offered and selected', () => {
 
     await press('Newmart');
     const [, option] = screen.getAllByText('Newmart');
-    fireEvent.press(option);
+    await fireEvent.press(option);
     expect((await savedList()).marketId).toBe(await idOf(MARKETS, 'Newmart'));
   });
 
@@ -68,7 +68,7 @@ describe('criterion 1: a new record stays offered and selected', () => {
     await press('Add Items');
     await press(/Newitem/);
     await press('Done');
-    fireEvent.changeText(screen.getByPlaceholderText('Qty (e.g. 2, 500g)'), '3');
+    await fireEvent.changeText(screen.getByPlaceholderText('Qty (e.g. 2, 500g)'), '3');
 
     await first.finish();
 
@@ -95,7 +95,7 @@ describe('criterion 1: a new record stays offered and selected', () => {
 
     await press('Newcat');
     const [, option] = screen.getAllByText('Newcat');
-    fireEvent.press(option);
+    await fireEvent.press(option);
     const item = await savedItem('Butter');
     expect(item).toMatchObject({ categoryId: await idOf(CATEGORIES, 'Newcat') });
   });

@@ -52,6 +52,8 @@ using it was found.
 ## Lint and format
 - ESLint 9 with `eslint-config-expo`, in `eslint.config.js`. It turns off
   `react/display-name`. `react-hooks/exhaustive-deps` is an error everywhere.
+- In tests and `testing/`, `local/async-testing` (`scripts/eslint-async-testing.js`)
+  refuses a `render`, `fireEvent` or `act` call that is not awaited, and `UNSAFE_*`.
 - Prettier 3 with `prettier-plugin-tailwindcss`, in `prettier.config.js`:
   100 columns, 2 spaces, single quotes.
 - `npm run lint` checks both. `npm run format` fixes both and rewrites files.

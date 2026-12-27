@@ -99,9 +99,9 @@ Found by reading the code, not reproduced, unless the entry says so.
 
 ### Technical work
 
-- **upgrade-expo-sdk** — `planned`. Move to Expo SDK 58 and clear the high audit findings that
-  keep CI red and block `/quest-ship` (13 on 2026-12-25). Measure again what the upgrade leaves:
-  some, such as `parse5`, may also need npm `overrides` (untested) or upstream fixes.
+- **async-ready-tests** — `done`. Prepare the tests for Testing Library 14, on SDK 54.
+- **upgrade-expo-sdk** — `planned`, after **async-ready-tests**. Move to Expo SDK 58 and clear the
+  high audit findings that keep CI red and block `/quest-ship` (13 on 2026-12-27).
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
   read back a collection over about 2 MB (not tested; the starter items take 23 KB).
@@ -110,11 +110,11 @@ Found by reading the code, not reproduced, unless the entry says so.
 - **accessibility-baseline** — `planned`. Add screen reader labels and states, enough contrast and
   48 px touch targets, and announce loading and "not found" (`components/RecordLoader/`). Do it
   before **play-store-release**.
-- **test-gaps** — `planned`. Clear the toast spy between tests, so the category save-error test can
-  fail (`testing/app-router.tsx`), check the whole exception list in `eslint.config.test.js`,
-  let `rejectReads` fail two collections at once (`testing/unreadable.ts`), and assert more in
-  `services/unreadable-launch.test.ts` (`multiSet`), `services/first-launch.test.ts` (the write
-  failed) and `app/shop-now-overlapping-loads-edges.test.tsx` (missing list: what is on screen).
+- **test-gaps** — `planned`. Clear the toast spy between tests (`testing/app-router.tsx`), check the
+  whole exception list in `eslint.config.test.js`, let `rejectReads` fail two collections at once
+  (`testing/unreadable.ts`), and assert more in `services/unreadable-launch.test.ts` (`multiSet`),
+  `services/first-launch.test.ts` (the write failed) and, for a missing list,
+  `app/shop-now-overlapping-loads-edges.test.tsx`. Close what `async-ready-tests` left open.
 - **design-tokens** — `planned`. Define the colors once instead of repeating them across the UI.
 
 ### New features

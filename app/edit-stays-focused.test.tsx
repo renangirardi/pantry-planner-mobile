@@ -33,9 +33,9 @@ async function emit(type: string, state: AppStateStatus) {
 /** Opens the record, types a name, and returns a check that it stayed and was not read again. */
 async function typeOn(spec: EditScreen) {
   await seedAll();
-  renderApp({ [routeOf(spec)]: spec.Screen });
+  await renderApp({ [routeOf(spec)]: spec.Screen });
   await visit(`/${spec.route}/${spec.record.id}`);
-  fireEvent.changeText(await screen.findByDisplayValue(spec.earlier.values[0]), 'Typed name');
+  await fireEvent.changeText(await screen.findByDisplayValue(spec.earlier.values[0]), 'Typed name');
   // A read from here on would bring this value in.
   await seed(spec.key, [spec.changed]);
   jest.mocked(AsyncStorage.getItem).mockClear();
@@ -88,7 +88,10 @@ const [list, , item] = EDIT_SCREENS;
 describe('criterion 3: a market created in the shortcut window', () => {
   const createMarket = async () => {
     await press('Register New Market');
-    fireEvent.changeText(await screen.findByPlaceholderText('Ex: Supermarket Zaffari'), 'New shop');
+    await fireEvent.changeText(
+      await screen.findByPlaceholderText('Ex: Supermarket Zaffari'),
+      'New shop'
+    );
     await press('Create Market');
   };
 

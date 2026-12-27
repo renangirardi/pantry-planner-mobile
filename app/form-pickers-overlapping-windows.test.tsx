@@ -100,7 +100,7 @@ describe('the item window inside the list form, whose loads are its own', () => 
     await window.finish();
     await list.finish();
 
-    closeWindow('New Item');
+    await closeWindow('New Item');
     await press(MARKET_SELECT);
     expect(screen.getByText('Corner')).toBeTruthy();
     expect(screen.queryByText('Later')).toBeNull();
@@ -139,7 +139,7 @@ describe('leaving a form with a load running, and returning', () => {
       'is not reached when the old load ends by %s',
       async (end) => {
         const reads = holdReads(MARKETS);
-        renderApp({ [route]: Screen });
+        await renderApp({ [route]: Screen });
         jest.mocked(Toast.show).mockClear();
         await visit(href);
         await visit('/');
