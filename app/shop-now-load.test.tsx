@@ -12,6 +12,9 @@ import { holdRead, releaseStorage } from 'testing/held-storage';
 import { rejectReads, repairReads, toastTitles } from 'testing/unreadable';
 import { queryLoadingIndicator as indicator } from 'testing/lookups';
 
+// Lets the spy on `router.back` see the calls of the app.
+jest.mock('expo-router', () => jest.requireActual('testing/router-back').expoRouter);
+
 const { SHOPPINGLISTS, CATEGORIES } = STORAGE_KEYS;
 const PATH = '/shopping-list/shop-now/l1';
 const FAILED = 'Could not load this shopping list.';

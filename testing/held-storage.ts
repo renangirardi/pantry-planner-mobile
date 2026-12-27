@@ -84,7 +84,7 @@ export const storageCalls = () => getItem.mock.calls.length + multiSet.mock.call
 
 /** Lets everything that does not wait for a held call run. */
 export async function settle() {
-  for (let turn = 0; turn < 5; turn++) await new Promise((resolve) => setImmediate(resolve));
+  for (let turn = 0; turn < 5; turn++) await new Promise<void>((resolve) => setImmediate(resolve));
 }
 
 /** Tells whether `promise` has ended, without waiting for it. */

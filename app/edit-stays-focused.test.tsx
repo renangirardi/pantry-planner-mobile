@@ -12,6 +12,7 @@ import {
   seedAll,
   type EditScreen,
 } from 'testing/edit-screens';
+import { isMenuOpen } from 'testing/lookups';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'created-id' }));
 
@@ -76,8 +77,8 @@ describe.each(EDIT_SCREENS)('focused edit $screenName screen', (spec) => {
     const expectUntouched = await typeOn(spec);
 
     await act(async () => fireEvent.press(screen.getByLabelText('Show navigation menu')));
-    // Proves the menu opened: the screen is now behind it.
-    expect(screen.queryByDisplayValue('Typed name')).toBeNull();
+    // Proves the menu opened.
+    expect(isMenuOpen()).toBe(true);
 
     expectUntouched();
   });

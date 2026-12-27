@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-27T21:36:00Z",
+  "updatedAt": "2026-12-27T21:47:31Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -165,12 +165,12 @@
       "slug": "upgrade-expo-sdk",
       "brief": "docs/features/upgrade-expo-sdk.md",
       "status": "in-progress",
-      "forgedAt": "2026-12-27T21:35:00Z",
-      "note": "Second slice, after async-ready-tests; split approved by the developer on 2026-12-27.",
+      "forgedAt": "2026-12-27T21:24:30Z",
+      "note": "Second slice, after async-ready-tests; split approved by the developer on 2026-12-27. Brief approved the same day, with its eight recommendations.",
       "baseline": { "recordedAt": "2026-12-27T21:05:30Z", "passing": 902, "failing": [] },
       "steps": {
-        "herald": { "status": "done", "checkpoint": "pending" },
-        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }

@@ -109,8 +109,9 @@ Decided by the developer at the Checkpoint of 2026-12-22.
     and `/quest-ship` is blocked.
     Measured on 2026-12-27: 13 high. In a trial copy, SDK 58 left 4 (`parse5`, development
     only), and the npm override `parse5: ^8.1.1` cleared them (tests not run with it).
-    For that upgrade: the suite fakes `expo-file-system`, so check the backup by hand, on
-    a release APK installed over the old app.
+    Done on 2026-12-27 by **upgrade-expo-sdk** (SDK 58): no high finding. `package.json`
+    overrides `parse5` to `^8.1.1`, because development tools still ask for a version with a
+    high finding. Remove the override when `npm audit --audit-level=high` passes without it.
 14. Thresholds start at 0, the measured value, and only rise.
 15. The Guild asks for scripts that require a test per `/lib` file and per
     component with logic; every file would fail today.
@@ -129,7 +130,7 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
     **fix-blank-names** and **fix-dropped-rows**.
 23. Decide with **durable-storage**, which needs schemas for reads.
 24. Done on 2026-12-22: `@expo/vector-icons` is declared in `package.json`.
-25. Remove it and its plugin, unless **shared-lists** will use it.
+25. Done on 2026-12-27: the package and its plugin are removed (**upgrade-expo-sdk**).
 26. Done on 2026-12-22: `.github/dependabot.yml` ignores major and minor
     updates of the packages Expo fixes the version of.
     Since 2026-12-23 also patches of React, React Native and its worklets, and

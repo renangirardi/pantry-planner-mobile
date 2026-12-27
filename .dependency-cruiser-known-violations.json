@@ -2,7 +2,7 @@
   {
     "type": "dependency",
     "from": "services/backup-service.ts",
-    "to": "node_modules/react-native/types/index.d.ts",
+    "to": "node_modules/react-native/types_generated/index.d.ts",
     "unresolvedTo": "react-native",
     "dependencyTypes": [
       "npm",
@@ -16,7 +16,7 @@
   {
     "type": "dependency",
     "from": "utils/toastConfig.tsx",
-    "to": "node_modules/react-native/types/index.d.ts",
+    "to": "node_modules/react-native/types_generated/index.d.ts",
     "unresolvedTo": "react-native",
     "dependencyTypes": [
       "npm",

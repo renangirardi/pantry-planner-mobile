@@ -8,7 +8,7 @@ import ShoppingListForm from 'components/ShoppingListForm';
 import MessageBar from 'components/MessageBar';
 
 export default function CreateNewShoppingList() {
-  const [formKey, setFormKey] = useState(Date.now().toString());
+  const [formKey, setFormKey] = useState(() => Date.now().toString());
 
   useFocusEffect(
     useCallback(() => {

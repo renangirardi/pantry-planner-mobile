@@ -17,10 +17,10 @@ Requirements: [Quest Brief](docs/quest-brief.md).
 
 ## 🛠 Tech Stack
 
-- **Framework:** React Native with Expo (SDK 54)
+- **Framework:** React Native with Expo (SDK 58)
 - **Language:** TypeScript
 - **Styling:** NativeWind (Tailwind CSS for React Native)
-- **Navigation:** Expo Router (File-based routing) & React Navigation Drawer
+- **Navigation:** Expo Router (file-based routing), with its drawer
 - **Storage:** React Native Async Storage
 - **File Management:** Expo File System & Expo Sharing
 - **Security/UUID:** Expo Crypto
@@ -39,7 +39,7 @@ As a Mid-Level Front-End Developer, I prioritized maintainability, clean code, s
 
 ## 🚀 Getting Started
 
-Prerequisites: Node.js 22 or later, npm, and an Android device or emulator.
+Prerequisites: Node.js 22.13 or later, npm, and an Android device or emulator.
 
 1. **Clone the repository:**
 
@@ -60,8 +60,11 @@ Prerequisites: Node.js 22 or later, npm, and an Android device or emulator.
    npm start
    ```
 
-4. **Run on your device:** scan the QR code with an **Expo Go** app that supports Expo SDK 54, or
-   run `npm run android`.
+4. **Run on your device:** scan the QR code with an **Expo Go** app that supports Expo SDK 58.
+
+The Expo Go of the Play Store may not support SDK 58 yet, and then it cannot open the project.
+Until it does, install the app itself: `npm run build:android` builds an APK with EAS Build (it
+needs an Expo account with access to the project). The APK has no live reload.
 
 The app needs no environment variable. Variable names are listed in [.env.example](.env.example).
 
@@ -80,9 +83,6 @@ The app needs no environment variable. Variable names are listed in [.env.exampl
 | `npm run check:docs` | Guild checks on the documents |
 | `npm run export:android` | Android JavaScript bundle (not an installable app) |
 | `npm run check:ci` | The checks CI runs that work locally; stops at the first failure |
-
-`check:ci` currently fails at the dependency audit: see row 13 of
-[conformance](docs/conformance.md).
 
 ## 📦 Deployment
 
