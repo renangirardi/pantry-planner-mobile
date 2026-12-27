@@ -132,5 +132,9 @@ For the developer to approve or change with this Brief:
    Until then, the store's Expo Go cannot open this project on a phone. README says so and gives a
    way that was tried. Set aside: waiting, with `/quest-ship` blocked.
 
+Decided at the code Checkpoint, 2026-12-27: **Android backup stays off** (`allowBackup: false` in
+`app.json`). The rules of `expo-secure-store` kept the user's records out of the Google backup and
+of the transfer to a new phone; without the package they would have joined both.
+
 Assumption: the size fits one pass. Packages, setup, types and lint only pass CI together, and no
 part of them is useful alone.
