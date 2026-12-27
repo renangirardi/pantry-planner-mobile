@@ -139,8 +139,10 @@ List screens do it through `components/ListLoader/`, shopping mode through
 `components/RecordLoader/`, which also removes the form on blur, so unsaved
 edits are discarded. After saving, a form navigates with a `status` parameter.
 List screens, shopping mode and edit screens ignore a read from an earlier load
-that ends late, so an old copy is never shown or saved. Pickers do not yet
-(**fix-overlapping-picker-loads**).
+that ends late, so an old copy is never shown or saved. Pickers differ, since a
+form saves only the ids the user picks: in each picker, an earlier load still
+fills the options until a newer load has succeeded there. Only the latest load of
+a form shows the error toast.
 
 ### Logic that lives in the UI
 Business rules are partly in screens and components, not in pure files:

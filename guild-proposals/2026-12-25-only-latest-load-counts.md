@@ -9,6 +9,9 @@ loads in both orders, by success and by failure.
 **Evidence**: Pantry Planner, `fix-overlapping-loads`, 2026-12-24 (old checks reproduced with a
 delayed read), and `fix-overlapping-list-loads`, 2026-12-27 (an old copy saved by "Repeat List",
 reproduced with a delayed read).
+Exception found in `fix-overlapping-picker-loads`, 2026-12-27: where the copy on screen is never
+saved back (form pickers), an earlier read may fill options until a newer one succeeds, so a failed
+latest read does not leave them empty.
 **Generalization test**: Any interface that loads data asynchronously and can load it again has this
 gap, whatever its stack or storage.
 **Status**: open
