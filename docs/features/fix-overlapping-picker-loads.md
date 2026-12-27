@@ -165,9 +165,9 @@ Assumptions, for the developer to correct at the Checkpoint:
   being read again. Set aside: one toast for each failed load, as today.
 - The old read is ignored, not cancelled: the storage library offers no way to cancel it.
 
-Seen while reading, not reproduced, not part of this feature and with no backlog entry. The
-developer decides whether each becomes a `planned` fix:
+Seen while reading, not reproduced and not part of this feature. The developer added both to the
+backlog on 2026-12-27:
 
-- In the list form, a market created from inside the item window is not offered by the list's own
+- **fix-nested-market-option**: in the list form, a market created from inside the item window is not offered by the list's own
   market picker if the user then closes the item window without creating the item.
-- While options are being read, a picker says that there are none.
+- **fix-picker-loading-text**: while options are being read, a picker says that there are none.

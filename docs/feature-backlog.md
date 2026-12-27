@@ -96,6 +96,11 @@ Found by reading the code, not reproduced, unless the entry says so.
   failed, because the error is hidden (`services/tutorial-service.ts`).
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
   (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-nested-market-option** — `planned`. In the list form, a market created from inside the item
+  window is missing from the list's market picker if that window is then closed without creating the
+  item (`components/ShoppingListForm/index.tsx`).
+- **fix-picker-loading-text** — `planned`. While their options are being read, form pickers say that
+  there are none (`components/PickerOptions/`, `components/SingleSelectModal/`).
 
 ### Technical work
 
