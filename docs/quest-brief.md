@@ -70,12 +70,10 @@ Approved by the developer. They describe the target, not the current state.
 
 Type: no conflict. `.guildhall-lock.json` says `mobile`, matching the code and the developer.
 
-Known gaps against the criteria, not seen in the running app. Each has a `planned` fix in
+Known gap against the criteria, not seen in the running app. It has a `planned` fix in
 `docs/feature-backlog.md`:
 
 - Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
-- Criterion 2: on the list screens, an older result that ends late can replace a newer one, and
-  "Repeat List" then saves the old copy (**fix-overlapping-list-loads**).
 
 Assumptions, for the developer to correct:
 

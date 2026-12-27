@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-25T02:42:29Z",
+  "updatedAt": "2026-12-27T17:46:07Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -120,16 +120,16 @@
     {
       "slug": "fix-overlapping-list-loads",
       "brief": "docs/features/fix-overlapping-list-loads.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-25T02:42:29Z",
-      "note": "On 2026-12-25 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it.",
+      "note": "On 2026-12-25 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it. Warden found nothing blocking; on 2026-12-27 the developer accepted finding 4 as-is (the name `isLatestVisit` in ListLoader). Its documentation findings were corrected at closing, and the branch name for the pull request.",
       "baseline": { "recordedAt": "2026-12-25T03:45:27Z", "passing": 746, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

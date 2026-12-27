@@ -7,7 +7,8 @@ older one ends last, it replaces the newer result, and an action can then save t
 changes the records, the loading state, the error text, the toasts or the route. Its tests end the
 loads in both orders, by success and by failure.
 **Evidence**: Pantry Planner, `fix-overlapping-loads`, 2026-12-24 (old checks reproduced with a
-delayed read), and `fix-overlapping-list-loads`, 2026-12-25 (same pattern, from reading the code).
+delayed read), and `fix-overlapping-list-loads`, 2026-12-27 (an old copy saved by "Repeat List",
+reproduced with a delayed read).
 **Generalization test**: Any interface that loads data asynchronously and can load it again has this
 gap, whatever its stack or storage.
 **Status**: open

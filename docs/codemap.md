@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-24 by Artificer.
+> of truth. Updated 2026-12-27 by Sentinel.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
 > `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.

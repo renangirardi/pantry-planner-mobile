@@ -132,14 +132,15 @@ instead of navigating.
 
 ### Screens refresh by reading again
 There is no shared state library. List screens, shopping mode and edit screens
-read again from `services/` when they gain focus. List screens do it through
-`components/ListLoader/`, shopping mode through `components/ShopModeData/`,
-and the pickers of the item and list forms through
+read again from `services/` when they gain focus. Reason not recorded.
+List screens do it through `components/ListLoader/`, shopping mode through
+`components/ShopModeData/`, and the pickers of the item and list forms through
 `components/PickerOptions/`. Edit screens do it through
 `components/RecordLoader/`, which also removes the form on blur, so unsaved
 edits are discarded. After saving, a form navigates with a `status` parameter.
 List screens, shopping mode and edit screens ignore a read from an earlier load
-that ends late; pickers do not yet. Reason not recorded.
+that ends late, so an old copy is never shown or saved. Pickers do not yet
+(**fix-overlapping-picker-loads**).
 
 ### Logic that lives in the UI
 Business rules are partly in screens and components, not in pure files:
