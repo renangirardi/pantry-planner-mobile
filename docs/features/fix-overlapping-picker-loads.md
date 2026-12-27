@@ -168,6 +168,7 @@ Assumptions, for the developer to correct at the Checkpoint:
 Seen while reading, not reproduced and not part of this feature. The developer added both to the
 backlog on 2026-12-27:
 
-- **fix-nested-market-option**: in the list form, a market created from inside the item window is not offered by the list's own
-  market picker if the user then closes the item window without creating the item.
+- **fix-nested-market-option**: in the list form, a market created from inside the item window is
+  not offered by the list's own market picker if the user then closes the item window without
+  creating the item.
 - **fix-picker-loading-text**: while options are being read, a picker says that there are none.

@@ -1,13 +1,9 @@
 # Feature backlog
 
-Candidate features for this Quest, in loose one-to-two-sentence
-form — not full specifications. Written by Herald in Vision Mode
-during `/quest-adopt`, and added to by Herald in Feature Brief
-Mode whenever `/quest-forge <feature>` forges a feature that
-wasn't already listed here. See the Product/Ideation Guild,
-"Feature backlog format," for the full rule this file follows.
-
-Each entry: one to two sentences, tagged with a status.
+Candidate features for this Quest: one to two sentences each, tagged with a status, not full
+specifications. Written by Herald in Vision Mode during `/quest-adopt`; Herald in Feature Brief
+Mode adds any feature that `/quest-forge <feature>` forges and was not listed. Full rule:
+Product/Ideation Guild, "Feature backlog format".
 
 - **Status values**: `planned` (not yet forged) | `in-progress`
   (a `/quest-forge` invocation is under way) | `done`
