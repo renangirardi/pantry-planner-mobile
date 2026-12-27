@@ -137,11 +137,12 @@
       "brief": "docs/features/fix-overlapping-picker-loads.md",
       "status": "in-progress",
       "forgedAt": "2026-12-27T18:17:41Z",
-      "baseline": { "recordedAt": "2026-12-27T18:17:41Z", "passing": 809, "failing": [] },
-      "characterization": { "status": "done", "checkpoint": "pending" },
+      "note": "On 2026-12-27 the developer accepted the failing npm audit as a known exception for this feature: no dependency changed, and upgrade-expo-sdk owns it.",
+      "baseline": { "recordedAt": "2026-12-27T18:44:51Z", "passing": 822, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
