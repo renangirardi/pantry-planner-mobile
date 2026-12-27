@@ -2,61 +2,10 @@
 import { ActivityIndicator } from 'react-native';
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 
-import ShoppingLists from 'app/shopping-list';
-import Markets from 'app/markets';
-import PantryItems from 'app/pantry-items';
-import Categories from 'app/categories';
-import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
 import { everywhere, holdReads } from 'testing/edit-screens';
+import { SCREENS, records, type Spec } from 'testing/list-screens';
 import { rejectReads, repairReads } from 'testing/unreadable';
-
-const shared = { aisles: [], categoryId: '', createdAt: '2026-01-02T00:00:00.000Z' };
-const records = [
-  { ...shared, id: 'r1', name: 'Alpha' },
-  { ...shared, id: 'r2', name: 'Bravo' },
-];
-
-const SCREENS = [
-  {
-    route: 'shopping-list',
-    Screen: ShoppingLists,
-    key: STORAGE_KEYS.SHOPPINGLISTS,
-    loading: 'Loading your lists...',
-    failed: 'Could not load your shopping lists.',
-    empty: 'No shopping lists found.',
-    search: 'Search lists by name...',
-  },
-  {
-    route: 'markets',
-    Screen: Markets,
-    key: STORAGE_KEYS.MARKETS,
-    loading: 'Loading markets...',
-    failed: 'Could not load your markets.',
-    empty: 'No markets found.',
-    search: 'Search by market name...',
-  },
-  {
-    route: 'pantry-items',
-    Screen: PantryItems,
-    key: STORAGE_KEYS.ITEMS,
-    loading: 'Loading items...',
-    failed: 'Could not load your items.',
-    empty: 'No items found.',
-    search: 'Search by item name or brand...',
-  },
-  {
-    route: 'categories',
-    Screen: Categories,
-    key: STORAGE_KEYS.CATEGORIES,
-    loading: 'Loading categories...',
-    failed: 'Could not load your categories.',
-    empty: 'No categories found.',
-    search: 'Search categories...',
-  },
-];
-
-type Spec = (typeof SCREENS)[number];
 
 let restoreReads: (() => void) | undefined;
 
