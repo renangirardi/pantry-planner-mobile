@@ -39,7 +39,7 @@ function expectMarkets({ newmart }: { newmart: boolean }) {
 async function twoHeldLoads(spec: (typeof EACH_FORM)[number]) {
   const reads = holdReads(MARKETS);
   await open(spec.form);
-  fireEvent.changeText(screen.getByPlaceholderText(spec.name), 'Typed name');
+  await fireEvent.changeText(screen.getByPlaceholderText(spec.name), 'Typed name');
   await openMarketPicker(spec.form);
   await createHeldMarket(reads);
   expect(reads.held).toHaveLength(3);

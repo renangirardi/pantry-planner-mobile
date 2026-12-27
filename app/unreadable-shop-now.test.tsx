@@ -20,7 +20,7 @@ beforeEach(async () => {
 afterEach(repairReads);
 
 async function openAndCheckMilk() {
-  renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
+  await renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
   await visit(PATH);
   await screen.findByText(/Milk/);
   await press(/Milk/);
@@ -85,7 +85,7 @@ describe('a list without a market, with unreadable categories', () => {
   it('puts every item under Other Items', async () => {
     await seed(SHOPPINGLISTS, [{ ...both, marketId: '' }]);
     await UNREADABLE[0].damage(CATEGORIES);
-    renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
+    await renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
 
     await visit(PATH);
 
@@ -99,7 +99,7 @@ describe('a list without a market, with unreadable categories', () => {
 
 describe.each(UNREADABLE)('a check tapped in an open list after $how', ({ damage }) => {
   it('is not stored', async () => {
-    renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
+    await renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
     await visit(PATH);
     await screen.findByText(/Milk/);
     await damage(SHOPPINGLISTS);

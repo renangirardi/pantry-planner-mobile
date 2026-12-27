@@ -26,7 +26,7 @@ export const READ_LOG = `Error when reading data from key ${SHOPPINGLISTS}:`;
 export async function open(record: typeof list = both, ...others: (typeof list)[]) {
   await seedAll();
   await seed(SHOPPINGLISTS, [record, ...others]);
-  renderApp({
+  await renderApp({
     'shopping-list/index': () => <Text>Every list</Text>,
     'shopping-list/shop-now/[id]/index': ShopNow,
   });

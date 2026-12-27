@@ -7,7 +7,7 @@ import { renderApp, seed, visit } from 'testing/app-router';
 describe('edit market screen', () => {
   it('opens a market with no aisles with one blank row', async () => {
     await seed(STORAGE_KEYS.MARKETS, [{ id: 'm1', name: 'Corner', aisles: [] }]);
-    renderApp({ 'markets/[id]/index': EditMarket });
+    await renderApp({ 'markets/[id]/index': EditMarket });
 
     await visit('/markets/m1');
     await screen.findByDisplayValue('Corner');

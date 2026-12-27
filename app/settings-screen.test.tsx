@@ -25,7 +25,7 @@ beforeEach(() => {
 });
 
 async function open() {
-  renderApp({ 'settings/index': Settings });
+  await renderApp({ 'settings/index': Settings });
   // The spy outlives each test; only this test's toasts may count.
   jest.mocked(Toast.show).mockClear();
   await visit('/settings');

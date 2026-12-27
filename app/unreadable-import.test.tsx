@@ -31,7 +31,7 @@ describe.each(['{}', '[{"id":'])('after importing over data stored as %j', (dama
     } as DocumentPicker.DocumentPickerResult);
 
     await expect(importDataFromFile()).resolves.toBe(true);
-    renderApp({
+    await renderApp({
       'shopping-list/index': ShoppingLists,
       'markets/index': Markets,
       'pantry-items/index': PantryItems,

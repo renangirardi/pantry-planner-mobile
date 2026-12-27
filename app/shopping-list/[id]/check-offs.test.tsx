@@ -12,7 +12,7 @@ const storedList = async () => (await stored(STORAGE_KEYS.SHOPPINGLISTS))[0];
 it('criterion 1: an item checked in shopping mode stays checked after "Update List"', async () => {
   await seedAll();
   await seed(STORAGE_KEYS.SHOPPINGLISTS, [{ ...list, itemsIds: ['i1', 'i2'] }]);
-  renderApp({
+  await renderApp({
     'shopping-list/[id]/index': EditShoppingList,
     'shopping-list/shop-now/[id]/index': ShopNow,
   });

@@ -40,7 +40,7 @@ afterEach(() => {
 });
 
 async function openSettings() {
-  renderApp({
+  await renderApp({
     'settings/index': Settings,
     'categories/index': Categories,
     'pantry-items/create-new/index': CreateItem,

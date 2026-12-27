@@ -173,8 +173,8 @@ describe('shopping mode, later changes and quick taps', () => {
     const bread = screen.getByText(/Bread/);
 
     await act(async () => {
-      fireEvent.press(milk);
-      fireEvent.press(bread);
+      void fireEvent.press(milk);
+      void fireEvent.press(bread);
     });
 
     expect(screen.getByText('2 of 2 items')).toBeTruthy();

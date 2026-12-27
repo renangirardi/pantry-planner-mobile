@@ -9,7 +9,7 @@ import { press, seedAll } from 'testing/edit-screens';
 
 async function open(route: string, Screen: () => React.ReactElement) {
   await seedAll();
-  renderApp({ [`${route}/create-new/index`]: Screen });
+  await renderApp({ [`${route}/create-new/index`]: Screen });
   // The spy outlives each test; only this test's toasts may count.
   jest.mocked(Toast.show).mockClear();
   await visit(`/${route}/create-new`);
@@ -20,7 +20,7 @@ const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => optio
 describe('item form', () => {
   it('offers the stored categories, markets and aisles, then creates with a toast', async () => {
     await open('pantry-items', CreateNewItem);
-    fireEvent.changeText(screen.getByPlaceholderText('Ex: Tomato Sauce'), 'Butter');
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Tomato Sauce'), 'Butter');
 
     await press('Select a category...');
     expect(screen.getByText('Fridge')).toBeTruthy();
@@ -48,7 +48,7 @@ describe('item form', () => {
 
   it('creates nothing without a category', async () => {
     await open('pantry-items', CreateNewItem);
-    fireEvent.changeText(screen.getByPlaceholderText('Ex: Tomato Sauce'), 'Butter');
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Tomato Sauce'), 'Butter');
 
     await press('Create Item');
 
@@ -60,7 +60,7 @@ describe('item form', () => {
 describe('shopping list form', () => {
   it('offers the stored markets and items, then creates with a toast', async () => {
     await open('shopping-list', CreateNewShoppingList);
-    fireEvent.changeText(screen.getByPlaceholderText('Ex: Sunday BBQ (Optional)'), 'Party');
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Sunday BBQ (Optional)'), 'Party');
 
     await press('Select a market (or leave blank)');
     expect(screen.getByText('Corner')).toBeTruthy();

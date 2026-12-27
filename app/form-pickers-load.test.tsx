@@ -126,7 +126,7 @@ describe('a selected item when a second load succeeds', () => {
     await press('Add Items');
     await press(/Milk/);
     await press('Done');
-    fireEvent.changeText(screen.getByPlaceholderText('Qty (e.g. 2, 500g)'), '3');
+    await fireEvent.changeText(screen.getByPlaceholderText('Qty (e.g. 2, 500g)'), '3');
 
     await spec.create();
     // Shows that the second load ended.
@@ -206,7 +206,7 @@ describe('the item window of the list form, closed while its load is held', () =
     await press('Add Items');
     await openShortcut('Register New Item');
 
-    closeWindow('New Item');
+    await closeWindow('New Item');
     expect(screen.queryByPlaceholderText('Ex: Tomato Sauce')).toBeNull();
     expect([markets.held.length, categories.held.length]).toEqual([1, 1]);
     await markets.held[0].fail();

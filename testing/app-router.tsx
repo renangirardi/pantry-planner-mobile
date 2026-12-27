@@ -12,7 +12,7 @@ type Routes = Record<string, () => React.ReactElement>;
 const LIST_ROUTES = ['shopping-list', 'markets', 'pantry-items', 'categories'];
 
 /** Starts on a blank home screen; the list screens are blank unless `routes` replaces them. */
-export function renderApp(routes: Routes) {
+export async function renderApp(routes: Routes) {
   jest.spyOn(Toast, 'show');
   const blank = () => <Text>Blank screen</Text>;
   const stubs = Object.fromEntries(LIST_ROUTES.map((name) => [`${name}/index`, blank]));

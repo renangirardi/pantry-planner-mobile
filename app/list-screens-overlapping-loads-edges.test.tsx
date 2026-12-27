@@ -1,10 +1,10 @@
 // The edge cases of fix-overlapping-list-loads, on the four list screens.
-import { ActivityIndicator } from 'react-native';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 
 import { visit } from 'testing/app-router';
 import { everywhere, press } from 'testing/edit-screens';
 import { SCREENS, holdLoads, openApp, typeSearch, type Spec } from 'testing/list-screens';
+import { getAllIcons, queryLoadingIndicator as indicator } from 'testing/lookups';
 
 beforeEach(() => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -12,7 +12,6 @@ beforeEach(() => {
 
 afterEach(() => jest.restoreAllMocks());
 
-const indicator = () => screen.UNSAFE_queryByType(ActivityIndicator);
 const shown = (name: string) => Boolean(screen.queryByText(name, everywhere));
 
 async function loaded(spec: Spec) {
@@ -34,8 +33,7 @@ async function earlierStillRunning(spec: Spec) {
 }
 
 /** The list menu of the first shopping list, found by its icon because it has no text. */
-const openMenu = () =>
-  act(async () => fireEvent.press(screen.UNSAFE_getAllByProps({ name: 'more-vertical' })[0]));
+const openMenu = () => act(async () => fireEvent.press(getAllIcons('more-vertical')[0]));
 
 const openDeleteWindow = () => act(async () => fireEvent.press(screen.getAllByText('Delete')[0]));
 

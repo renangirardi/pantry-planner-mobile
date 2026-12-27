@@ -12,7 +12,7 @@ const both = { ...list, itemsIds: ['i1', 'i2'] };
 async function open(id: string, record: object = both) {
   await seedAll();
   await seed(STORAGE_KEYS.SHOPPINGLISTS, [record]);
-  renderApp({ [ROUTE]: ShopNow });
+  await renderApp({ [ROUTE]: ShopNow });
   // The spy outlives each test; only this test's toasts may count.
   jest.mocked(Toast.show).mockClear();
   await visit(`/shopping-list/shop-now/${id}`);

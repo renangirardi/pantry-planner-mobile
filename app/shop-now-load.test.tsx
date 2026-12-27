@@ -1,5 +1,5 @@
 // What one load of shopping mode does, as it was before fix-overlapping-loads.
-import { ActivityIndicator, Text } from 'react-native';
+import { Text } from 'react-native';
 import { screen, waitFor } from 'expo-router/testing-library';
 import { router } from 'expo-router';
 import Toast from 'react-native-toast-message';
@@ -10,17 +10,18 @@ import { renderApp, seed, visit } from 'testing/app-router';
 import { list, seedAll } from 'testing/edit-screens';
 import { holdRead, releaseStorage } from 'testing/held-storage';
 import { rejectReads, repairReads, toastTitles } from 'testing/unreadable';
+import { queryLoadingIndicator as indicator } from 'testing/lookups';
 
 const { SHOPPINGLISTS, CATEGORIES } = STORAGE_KEYS;
 const PATH = '/shopping-list/shop-now/l1';
 const FAILED = 'Could not load this shopping list.';
 
-let app: ReturnType<typeof renderApp>;
+let app: Awaited<ReturnType<typeof renderApp>>;
 
 beforeEach(async () => {
   await seedAll();
   await seed(SHOPPINGLISTS, [{ ...list, itemsIds: ['i1', 'i2'] }]);
-  app = renderApp({
+  app = await renderApp({
     'shopping-list/index': () => <Text>Every list</Text>,
     'shopping-list/shop-now/[id]/index': ShopNow,
   });
@@ -32,8 +33,6 @@ afterEach(() => {
   repairReads();
   jest.restoreAllMocks();
 });
-
-const indicator = () => screen.UNSAFE_queryByType(ActivityIndicator);
 
 async function loadedThenLeft() {
   await visit(PATH);

@@ -26,11 +26,11 @@ const other = {
   checkedItemsIds: ['i2'],
 };
 
-let app: ReturnType<typeof renderApp>;
+let app: Awaited<ReturnType<typeof renderApp>>;
 
 beforeEach(async () => {
   await seed(SHOPPINGLISTS, [finished, other]);
-  app = renderApp({
+  app = await renderApp({
     'shopping-list/index': ShoppingLists,
     'shopping-list/shop-now/[id]/index': () => <Text>Shopping mode</Text>,
   });

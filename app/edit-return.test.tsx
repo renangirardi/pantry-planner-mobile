@@ -10,7 +10,7 @@ describe.each(EDIT_SCREENS)('edit $screenName screen on return', (spec) => {
 
   beforeEach(async () => {
     await seedAll();
-    renderApp({ [routeOf(spec)]: spec.Screen });
+    await renderApp({ [routeOf(spec)]: spec.Screen });
     await visit(path);
     await screen.findByDisplayValue(earlier.values[0]);
   });
@@ -21,7 +21,7 @@ describe.each(EDIT_SCREENS)('edit $screenName screen on return', (spec) => {
   };
 
   it('criterion 2: returning shows the stored record and updating leaves it as it is', async () => {
-    fireEvent.changeText(screen.getByDisplayValue(earlier.values[0]), 'Typed, not saved');
+    await fireEvent.changeText(screen.getByDisplayValue(earlier.values[0]), 'Typed, not saved');
     await visit(`/${route}`);
     await seed(key, [changed]);
 
@@ -45,7 +45,7 @@ describe.each(EDIT_SCREENS)('edit $screenName screen on return', (spec) => {
   });
 
   it('shows the saved record when returning right after a save', async () => {
-    fireEvent.changeText(screen.getByDisplayValue(earlier.values[0]), 'Saved name');
+    await fireEvent.changeText(screen.getByDisplayValue(earlier.values[0]), 'Saved name');
     await press(spec.update);
 
     await visit(path);
@@ -72,7 +72,7 @@ describe('edit screens on return, screen specifics', () => {
     { spec: item, open: /Fridge/, title: /Register New Category/ },
   ])('has the $spec.screenName picker closed after returning', async ({ spec, open, title }) => {
     await seedAll();
-    renderApp({ [routeOf(spec)]: spec.Screen });
+    await renderApp({ [routeOf(spec)]: spec.Screen });
     const path = `/${spec.route}/${spec.record.id}`;
     await visit(path);
     await screen.findByDisplayValue(spec.earlier.values[0]);
@@ -88,7 +88,7 @@ describe('edit screens on return, screen specifics', () => {
 
   it('shows a market without the blank aisle rows its save dropped', async () => {
     await seedAll();
-    renderApp({ [routeOf(market)]: market.Screen });
+    await renderApp({ [routeOf(market)]: market.Screen });
     await visit('/markets/m1');
     await screen.findByDisplayValue('Corner');
     await press('Add aisle');

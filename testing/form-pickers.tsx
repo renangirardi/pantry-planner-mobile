@@ -2,7 +2,6 @@
 // The create-new item and list forms, their pickers, and what they save. A test that compares
 // stored ids declares its own counting `expo-crypto` mock.
 import { act, fireEvent, screen } from 'expo-router/testing-library';
-import { Feather } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
 
 import CreateNewShoppingList from 'app/shopping-list/create-new';
@@ -10,6 +9,7 @@ import CreateNewItem from 'app/pantry-items/create-new';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, visit } from 'testing/app-router';
 import { holdReads, list as seeded, press } from 'testing/edit-screens';
+import { getNearestIcon } from 'testing/lookups';
 import { storedRecords } from 'testing/record-collections';
 import { newNameIn, openShortcut } from 'testing/shortcut-windows';
 
@@ -21,7 +21,7 @@ export const FORMS = {
 };
 
 export async function open({ route, Screen }: (typeof FORMS)['list']) {
-  renderApp({ [`${route}/create-new/index`]: Screen });
+  await renderApp({ [`${route}/create-new/index`]: Screen });
   jest.mocked(Toast.show).mockClear();
   await visit(`/${route}/create-new`);
 }
@@ -66,10 +66,8 @@ export async function createItemFromList() {
 }
 
 /** Presses the "x" next to the title of a shortcut window. */
-export function closeWindow(title: string) {
-  let header = screen.getByText(title).parent!;
-  while (header.findAllByType(Feather).length === 0) header = header.parent!;
-  fireEvent.press(header.findByType(Feather));
+export async function closeWindow(title: string) {
+  await fireEvent.press(getNearestIcon(screen.getByText(title), 'x'));
 }
 
 /**
@@ -81,7 +79,7 @@ export async function createHeldMarket(reads: ReturnType<typeof holdReads>, name
   await newNameIn('Ex: Supermarket Zaffari', name);
   // Not `press`: it would wait for the handler, which waits for the held read.
   await act(async () => {
-    fireEvent.press(screen.getByText('Create Market'));
+    void fireEvent.press(screen.getByText('Create Market'));
   });
   await reads.held[reads.held.length - 1].finish();
 }

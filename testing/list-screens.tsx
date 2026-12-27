@@ -65,7 +65,7 @@ export async function openApp({ key, route, Screen }: Spec) {
 
 /** Types in the search box and lets its wait pass. */
 export async function typeSearch({ search }: Spec, term: string) {
-  fireEvent.changeText(screen.getByPlaceholderText(search), term);
+  await fireEvent.changeText(screen.getByPlaceholderText(search), term);
   await act(async () => jest.advanceTimersByTime(300));
 }
 
