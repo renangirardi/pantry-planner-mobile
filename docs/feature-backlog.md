@@ -1,13 +1,9 @@
 # Feature backlog
 
-Candidate features for this Quest, in loose one-to-two-sentence
-form — not full specifications. Written by Herald in Vision Mode
-during `/quest-adopt`, and added to by Herald in Feature Brief
-Mode whenever `/quest-forge <feature>` forges a feature that
-wasn't already listed here. See the Product/Ideation Guild,
-"Feature backlog format," for the full rule this file follows.
-
-Each entry: one to two sentences, tagged with a status.
+Candidate features for this Quest: one to two sentences each, tagged with a status, not full
+specifications. Written by Herald in Vision Mode during `/quest-adopt`; Herald in Feature Brief
+Mode adds any feature that `/quest-forge <feature>` forges and was not listed. Full rule:
+Product/Ideation Guild, "Feature backlog format".
 
 - **Status values**: `planned` (not yet forged) | `in-progress`
   (a `/quest-forge` invocation is under way) | `done`
@@ -51,8 +47,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   left (`components/ShopModeData/`; old checks reproduced with a delayed read).
 - **fix-overlapping-list-loads** — `done`. A late search or reload could replace a newer result,
   and "Repeat List" saved the old copy (`components/ListLoader/`; reproduced with a delayed read).
-- **fix-overlapping-picker-loads** — `planned`. In forms, the first picker load can end late and
-  drop a record just created in a shortcut window (`components/PickerOptions/`).
+- **fix-overlapping-picker-loads** — `done`. In forms, a late first load could drop a record just
+  created in a shortcut window (`components/PickerOptions/`; reproduced with a delayed read).
 
 ### Fixes: wrong behavior
 
@@ -96,6 +92,10 @@ Found by reading the code, not reproduced, unless the entry says so.
   failed, because the error is hidden (`services/tutorial-service.ts`).
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
   (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-nested-market-option** — `planned`. A market created inside the list form's item window is
+  not in the list's market picker if that window closes unsaved (`components/ShoppingListForm/`).
+- **fix-picker-loading-text** — `planned`. While their options are being read, form pickers say that
+  there are none (`components/PickerOptions/`, `components/SingleSelectModal/`).
 
 ### Technical work
 

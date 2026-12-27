@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from 'expo-router/testing-library';
+import { fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
 import CreateNewShoppingList from 'app/shopping-list/create-new';
@@ -6,6 +6,7 @@ import CreateNewItem from 'app/pantry-items/create-new';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, visit } from 'testing/app-router';
 import { holdReads, press, seedAll } from 'testing/edit-screens';
+import { createCategory, createMarket, newNameIn, openShortcut } from 'testing/shortcut-windows';
 import { UNREADABLE, rejectReadsAfterWrite, repairReads, toastTitles } from 'testing/unreadable';
 
 const FAILED = 'Could not load some options.';
@@ -105,27 +106,6 @@ describe('a picker read that fails after the user left the form', () => {
     reads.restore();
   });
 });
-
-const newNameIn = async (placeholder: string, value: string) =>
-  fireEvent.changeText(screen.getByPlaceholderText(placeholder), value);
-
-// The picker closes itself and opens the window after a short delay.
-const openShortcut = async (button: string) => {
-  await press(button);
-  await act(async () => jest.advanceTimersByTime(100));
-};
-
-const createMarket = async () => {
-  await openShortcut('Register New Market');
-  await newNameIn('Ex: Supermarket Zaffari', 'Newmart');
-  await press('Create Market');
-};
-
-const createCategory = async () => {
-  await openShortcut('Register New Category');
-  await newNameIn('Ex: Dairy & Eggs', 'Newcat');
-  await press('Create Category');
-};
 
 /** Each opens a shortcut window, creates a record there, and the reload of its picker fails. */
 const SHORTCUTS = [
