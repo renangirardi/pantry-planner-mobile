@@ -52,7 +52,7 @@
   },
   "components/MarketForm/index.tsx": {
     "max-lines-per-function": {
-      "count": 2
+      "count": 1
     }
   },
   "components/MarketList/index.tsx": {

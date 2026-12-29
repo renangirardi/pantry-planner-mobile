@@ -72,26 +72,24 @@ export function groupItemsForShopping(
   const otherItems: Item[] = [];
 
   listItems.forEach((item) => {
-    const locationInMarket = item.locations?.find((loc) => loc.marketId === market.id);
+    // The first location with an aisle that still exists in this market decides.
+    const aisle = item.locations
+      ?.filter((loc) => loc.marketId === market.id && loc.aisleId)
+      .map((loc) => market.aisles?.find((a) => a.id === loc.aisleId))
+      .find((found) => found !== undefined);
 
-    if (locationInMarket && locationInMarket.aisleId) {
-      const aisle = market.aisles?.find((a) => a.id === locationInMarket.aisleId);
+    if (aisle) {
+      const aisleKey = aisle.id;
 
-      if (aisle) {
-        const aisleKey = aisle.id;
-
-        if (!grouped.has(aisleKey)) {
-          grouped.set(aisleKey, {
-            title: `Aisle ${aisle.number} - ${aisle.name}`,
-            data: [],
-            aisleNumber: Number(aisle.number) || 0,
-          });
-        }
-
-        grouped.get(aisleKey)!.data.push(item);
-      } else {
-        otherItems.push(item);
+      if (!grouped.has(aisleKey)) {
+        grouped.set(aisleKey, {
+          title: `Aisle ${aisle.number} - ${aisle.name}`,
+          data: [],
+          aisleNumber: Number(aisle.number) || 0,
+        });
       }
+
+      grouped.get(aisleKey)!.data.push(item);
     } else {
       otherItems.push(item);
     }

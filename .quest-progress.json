@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T12:03:28Z",
+  "updatedAt": "2026-12-29T13:05:35Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -168,6 +168,21 @@
       "forgedAt": "2026-12-27T21:24:30Z",
       "note": "Second slice, after async-ready-tests; split approved by the developer on 2026-12-27. Brief approved the same day, with its eight recommendations. At the code Checkpoint the developer chose to keep Android backup off (allowBackup false). At the review Checkpoint the developer accepted that Android may transfer the records straight to a new phone; the texts were corrected. CI was green on 2026-12-27. On 2026-12-29 the developer installed the preview APK and reported it tested and working on the phone, without an item-by-item list.",
       "baseline": { "recordedAt": "2026-12-27T21:05:30Z", "passing": 902, "failing": [] },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-dropped-rows",
+      "brief": "docs/features/fix-dropped-rows.md",
+      "status": "done",
+      "forgedAt": "2026-12-29T12:17:52Z",
+      "note": "At the characterization Checkpoint, 2026-12-29, the developer decided that in shopping mode a location whose aisle was deleted does not count. The first Warden review had one blocking finding (MarketForm grew), fixed with its other findings in a second pass; the second review found only two unused imports, removed at closing. Not tested on a phone yet.",
+      "baseline": { "recordedAt": "2026-12-29T12:36:07Z", "passing": 945, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },

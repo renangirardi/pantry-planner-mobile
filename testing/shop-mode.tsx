@@ -10,6 +10,8 @@ import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, stored, visit } from 'testing/app-router';
 import { list, seedAll } from 'testing/edit-screens';
 
+export { toasts } from 'testing/toasts';
+
 const { SHOPPINGLISTS } = STORAGE_KEYS;
 export const both = { ...list, itemsIds: ['i1', 'i2'] };
 export const PATH = '/shopping-list/shop-now/l1';
@@ -39,7 +41,6 @@ export async function open(record: typeof list = both, ...others: (typeof list)[
 export const tap = async (text: string | RegExp) =>
   act(async () => void fireEvent.press(screen.getByText(text)));
 
-export const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => options);
 export const notice = () => screen.queryByText(NOTICE);
 export const storedList = async () => (await stored(SHOPPINGLISTS))[0];
 export const checked = async () => (await storedList()).checkedItemsIds;
