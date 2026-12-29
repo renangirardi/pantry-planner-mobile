@@ -46,3 +46,38 @@ describe('groupItemsForShopping, the aisle of an item', () => {
     }
   );
 });
+
+const depot = { id: 'm2', name: 'Depot', aisles: [{ id: 'a9', name: 'Frozen', number: '9' }] };
+
+/** As `placed`, for a list of the market Depot and an item with these aisle ids there. */
+function placedInDepot(...aisleIds: string[]) {
+  const locations = aisleIds.map((aisleId) => ({ marketId: 'm2', aisleId }));
+  const milk = { id: 'i1', name: 'Milk', categoryId: 'c1', locations };
+  return groupItemsForShopping({ ...list, marketId: 'm2' }, [depot], [milk]).map(
+    ({ title, data }) => [title, data.map((item) => item.name)]
+  );
+}
+
+describe('criterion 5: shopping mode places the item by its aisle, if it has one', () => {
+  it('puts an item whose only location is Depot without an aisle in Other Items', () => {
+    expect(placedInDepot('')).toEqual([['Other Items', ['Milk']]]);
+  });
+
+  it.each([{ aisleIds: ['', 'a9'] }, { aisleIds: ['a9', ''] }])(
+    'skips a location without an aisle, $aisleIds',
+    ({ aisleIds }) => {
+      expect(placedInDepot(...aisleIds)).toEqual([['Aisle 9 - Frozen', ['Milk']]]);
+    }
+  );
+
+  it.each([{ aisleIds: ['gone', 'a9'] }, { aisleIds: ['a9', 'gone'] }])(
+    'skips a location whose aisle no longer exists, $aisleIds',
+    ({ aisleIds }) => {
+      expect(placedInDepot(...aisleIds)).toEqual([['Aisle 9 - Frozen', ['Milk']]]);
+    }
+  );
+
+  it('edge: lists an item once in Other Items when neither of its locations has an aisle', () => {
+    expect(placedInDepot('', '')).toEqual([['Other Items', ['Milk']]]);
+  });
+});
