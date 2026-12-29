@@ -33,7 +33,7 @@ export async function open(record: typeof list = both, ...others: (typeof list)[
     'shopping-list/shop-now/[id]/index': ShopNow,
   });
   await visit(PATH);
-  await screen.findByText(/Milk/);
+  await screen.findByText(record.itemsIds.includes('i1') ? /Milk/ : /Bread/);
   jest.mocked(Toast.show).mockClear();
 }
 

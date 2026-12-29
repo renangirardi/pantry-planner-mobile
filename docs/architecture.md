@@ -96,6 +96,12 @@ Types are in `interfaces/`. Links are ids with no integrity check:
 - `ShoppingList.itemsIds`, `checkedItemsIds` and the keys of
   `itemQuantities` → `Item`
 
+A check counts only if its item is in `itemsIds`, whether or not the item still
+exists in the pantry. Removing an item from a list removes its check, and an
+added item starts unchecked, but stored lists may still hold other checks. Never
+use the length of `checkedItemsIds` as a count: use `listProgress` in
+`utils/list-checks.ts`.
+
 Where ids come from:
 
 | Record | Id |
@@ -117,8 +123,9 @@ Deleting a record leaves the ids that point to it:
 - **`interfaces/`** — record types only.
 - **`services/`** — the only code that touches device storage or files.
   Results come back sorted, so every screen shows the same order (README).
-- **`utils/`** — five unrelated helpers: `shopping-helpers.ts` (the aisle
-  grouping), `backup-validation.ts` (backup file check) and
+- **`utils/`** — six unrelated helpers: `shopping-helpers.ts` (the aisle
+  grouping), `list-checks.ts` (items and checks of a list),
+  `backup-validation.ts` (backup file check) and
   `market-form-validation.ts` (market form check), all pure logic,
   `area-themes.ts` (colors per area) and `toastConfig.tsx` (toast layout,
   which is UI).

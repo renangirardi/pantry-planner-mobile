@@ -12,7 +12,7 @@
 | `interfaces/` | Types of the stored records | — |
 | `data/` | Starter data (only `default-data.json` is used) | — |
 | `services/` | Device data access, one file per record, saves in order | interfaces, data, utils |
-| `utils/` | Mixed helpers: aisle grouping, form and backup checks, colors, toasts | interfaces |
+| `utils/` | Helpers: aisles; list, form and backup checks; colors; toasts | interfaces |
 | `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
 | `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
 | `components/{BackButton,CallToAction,ExportButton}/` | ui: action buttons | — |
@@ -29,7 +29,7 @@
 | `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
 | `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services, ui |
 | `components/*Form/` | forms: create or edit one record | interfaces, services, utils, ui |
-| `components/*List/` | lists: records with their actions | interfaces, services, ui |
+| `components/*List/` | lists: records with their actions | interfaces, services, utils, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |
 | `app/categories/` | Category screens | interfaces, services, ui, forms, lists |
 | `app/markets/` | Market screens | interfaces, services, ui, forms, lists |

@@ -3,6 +3,7 @@ import { View, Text, Pressable } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
 import { ShoppingList } from 'interfaces/ShoppingList';
+import { listProgress } from 'utils/list-checks';
 
 interface ShoppingListListItemProps {
   list: ShoppingList;
@@ -23,8 +24,7 @@ export default function ShoppingListListItem({
     year: 'numeric',
   });
 
-  const itemCount = list.itemsIds?.length || 0;
-  const checkedCount = list.checkedItemsIds?.length || 0;
+  const { total: itemCount, checked: checkedCount } = listProgress(list);
 
   const isFinished = itemCount > 0 && checkedCount === itemCount;
   const isInProgress = checkedCount > 0 && checkedCount < itemCount;

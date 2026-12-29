@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T16:33:36Z",
+  "updatedAt": "2026-12-29T18:13:03Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -227,6 +227,21 @@
       "forgedAt": "2026-12-29T16:33:36Z",
       "note": "Brief approved with all its recommendations. The first Warden review had four non-blocking findings in code and tests, all fixed in a second pass; the second review found one, which the developer accepted as-is on 2026-12-29: \"A10 5\" is read as A105, now stated in the brief. The title of an aisle with no number goes to fix-blank-aisle-title. Not tested on a phone yet.",
       "baseline": { "recordedAt": "2026-12-29T16:42:54Z", "passing": 1207, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-removed-item-checks",
+      "brief": "docs/features/fix-removed-item-checks.md",
+      "status": "done",
+      "forgedAt": "2026-12-29T17:38:50Z",
+      "note": "Brief approved with all its recommendations. Warden found nothing blocking. On 2026-12-29 the developer accepted as-is that handleSubmit in components/ShoppingListForm grew from 51 to 52 counted lines; using ...formData in its update call should bring it back within the limit. An empty list says \"All done!\" until fix-empty-list-done. Not tested on a phone yet.",
+      "baseline": { "recordedAt": "2026-12-29T17:50:24Z", "passing": 1246, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

@@ -59,3 +59,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — Pantry Planner, 2026-12-29
 - [A late action does not move a user who left](2026-12-29-late-action-does-not-move-user.md)
   — UX/Frontend — Pantry Planner, 2026-12-29
+- [Count only the marks of current members](2026-12-29-count-marks-of-current-members.md)
+  — Data — Pantry Planner, 2026-12-29

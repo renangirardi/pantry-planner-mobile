@@ -66,9 +66,6 @@
     }
   },
   "components/ShoppingListForm/index.tsx": {
-    "max-lines": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 2
     }

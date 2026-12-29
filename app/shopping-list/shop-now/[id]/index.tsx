@@ -9,6 +9,7 @@ import { Market } from 'interfaces/Market';
 import { Category } from 'interfaces/Category';
 
 import { groupItemsForShopping } from 'utils/shopping-helpers';
+import { listProgress, toggled, toggleListItem } from 'utils/list-checks';
 import ActiveShoppingListItem from 'components/ActiveShoppingListItem';
 import ShoppingProgressBar from 'components/ShoppingProgressBar';
 import MultiSelectModal from 'components/MultiSelectModal';
@@ -18,9 +19,6 @@ import MessageBar from 'components/MessageBar';
 import useShopModeData, { ShopModeData } from 'components/ShopModeData';
 import useShopModeSave from 'components/ShopModeSave';
 import UnsavedNotice from 'components/ShopModeSave/UnsavedNotice';
-
-const toggled = (ids: string[], id: string) =>
-  ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id];
 
 export default function ActiveShopping() {
   const { id } = useLocalSearchParams();
@@ -63,7 +61,7 @@ export default function ActiveShopping() {
     save((current) => {
       const itemQuantities = { ...current.itemQuantities };
       if (current.itemsIds!.includes(itemId)) delete itemQuantities[itemId];
-      return { ...current, itemsIds: toggled(current.itemsIds!, itemId), itemQuantities };
+      return { ...current, ...toggleListItem(current, itemId), itemQuantities };
     });
 
   const handleQuantityChange = (itemId: string, value: string) => {
@@ -123,7 +121,7 @@ export default function ActiveShopping() {
     );
   }
 
-  const totalItemsCount = list?.itemsIds?.length || 0;
+  const progress = listProgress(list);
 
   return (
     <View className="flex-1 bg-zinc-950">
@@ -138,7 +136,7 @@ export default function ActiveShopping() {
             {list?.name}
           </Text>
           <Text className="text-sm text-zinc-400">
-            {checkedItems.length === totalItemsCount ? 'All done!' : "Let's get everything."}
+            {progress.left === 0 ? 'All done!' : "Let's get everything."}
           </Text>
         </View>
 
@@ -185,8 +183,8 @@ export default function ActiveShopping() {
       <UnsavedNotice visible={isUnsaved} />
 
       <ShoppingProgressBar
-        totalItems={totalItemsCount}
-        checkedItems={checkedItems.length}
+        totalItems={progress.total}
+        checkedItems={progress.checked}
         onFinish={handleFinishShopping}
       />
 
@@ -210,9 +208,9 @@ export default function ActiveShopping() {
         confirmText="Finish"
         confirmVariant="primary">
         <Text className="text-base text-zinc-300">
-          {checkedItems.length === totalItemsCount
+          {progress.left === 0
             ? 'Awesome! You got everything on the list. Ready to checkout?'
-            : `You still have ${totalItemsCount - checkedItems.length} items left. End anyway?`}
+            : `You still have ${progress.left} items left. End anyway?`}
         </Text>
       </Modal>
     </View>
