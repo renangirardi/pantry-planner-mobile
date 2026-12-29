@@ -154,8 +154,17 @@ describe('shopping mode, unusual aisle numbers', () => {
     ]);
   });
 
-  it.each(['10-12', '10,5'])('edge: puts "%s" after aisle 10 and before 11', (number) => {
+  it.each(['10-12', '10,5', '10 5'])('edge: puts "%s" after aisle 10 and before 11', (number) => {
     expect(titles('11', number, '10')).toEqual(shelves('10', number, '11'));
+  });
+
+  it('edge: counts "+3" the same as "3", in either order', () => {
+    expect(titles('4', '+3', '3')).toEqual(shelves('+3', '3', '4'));
+    expect(titles('4', '3', '+3')).toEqual(shelves('3', '+3', '4'));
+  });
+
+  it('edge: reads ".5", with no digit before the point, as between 0 and 1', () => {
+    expect(titles('1', '.5', '0')).toEqual(shelves('0', '.5', '1'));
   });
 
   it('edge: reads 1E3 as 1 followed by text, not as a thousand', () => {
