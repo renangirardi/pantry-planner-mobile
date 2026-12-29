@@ -15,12 +15,11 @@ export interface ShoppingSection {
 // null or nothing where the type says text.
 function readAisleNumber(stored: Aisle['number'] | null | undefined) {
   const text = String(stored ?? '')
-    .replace(/\s+/g, '')
+    .trim()
     .toUpperCase();
-  const leading = /^-?(\d+(\.\d*)?|\.\d+)/.exec(text)?.[0] ?? '';
-  const rest = text
-    .slice(leading.length)
-    .replace(/\d+/g, (digits) => digits.replace(/^0+(?=\d)/, ''));
+  // Read before the inner spaces are dropped, so that "10 5" is 10 and not 105.
+  const leading = /^[+-]?(\d+(\.\d*)?|\.\d+)/.exec(text)?.[0] ?? '';
+  const rest = text.slice(leading.length).replace(/\s+/g, '');
   // Numbered aisles come first, then the other texts, then the blank ones.
   const rank = leading ? 0 : text ? 1 : 2;
 
