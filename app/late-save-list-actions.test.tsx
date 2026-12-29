@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { list, press, pressHeld } from 'testing/edit-screens';
+import { everywhere, list, press, pressHeld } from 'testing/edit-screens';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { records, SCREENS, type Spec } from 'testing/list-screens';
 import { getAllIcons, getNearestIcon } from 'testing/lookups';
@@ -45,6 +45,40 @@ describe('"Repeat List" of Week, when the user opened shopping mode for Party', 
     expect(app.getPathname()).toBe('/shopping-list/shop-now/l2');
     expect(toasts()).toEqual(success('List restarted!'));
     expect(await storedRecords(SHOPPINGLISTS)).toEqual([{ ...week, checkedItemsIds: [] }, party]);
+  });
+});
+
+describe('a menu of Party still open over shopping mode, which "Repeat List" of Week opened', () => {
+  const week = { ...list, checkedItemsIds: ['i1'] };
+  const party = { ...list, id: 'l2', name: 'Party', itemsIds: ['i1', 'i2'] };
+
+  it('copies Party from "Duplicate List" there, and leaves shopping mode as it is', async () => {
+    await seed(SHOPPINGLISTS, [party, week]);
+    const app = await renderApp({
+      'shopping-list/index': ShoppingLists,
+      'shopping-list/shop-now/[id]/index': () => <Text>Shopping mode</Text>,
+    });
+    jest.mocked(Toast.show).mockClear();
+    await visit('/shopping-list');
+    await screen.findByText('Party');
+    const write = holdWrite(SHOPPINGLISTS);
+    await pressHeld(screen.getByText('Repeat List'));
+    await write.reached;
+    // Party is the first list on the screen.
+    await pressHeld(getAllIcons('more-vertical')[0]);
+    await act(async () => write.finish());
+    expect(app.getPathname()).toBe('/shopping-list/shop-now/l1');
+    const shopping = app.getPathnameWithParams();
+    jest.mocked(Toast.show).mockClear();
+
+    // The list screen is out of view, and its menu is still mounted.
+    await pressHeld(screen.getByText('Duplicate List', everywhere));
+
+    expect(await storedRecords(SHOPPINGLISTS)).toContainEqual(
+      expect.objectContaining({ id: 'copied', name: 'Party (Copy)' })
+    );
+    expect(toasts()).toEqual(success('List duplicated!'));
+    expect(app.getPathnameWithParams()).toBe(shopping);
   });
 });
 
