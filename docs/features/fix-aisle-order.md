@@ -92,7 +92,8 @@ is out of scope. If an existing test fails, the code is wrong, not the test.
   and null or missing is blank. Neither crashes.
 - **Ranges and commas**: "10-12" and "10,5" start with 10, so they go after "10" and before "11".
 - **Two numbers with a space between them**: "10 5" starts with 10, so it goes after "10" and before
-  "11". It is not 105. Added at the Warden Checkpoint, 2026-12-29.
+  "11". It is not 105. Added at the Warden Checkpoint, 2026-12-29. After a letter the space is
+  still ignored, so "A10 5" is read as "A105": accepted by the developer the same day.
 - **A leading plus sign**: "+3" is 3, as today. Added at the Warden Checkpoint, 2026-12-29.
 - **Text such as "1E3"** is 1 followed by "E3". Today it counts as 1000.
 - **Text that starts with a symbol or a word**, such as "#5" or "Aisle 5", goes with the lettered

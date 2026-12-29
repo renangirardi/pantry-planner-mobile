@@ -70,11 +70,6 @@ Approved by the developer. They describe the target, not the current state.
 
 Type: no conflict. `.guildhall-lock.json` says `mobile`, matching the code and the developer.
 
-Known gap against the criteria, not seen in the running app. It has a `planned` fix in
-`docs/feature-backlog.md`:
-
-- Criterion 1: aisle numbers that are not plain numbers, such as "A1", are not ordered.
-
 Assumptions, for the developer to correct:
 
 - Criterion 4 is treated as required. The developer first said "if possible", then approved it.

@@ -21,9 +21,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   are lost when moving to another device (`services/backup-service.ts`).
 - **fix-reseed-overwrite** — `done`. When the item list is empty at launch, the starter data
   overwrites the user's own categories (`services/seed.ts`).
-- **fix-lost-check-offs** — `done`, with **fix-silent-save-errors**. Toggling an item in the Add
-  window of shopping mode, or closing it, saves an outdated list and drops check-offs
-  (`handleToggleAddList` and `handleCloseItemModal`, `app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-lost-check-offs** — `done`, with **fix-silent-save-errors**. Using the Add window of
+  shopping mode saved an outdated list and dropped check-offs (`shop-now/[id]/index.tsx`).
 - **fix-storage-read-failure** — `done`. A failed read looks like an empty list, so the next
   save replaces all records with only the new one (`services/storage.ts`).
 - **fix-stale-edit-forms** — `done`. Reopening an edit screen shows old data, and saving it
@@ -34,9 +33,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
 - **fix-false-save-success** — `done`. Saving a record that was no longer found wrote nothing but
   still showed "Updated!" (the update functions in `services/`).
-- **fix-failed-shop-reload** — `done`, with **fix-storage-read-failure**. If shopping mode fails to
-  reload a list, the next check saves the older copy with only that check
-  (`app/shopping-list/shop-now/[id]/index.tsx`).
+- **fix-failed-shop-reload** — `done`, with **fix-storage-read-failure**. If shopping mode failed to
+  reload a list, the next check saved the older copy (`shop-now/[id]/index.tsx`).
 - **fix-overlapping-saves** — `done`. Two saves at almost the same time can erase each other,
   such as a check-off and "Update List" (reproduced with delayed writes, `services/`).
 - **fix-late-save-navigation** — `done`. A save, delete or list restart that ended after the user
@@ -57,8 +55,10 @@ Found by reading the code, not reproduced, unless the entry says so.
   copy does not start fresh (`components/ShoppingListList/index.tsx`).
 - **fix-brand-search** — `planned`. Pantry search offers to search by brand but only matches the
   item name (`services/item-service.ts`).
-- **fix-aisle-order** — `in-progress`. Aisle numbers accept any text, but values such as "A1" count
-  as zero in shopping mode, so those aisles are not ordered (`utils/shopping-helpers.ts`).
+- **fix-aisle-order** — `done`. Aisle numbers accept any text, but values such as "A1" counted as
+  zero in shopping mode, so those aisles were not ordered (`utils/shopping-helpers.ts`).
+- **fix-blank-aisle-title** — `planned`. In shopping mode an aisle with no number shows
+  "Aisle  - Bakery", or "Aisle null - Bakery" after some imports (`utils/shopping-helpers.ts`).
 - **fix-removed-item-checks** — `planned`. Removing a checked item from a list keeps its check, so
   progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
 - **fix-deleted-item-refs** — `planned`. An item deleted from the pantry stays counted in existing

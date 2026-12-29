@@ -223,41 +223,16 @@
     {
       "slug": "fix-aisle-order",
       "brief": "docs/features/fix-aisle-order.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-29T16:33:36Z",
+      "note": "Brief approved with all its recommendations. The first Warden review had four non-blocking findings in code and tests, all fixed in a second pass; the second review found one, which the developer accepted as-is on 2026-12-29: \"A10 5\" is read as A105, now stated in the brief. The title of an aisle with no number goes to fix-blank-aisle-title. Not tested on a phone yet.",
       "baseline": { "recordedAt": "2026-12-29T16:42:54Z", "passing": 1207, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
-      "fixFindings": [
-        {
-          "file": "utils/shopping-helpers.ts",
-          "rule": "Feature Brief, \"Edge cases\": two numbers with a space between them",
-          "guild": "none (Feature Brief)",
-          "summary": "1. A space between two numbers joins them: \"10 5\" sorts as 105. Read the leading number before inner spaces are dropped."
-        },
-        {
-          "file": "utils/shopping-helpers.ts",
-          "rule": "Feature Brief, \"Edge cases\": a leading plus sign",
-          "guild": "none (Feature Brief)",
-          "summary": "2. \"+3\" used to count as 3 and now sorts with the lettered aisles. Accept a leading plus as part of the number."
-        },
-        {
-          "file": "utils/shopping-helpers.ts",
-          "rule": "Comments and dead code",
-          "guild": "Code Style",
-          "summary": "3. The leading-zero strip changes no order: the numeric comparison already does it. Remove it."
-        },
-        {
-          "file": "utils/shopping-helpers-aisle-order.test.ts",
-          "rule": "Error and edge cases",
-          "guild": "Testing/QA",
-          "summary": "4. No test protects a number that starts with a point, such as \".5\". For Sentinel: add one case."
-        }
-      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
