@@ -12,7 +12,9 @@ type Visit = Pick<Router, 'replace' | 'back' | 'push' | 'setParams'> & {
 /**
  * An action belongs to the visit in which its button was pressed. `inVisit` wraps the handler of
  * that button: once the screen has stopped being the one in view, even if the user came back, the
- * handler's `visit` no longer navigates. `router` is for what happens at the press itself.
+ * handler's `visit` no longer navigates. A button pressed when the screen is already out of view, in
+ * a menu still open over another screen, gives a `visit` that never navigates. `router` is for what
+ * happens at the press itself.
  */
 export default function useVisit() {
   const router = useRouter();
@@ -33,7 +35,7 @@ export default function useVisit() {
     <A extends unknown[]>(action: (visit: Visit, ...args: A) => Promise<void>) =>
     async (...args: A) => {
       const departuresBefore = departures.current;
-      let isBlurred = false;
+      let isBlurred = !navigation.isFocused();
       const stopListening = navigation.addListener('blur', () => {
         isBlurred = true;
       });

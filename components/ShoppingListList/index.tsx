@@ -20,6 +20,9 @@ interface ShoppingListsListProps {
   lists: ShoppingList[];
 }
 
+/** A value the address did not have, so the list screen reads its records again. */
+const reloadStatus = (done: 'duplicated' | 'deleted') => ({ status: `${done}-${Date.now()}` });
+
 export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
   const { router, inVisit } = useVisit();
 
@@ -62,9 +65,8 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
 
   const handleEdit = () => {
     if (!selectedList) return;
-    const id = selectedList.id;
     closeOptions();
-    router.push(`/shopping-list/${id}`);
+    router.push(`/shopping-list/${selectedList.id}`);
   };
 
   const handleDuplicate = inVisit(async (visit) => {
@@ -89,7 +91,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
         props: { area: 'shopping-list', icon: 'copy' },
       });
 
-      visit.setParams({ status: `duplicated-${new Date().getTime()}` });
+      visit.setParams(reloadStatus('duplicated'));
     } catch (error) {
       console.error(error);
       Toast.show({
@@ -124,7 +126,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
         text2: `The list "${selectedList.name}" has been deleted.`,
         props: { area: 'shopping-list', icon: 'trash-2' },
       });
-      visit.setParams({ status: `deleted-${new Date().getTime()}` });
+      visit.setParams(reloadStatus('deleted'));
     } catch (error) {
       console.error(error);
       Toast.show({
