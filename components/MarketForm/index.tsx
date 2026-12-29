@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import { Feather } from '@expo/vector-icons';
 
@@ -13,6 +12,7 @@ import Input from 'components/Input';
 import Modal from 'components/Modal';
 import MiniButton from 'components/MiniButton';
 import reportSaveError from 'components/SaveError';
+import useVisit from 'components/Visit';
 
 interface MarketFormProps {
   isEditing?: boolean;
@@ -21,7 +21,7 @@ interface MarketFormProps {
     name: string;
     aisles: Aisle[];
   };
-  onSuccess?: () => void;
+  onSuccess?: (isSameOpening: boolean) => void;
 }
 
 export default function MarketForm({
@@ -29,7 +29,7 @@ export default function MarketForm({
   initialData = { name: '', aisles: [] },
   onSuccess,
 }: MarketFormProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
 
   const [formData, setFormData] = useState(() => ({
     name: initialData.name || '',
@@ -71,7 +71,7 @@ export default function MarketForm({
     }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = inVisit(async (visit) => {
     const error = marketFormError(formData);
     if (error) {
       Toast.show({ type: 'customError', text1: 'Validation Error', text2: error });
@@ -95,7 +95,7 @@ export default function MarketForm({
             icon: 'map-pin',
           },
         });
-        router.replace({ pathname: '/markets/', params: { status: 'updated' } });
+        visit.replace({ pathname: '/markets/', params: { status: 'updated' } });
       } else {
         await createMarket(payload);
         Toast.show({
@@ -109,9 +109,9 @@ export default function MarketForm({
         });
 
         if (onSuccess) {
-          onSuccess();
+          onSuccess(visit.isOpen());
         } else {
-          router.replace({ pathname: '/markets/', params: { status: 'created' } });
+          visit.replace({ pathname: '/markets/', params: { status: 'created' } });
         }
       }
     } catch (error) {
@@ -119,9 +119,9 @@ export default function MarketForm({
     } finally {
       setIsLoading(false);
     }
-  };
+  });
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!initialData.id) return;
     setIsDeleting(true);
     try {
@@ -133,7 +133,7 @@ export default function MarketForm({
         text2: `The market "${initialData.name}" has been deleted successfully.`,
         props: { area: 'market', icon: 'map-pin' },
       });
-      router.replace({ pathname: '/markets/', params: { status: 'deleted' } });
+      visit.replace({ pathname: '/markets/', params: { status: 'deleted' } });
     } catch (error) {
       console.error(error);
       setShowDeleteModal(false);
@@ -141,7 +141,7 @@ export default function MarketForm({
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   return (
     <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>

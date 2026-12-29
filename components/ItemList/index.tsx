@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 import { Item } from 'interfaces/Item';
 import { deleteItem } from 'services/item-service';
 
 import Modal from 'components/Modal';
+import useVisit from 'components/Visit';
 import ItemListItem from './ItemListItem';
 
 interface ItemListProps {
@@ -14,13 +14,13 @@ interface ItemListProps {
 }
 
 export default function ItemList({ items }: ItemListProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
   const [itemIdToDelete, setItemIdToDelete] = useState<string | undefined>(undefined);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const itemBeingDeleted = items?.find((i) => i.id === itemIdToDelete);
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!itemIdToDelete) return;
 
     setIsDeleting(true);
@@ -33,7 +33,7 @@ export default function ItemList({ items }: ItemListProps) {
         text2: `The item "${itemBeingDeleted?.name}" has been deleted successfully.`,
         props: { area: 'pantry', icon: 'shopping-bag' },
       });
-      router.setParams({ status: 'item-deleted' });
+      visit.setParams({ status: 'item-deleted' });
       setItemIdToDelete(undefined);
     } catch (error) {
       console.error(error);
@@ -45,7 +45,7 @@ export default function ItemList({ items }: ItemListProps) {
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   return (
     <View className="mt-4 w-full overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900 shadow-sm">

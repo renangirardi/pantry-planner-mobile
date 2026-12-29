@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import * as Crypto from 'expo-crypto';
 
@@ -13,6 +12,7 @@ import {
 
 import Modal from 'components/Modal';
 import reportSaveError from 'components/SaveError';
+import useVisit from 'components/Visit';
 import ShoppingListListItem from './ShoppingListListItem';
 import ShoppingListOptionsModal from './ShopplingListListOptionsModal';
 
@@ -20,8 +20,11 @@ interface ShoppingListsListProps {
   lists: ShoppingList[];
 }
 
+/** A value the address did not have, so the list screen reads its records again. */
+const reloadStatus = (done: 'duplicated' | 'deleted') => ({ status: `${done}-${Date.now()}` });
+
 export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
-  const router = useRouter();
+  const { router, inVisit } = useVisit();
 
   const [selectedList, setSelectedList] = useState<ShoppingList | null>(null);
   const [optionsVisible, setOptionsVisible] = useState(false);
@@ -32,7 +35,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
     router.push(`/shopping-list/shop-now/${id}`);
   };
 
-  const handleRepeatShopping = async (list: ShoppingList) => {
+  const handleRepeatShopping = inVisit(async (visit, list: ShoppingList) => {
     try {
       const resetList = { ...list, checkedItemsIds: [] };
       await updateShoppingList(resetList);
@@ -44,11 +47,11 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
         props: { area: 'shopping-list', icon: 'refresh-cw' },
       });
 
-      router.push(`/shopping-list/shop-now/${list.id}`);
+      visit.push(`/shopping-list/shop-now/${list.id}`);
     } catch (error) {
       reportSaveError(error, 'Error restarting the list.', 'list', 'Please try again.');
     }
-  };
+  });
 
   const openOptions = (list: ShoppingList) => {
     setSelectedList(list);
@@ -62,12 +65,11 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
 
   const handleEdit = () => {
     if (!selectedList) return;
-    const id = selectedList.id;
     closeOptions();
-    router.push(`/shopping-list/${id}`);
+    router.push(`/shopping-list/${selectedList.id}`);
   };
 
-  const handleDuplicate = async () => {
+  const handleDuplicate = inVisit(async (visit) => {
     if (!selectedList) return;
     setIsProcessing(true);
 
@@ -89,7 +91,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
         props: { area: 'shopping-list', icon: 'copy' },
       });
 
-      router.setParams({ status: `duplicated-${Date.now()}` });
+      visit.setParams(reloadStatus('duplicated'));
     } catch (error) {
       console.error(error);
       Toast.show({
@@ -100,7 +102,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
     } finally {
       setIsProcessing(false);
     }
-  };
+  });
 
   const handleDeleteRequest = () => {
     setOptionsVisible(false);
@@ -109,7 +111,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
     }, 300);
   };
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!selectedList) return;
     setIsProcessing(true);
 
@@ -124,7 +126,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
         text2: `The list "${selectedList.name}" has been deleted.`,
         props: { area: 'shopping-list', icon: 'trash-2' },
       });
-      router.setParams({ status: `deleted-${Date.now()}` });
+      visit.setParams(reloadStatus('deleted'));
     } catch (error) {
       console.error(error);
       Toast.show({
@@ -135,7 +137,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
     } finally {
       setIsProcessing(false);
     }
-  };
+  });
 
   return (
     <View className="mt-4 w-full overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900 shadow-sm">

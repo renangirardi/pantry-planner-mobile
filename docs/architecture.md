@@ -137,7 +137,7 @@ baseline.
 open `MarketForm` and `CategoryForm`. They open in
 `ContextualShortcutModal`, which has its own `Toast`, because a native
 modal would hide the app's one (README). A nested form calls `onSuccess`
-instead of navigating.
+instead of navigating, and says whether its window is still the same opening.
 
 ### Screens refresh by reading again
 There is no shared state library. List screens, shopping mode and edit screens
@@ -152,6 +152,12 @@ that ends late, so an old copy is never shown or saved. Pickers differ, since a
 form saves only the ids the user picks: in each picker, an earlier load still
 fills the options until a newer load has succeeded there. Only the latest load of
 a form shows the error toast.
+
+An action of a form or a list screen belongs to the visit in which its button was
+pressed (`components/Visit/`). A visit ends when its screen stops being the one in
+view; coming back starts a new one. An action that ends later saves and shows its
+toast, but does not navigate or change an address, and a shortcut window opened
+since stays open. Nothing goes stale: a list screen reads again on each focus.
 
 ### Logic that lives in the UI
 Business rules are partly in screens and components, not in pure files:

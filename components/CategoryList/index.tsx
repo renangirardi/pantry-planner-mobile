@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 import { Category } from 'interfaces/Category';
 import { deleteCategory } from 'services/category-service';
 
 import Modal from 'components/Modal';
+import useVisit from 'components/Visit';
 import CategoryListItem from './CategoryListItem';
 
 interface CategoryListProps {
@@ -14,13 +14,13 @@ interface CategoryListProps {
 }
 
 export default function CategoryList({ categories }: CategoryListProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
   const [categoryIdToDelete, setCategoryIdToDelete] = useState<string | undefined>(undefined);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const categoryBeingDeleted = categories?.find((c) => c.id === categoryIdToDelete);
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!categoryIdToDelete) return;
 
     setIsDeleting(true);
@@ -34,7 +34,7 @@ export default function CategoryList({ categories }: CategoryListProps) {
         props: { area: 'pantry', icon: 'tag' },
       });
 
-      router.setParams({ status: 'category-deleted' });
+      visit.setParams({ status: 'category-deleted' });
       setCategoryIdToDelete(undefined);
     } catch (error) {
       console.error(error);
@@ -46,7 +46,7 @@ export default function CategoryList({ categories }: CategoryListProps) {
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   return (
     <View className="mt-4 w-full overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900 shadow-sm">

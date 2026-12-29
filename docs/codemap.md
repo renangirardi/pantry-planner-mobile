@@ -4,7 +4,7 @@
 > of truth. Updated 2026-12-29 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
-> `forms`, `lists`, `shopping`). `ui` covers all eleven `ui` rows.
+> `forms`, `lists`, `shopping`). `ui` covers all twelve `ui` rows.
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -24,6 +24,7 @@
 | `components/RecordLoader/` | ui: an edit screen's record, read again on each focus | — |
 | `components/ListLoader/` | ui: a list screen's records, read again on each focus | — |
 | `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
+| `components/Visit/` | ui: stops an action that ends late from moving the user | — |
 | `components/ImportBackupModal/` | ui: import dialog and error toasts | services, utils, ui |
 | `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
 | `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services, ui |
@@ -52,10 +53,11 @@
   async test calls (`eslint-async-testing.js`, loaded by `eslint.config.js`)
 - `.githooks/` — `commit-msg`, `pre-push`
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
-- `testing/` — shared test helpers (screens in a real drawer, edit screen records,
-  fake file system, unreadable and held storage, record collections, backup files, shopping mode,
-  list screens, shortcut windows, form pickers, market and item forms, toasts,
-  lookups by native element, the `router.back` observer)
+- `testing/` — shared test helpers (screens in a real drawer, edit screen records, fake file
+  system, unreadable and held storage, record collections, backup files, shopping mode, list
+  screens, the create forms, shortcut windows and their four specs, form pickers, market and item
+  forms, the four forms' actions with the write held, toasts, lookups by native element, the
+  `router.back` observer)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries

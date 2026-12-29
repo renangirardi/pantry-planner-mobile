@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T14:10:30Z",
+  "updatedAt": "2026-12-29T16:08:30Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -197,6 +197,21 @@
       "forgedAt": "2026-12-29T13:15:23Z",
       "note": "Warden found nothing blocking. On 2026-12-29 the developer accepted findings 3 (a helper repeated in tests) and 4 (a failed write in shopping mode is logged twice) as-is. Finding 2 and the branch name for the pull request were corrected at closing. Not tested on a phone yet.",
       "baseline": { "recordedAt": "2026-12-29T13:47:24Z", "passing": 1006, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-late-save-navigation",
+      "brief": "docs/features/fix-late-save-navigation.md",
+      "status": "done",
+      "forgedAt": "2026-12-29T14:19:12Z",
+      "note": "Criterion 4 was corrected during the build, approved by the developer at the code Checkpoint: no delete window can be opened while the other list loads. The first Warden review had five non-blocking findings, all fixed in a second pass; the second review was clean but for two optional points. On 2026-12-29 the developer accepted finding 1 (no test deletes or duplicates two lists in a row), which goes to fix-second-delete-refresh; finding 2 was corrected at closing. Not tested on a phone yet.",
+      "baseline": { "recordedAt": "2026-12-29T14:45:26Z", "passing": 1105, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

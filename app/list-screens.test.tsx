@@ -1,4 +1,4 @@
-import { act, screen } from 'expo-router/testing-library';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
 import { router } from 'expo-router';
 
 import ShoppingLists from 'app/shopping-list';
@@ -7,6 +7,7 @@ import PantryItems from 'app/pantry-items';
 import Categories from 'app/categories';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
+import { getAllIcons } from 'testing/lookups';
 
 const record = {
   id: 'r1',
@@ -37,5 +38,22 @@ describe.each(SCREENS)('$route list screen', ({ route, Screen, key }) => {
     await act(async () => router.setParams({ status: 'duplicated' }));
 
     expect(await screen.findByText(/Added later/)).toBeTruthy();
+  });
+});
+
+describe('"Edit List" in the menu of a list', () => {
+  it('opens the edit screen of that list', async () => {
+    await seed(STORAGE_KEYS.SHOPPINGLISTS, [record]);
+    const app = await renderApp({
+      'shopping-list/index': ShoppingLists,
+      'shopping-list/[id]/index': () => <></>,
+    });
+    await visit('/shopping-list');
+    await screen.findByText('Added later');
+    await act(async () => fireEvent.press(getAllIcons('more-vertical')[0]));
+
+    await act(async () => fireEvent.press(screen.getByText('Edit List')));
+
+    expect(app.getPathname()).toBe('/shopping-list/r1');
   });
 });
