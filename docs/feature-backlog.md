@@ -101,7 +101,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 ### Technical work
 
 - **async-ready-tests** — `done`. Prepare the tests for Testing Library 14, on SDK 54.
-- **upgrade-expo-sdk** — `in-progress`. Move to Expo SDK 58 and clear the high audit findings.
+- **upgrade-expo-sdk** — `done`. Move to Expo SDK 58 and clear the high audit findings.
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
   read back a collection over about 2 MB (not tested; the starter items take 23 KB).
