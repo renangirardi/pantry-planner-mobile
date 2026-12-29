@@ -53,3 +53,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — Pantry Planner, 2026-12-27
 - [Check what a removed package was configuring](2026-12-27-removed-package-native-config.md)
   — Architecture — Pantry Planner, 2026-12-27
+- [A save never drops input without saying so](2026-12-29-save-never-drops-input.md)
+  — UX/Frontend — Pantry Planner, 2026-12-29
