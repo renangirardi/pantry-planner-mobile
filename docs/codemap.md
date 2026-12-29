@@ -53,8 +53,8 @@
 - `.github/workflows/ci.yml` — CI; commands in `guilds/stack/ship.md`
 - `testing/` — shared test helpers (screens in a real drawer, edit screen records,
   fake file system, unreadable and held storage, record collections, backup files, shopping mode,
-  list screens, shortcut windows, form pickers, lookups by native element, the
-  `router.back` observer)
+  list screens, shortcut windows, form pickers, market and item forms, toasts,
+  lookups by native element, the `router.back` observer)
 - `jest.config.js`, `.dependency-cruiser.cjs` — tests, module boundaries
 
 ## External boundaries

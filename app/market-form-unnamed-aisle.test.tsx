@@ -3,28 +3,19 @@
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import EditMarket from 'app/markets/[id]';
-import CreateNewMarket from 'app/markets/create-new';
 import { STORAGE_KEYS } from 'services/storage';
-import { renderApp, seed, stored, visit } from 'testing/app-router';
+import { seed, stored } from 'testing/app-router';
 import { markets, press, seedAll } from 'testing/edit-screens';
 import { getAllIcons, getIcon } from 'testing/lookups';
+import {
+  addAisle,
+  AISLE_NAME,
+  MARKET_NAME as NAME,
+  openMarketForm as open,
+} from 'testing/record-forms';
+import { success } from 'testing/toasts';
 
 const { MARKETS } = STORAGE_KEYS;
-const NAME = 'Ex: Supermarket Zaffari';
-const AISLE_NAME = 'Ex: Beverages, Cleaning...';
-
-async function open(path: '/markets/create-new' | '/markets/m1') {
-  const app = await renderApp({
-    'markets/create-new/index': CreateNewMarket,
-    'markets/[id]/index': EditMarket,
-  });
-  // The spy outlives each test; only this test's toasts may count.
-  jest.mocked(Toast.show).mockClear();
-  await visit(path);
-  return app;
-}
-
 /** The toasts since the last call of this. */
 function newToasts() {
   const shown = jest.mocked(Toast.show).mock.calls.map(([options]) => options);
@@ -37,14 +28,6 @@ const refusal = (number: string) => ({
   text1: 'Validation Error',
   text2: `Name aisle ${number}, or remove it.`,
 });
-const success = (text1: string) => [expect.objectContaining({ type: 'customSuccess', text1 })];
-
-/** A new row takes its id from the clock, which the router's fake timers freeze. */
-async function addAisle() {
-  await act(async () => jest.advanceTimersByTime(1));
-  await press('Add aisle');
-}
-
 const typeNumber = (row: number, number: string) =>
   fireEvent.changeText(screen.getAllByPlaceholderText('Nº')[row], number);
 const typeName = (row: number, name: string) =>

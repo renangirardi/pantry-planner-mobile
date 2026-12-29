@@ -1,18 +1,17 @@
 // Brief fix-dropped-rows, criterion 6: the shortcut windows follow the rules of the screens.
 import { screen } from 'expo-router/testing-library';
-import Toast from 'react-native-toast-message';
 
 import { STORAGE_KEYS } from 'services/storage';
 import { markets, press, seedAll } from 'testing/edit-screens';
 import { FORMS, open, openMarketPicker } from 'testing/form-pickers';
 import { storedRecords } from 'testing/record-collections';
+import { MARKET_NAME } from 'testing/record-forms';
 import { newNameIn, openShortcut } from 'testing/shortcut-windows';
+import { toasts } from 'testing/toasts';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'created' }));
 
 const { MARKETS, ITEMS } = STORAGE_KEYS;
-
-const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => options);
 
 beforeEach(seedAll);
 
@@ -25,7 +24,7 @@ describe('criterion 6: the market window refuses an unnamed aisle', () => {
     await newNameIn(typed, 'Typed name');
     await openMarketPicker(form);
     await openShortcut('Register New Market');
-    await newNameIn('Ex: Supermarket Zaffari', 'Newmart');
+    await newNameIn(MARKET_NAME, 'Newmart');
     await newNameIn('Nº', '5');
 
     await press('Create Market');

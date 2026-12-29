@@ -3,12 +3,12 @@
 import { fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import EditItem from 'app/pantry-items/[id]';
-import CreateNewItem from 'app/pantry-items/create-new';
 import { STORAGE_KEYS } from 'services/storage';
-import { renderApp, seed, visit } from 'testing/app-router';
+import { seed, visit } from 'testing/app-router';
 import { items, markets, press, seedAll } from 'testing/edit-screens';
 import { storedRecords } from 'testing/record-collections';
+import { openItemForm as open } from 'testing/record-forms';
+import { success, toasts } from 'testing/toasts';
 import { rejectReads, repairReads } from 'testing/unreadable';
 
 // The stored id of a new item, so that the test can reopen it.
@@ -16,19 +16,6 @@ jest.mock('expo-crypto', () => ({ randomUUID: () => 'created' }));
 
 const { ITEMS, MARKETS } = STORAGE_KEYS;
 const NO_AISLE = 'Select an aisle...';
-
-async function open(path: '/pantry-items/create-new' | '/pantry-items/i1') {
-  await renderApp({
-    'pantry-items/create-new/index': CreateNewItem,
-    'pantry-items/[id]/index': EditItem,
-  });
-  // The spy outlives each test; only this test's toasts may count.
-  jest.mocked(Toast.show).mockClear();
-  await visit(path);
-}
-
-const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => options);
-const success = (text1: string) => [expect.objectContaining({ type: 'customSuccess', text1 })];
 
 const item = async (id: string) =>
   (await storedRecords(ITEMS)).find((record) => record.id === id) as (typeof items)[number];

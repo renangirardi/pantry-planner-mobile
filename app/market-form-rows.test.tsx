@@ -2,35 +2,19 @@
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import EditMarket from 'app/markets/[id]';
-import CreateNewMarket from 'app/markets/create-new';
 import { STORAGE_KEYS } from 'services/storage';
-import { renderApp, seed, stored, visit } from 'testing/app-router';
+import { seed, stored } from 'testing/app-router';
 import { markets, press, seedAll } from 'testing/edit-screens';
 import { getAllIcons } from 'testing/lookups';
+import {
+  addAisle,
+  AISLE_NAME,
+  MARKET_NAME as NAME,
+  openMarketForm as open,
+} from 'testing/record-forms';
+import { toasts } from 'testing/toasts';
 
 const { MARKETS } = STORAGE_KEYS;
-const NAME = 'Ex: Supermarket Zaffari';
-const AISLE_NAME = 'Ex: Beverages, Cleaning...';
-
-async function open(path: '/markets/create-new' | '/markets/m1') {
-  await renderApp({
-    'markets/create-new/index': CreateNewMarket,
-    'markets/[id]/index': EditMarket,
-  });
-  // The spy outlives each test; only this test's toasts may count.
-  jest.mocked(Toast.show).mockClear();
-  await visit(path);
-}
-
-const toasts = () => jest.mocked(Toast.show).mock.calls.map(([options]) => options);
-
-/** A new row takes its id from the clock, which the router's fake timers freeze. */
-async function addAisle() {
-  await act(async () => jest.advanceTimersByTime(1));
-  await press('Add aisle');
-}
-
 const typeAisle = async (row: number, number: string, name: string) => {
   await fireEvent.changeText(screen.getAllByPlaceholderText('Nº')[row], number);
   await fireEvent.changeText(screen.getAllByPlaceholderText(AISLE_NAME)[row], name);

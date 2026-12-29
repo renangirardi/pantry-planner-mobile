@@ -1,4 +1,5 @@
-// Brief fix-dropped-rows, "Not covered, to characterize first": where shopping mode places an item.
+// Brief fix-dropped-rows, "Not covered, to characterize first" and criterion 5: where shopping mode
+// places an item.
 import { groupItemsForShopping } from 'utils/shopping-helpers';
 
 const market = {
