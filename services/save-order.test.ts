@@ -1,6 +1,7 @@
 // Criteria 1 and 4 of fix-overlapping-saves, and the edge cases of a save that ends its turn.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { MissingRecordError } from 'services/storage';
 import {
   holdRead,
   holdWrite,
@@ -117,7 +118,7 @@ describe.each(RECORD_COLLECTIONS)('$kind', (collection) => {
   it('an update that finds no record writes nothing and ends its turn', async () => {
     jest.mocked(AsyncStorage.setItem).mockClear();
 
-    const missing = update('gone', 'Updated');
+    const missing = expect(update('gone', 'Updated')).rejects.toThrow(MissingRecordError);
     const next = create('c');
     await Promise.all([missing, next]);
 
@@ -132,15 +133,17 @@ describe('a list deleted while its check-off waits', () => {
   beforeEach(() => storeRecords(lists.key, rowOf('a'), rowOf('b')));
 
   it.each([
-    { order: 'check-off then delete', saves: ['check', 'delete'] },
-    { order: 'delete then check-off', saves: ['delete', 'check'] },
-  ])('does not come back: $order, behind a held save', async ({ saves }) => {
+    { order: 'check-off then delete', saves: ['check', 'delete'], refused: false },
+    { order: 'delete then check-off', saves: ['delete', 'check'], refused: true },
+  ])('does not come back: $order, behind a held save', async ({ saves, refused }) => {
     const held = holdWrite(lists.key);
     const earlier = lists.update('b', 'Earlier');
     await held.reached;
-    const waiting = saves.map((save) =>
-      save === 'check' ? lists.update('a', 'Checked') : lists.remove('a')
-    );
+    const waiting = saves.map((save) => {
+      if (save === 'delete') return lists.remove('a');
+      const checkOff = lists.update('a', 'Checked');
+      return refused ? expect(checkOff).rejects.toThrow(MissingRecordError) : checkOff;
+    });
 
     held.finish();
     await Promise.all([earlier, ...waiting]);

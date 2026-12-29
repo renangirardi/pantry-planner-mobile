@@ -1,4 +1,4 @@
-import { STORAGE_KEYS, getStorageData, setStorageData } from './storage';
+import { MissingRecordError, STORAGE_KEYS, getStorageData, setStorageData } from './storage';
 import { readAfterSaves, saveInTurn } from './save-order';
 import { Item } from 'interfaces/Item';
 
@@ -30,11 +30,10 @@ export async function updateItem(itemUpdated: Item): Promise<void> {
   return saveInTurn(async () => {
     const items = await readItems();
     const index = items.findIndex((i) => i.id === itemUpdated.id);
+    if (index === -1) throw new MissingRecordError();
 
-    if (index !== -1) {
-      items[index] = { ...items[index], ...itemUpdated };
-      await setStorageData(STORAGE_KEYS.ITEMS, items);
-    }
+    items[index] = { ...items[index], ...itemUpdated };
+    await setStorageData(STORAGE_KEYS.ITEMS, items);
   });
 }
 

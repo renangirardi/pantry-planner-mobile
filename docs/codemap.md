@@ -4,7 +4,7 @@
 > of truth. Updated 2026-12-29 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
-> `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.
+> `forms`, `lists`, `shopping`). `ui` covers all eleven `ui` rows.
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -20,12 +20,13 @@
 | `components/ContextualShortcutModal/` | ui: sheet that hosts a nested form | utils |
 | `components/MessageBar/` | ui: help message the user can dismiss | services |
 | `components/{ActiveShoppingListItem,ShoppingProgressBar}/` | shopping: display | interfaces, ui |
+| `components/SaveError/` | ui: log and toast of a refused save | services |
 | `components/RecordLoader/` | ui: an edit screen's record, read again on each focus | — |
 | `components/ListLoader/` | ui: a list screen's records, read again on each focus | — |
 | `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
 | `components/ImportBackupModal/` | ui: import dialog and error toasts | services, utils, ui |
 | `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
-| `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services |
+| `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services, ui |
 | `components/*Form/` | forms: create or edit one record | interfaces, services, utils, ui |
 | `components/*List/` | lists: records with their actions | interfaces, services, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |

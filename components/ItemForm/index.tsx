@@ -20,6 +20,7 @@ import ContextualShortcutModal from 'components/ContextualShortcutModal';
 import CategoryForm from 'components/CategoryForm';
 import usePickerOptions from 'components/PickerOptions';
 import MarketForm from 'components/MarketForm';
+import reportSaveError from 'components/SaveError';
 
 import ItemLocationCard from './ItemLocationCard';
 import MiniButton from 'components/MiniButton';
@@ -204,12 +205,7 @@ export default function ItemForm({
         }
       }
     } catch (error) {
-      console.error(error);
-      Toast.show({
-        type: 'customError',
-        text1: 'Error saving item',
-        text2: 'Something went wrong.',
-      });
+      reportSaveError(error, 'Error saving item', 'item');
     } finally {
       setIsLoading(false);
     }

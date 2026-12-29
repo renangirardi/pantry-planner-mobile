@@ -12,6 +12,7 @@ import Button from 'components/Button';
 import Input from 'components/Input';
 import Modal from 'components/Modal';
 import MiniButton from 'components/MiniButton';
+import reportSaveError from 'components/SaveError';
 
 interface MarketFormProps {
   isEditing?: boolean;
@@ -114,12 +115,7 @@ export default function MarketForm({
         }
       }
     } catch (error) {
-      console.error(error);
-      Toast.show({
-        type: 'customError',
-        text1: 'Error saving market',
-        text2: 'Something went wrong.',
-      });
+      reportSaveError(error, 'Error saving market', 'market');
     } finally {
       setIsLoading(false);
     }

@@ -1,4 +1,4 @@
-import { STORAGE_KEYS, getStorageData, setStorageData } from './storage';
+import { MissingRecordError, STORAGE_KEYS, getStorageData, setStorageData } from './storage';
 import { readAfterSaves, saveInTurn } from './save-order';
 import { Market } from 'interfaces/Market';
 import * as Crypto from 'expo-crypto';
@@ -50,11 +50,10 @@ export async function updateMarket(
   return saveInTurn(async () => {
     const markets = await readMarkets();
     const index = markets.findIndex((m) => m.id === marketId);
+    if (index === -1) throw new MissingRecordError();
 
-    if (index !== -1) {
-      markets[index] = { ...markets[index], ...marketUpdated };
-      await setStorageData(STORAGE_KEYS.MARKETS, markets);
-    }
+    markets[index] = { ...markets[index], ...marketUpdated };
+    await setStorageData(STORAGE_KEYS.MARKETS, markets);
   });
 }
 
