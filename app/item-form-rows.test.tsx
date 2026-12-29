@@ -1,6 +1,5 @@
 // Brief fix-dropped-rows, "Not covered, to characterize first": the location rows of the item form.
 import { act, fireEvent, screen } from 'expo-router/testing-library';
-import Toast from 'react-native-toast-message';
 
 import { STORAGE_KEYS } from 'services/storage';
 import { seed, stored } from 'testing/app-router';
