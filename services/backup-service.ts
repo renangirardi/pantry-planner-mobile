@@ -54,7 +54,7 @@ export async function exportDataToShare() {
     const dateStr = new Date().toISOString().split('T')[0];
     const file = new File(Paths.document, `shopping_backup_${dateStr}.json`);
 
-    file.write(jsonString);
+    await file.write(jsonString);
 
     const isAvailable = await Sharing.isAvailableAsync();
     if (isAvailable) {
@@ -83,14 +83,14 @@ export async function exportDataToDevice() {
       if (directory) {
         const newFile = directory.createFile(fileName, 'application/json');
 
-        newFile.write(jsonString);
+        await newFile.write(jsonString);
         return true;
       } else {
         return false;
       }
     } else {
       const file = new File(Paths.document, `${fileName}.json`);
-      file.write(jsonString);
+      await file.write(jsonString);
       await Sharing.shareAsync(file.uri, { UTI: 'public.json' });
       return true;
     }

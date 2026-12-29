@@ -18,6 +18,9 @@ import {
 } from 'testing/overlapping-loads';
 import { rejectReads, repairReads, toastTitles } from 'testing/unreadable';
 
+// Lets the spy on `router.back` see the calls of the app.
+jest.mock('expo-router', () => jest.requireActual('testing/router-back').expoRouter);
+
 const { SHOPPINGLISTS, ITEMS, MARKETS, CATEGORIES } = STORAGE_KEYS;
 const LOAD_FAILED = 'Failed to load shopping list.';
 

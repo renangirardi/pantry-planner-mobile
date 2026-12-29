@@ -8,7 +8,7 @@ import Container from 'components/Container';
 import MessageBar from 'components/MessageBar';
 
 export default function CreateNewItem() {
-  const [formKey, setFormKey] = useState(Date.now().toString());
+  const [formKey, setFormKey] = useState(() => Date.now().toString());
 
   useFocusEffect(
     useCallback(() => {

@@ -10,8 +10,8 @@
 - `guilds/stack/ui.md` — building or reviewing a screen or component.
 
 ## Framework
-- Expo SDK 54, React Native 0.81, React 19.1, TypeScript 5.9.
-- Expo Router 6: every file in `app/` is a route. Entry: `expo-router/entry`.
+- Expo SDK 58, React Native 0.88, React 19.3, TypeScript 6.0.
+- Expo Router 58: every file in `app/` is a route. Entry: `expo-router/entry`.
 - NativeWind 4 with Tailwind CSS 3, styled through `className`.
 - Package manager: npm, with `package-lock.json`.
 - `nativewind` is pinned to 4.2.7.
@@ -45,9 +45,9 @@ It fails on circular imports, unresolved imports, `components/` importing
 `components/`, `react`, `react-native` or `expo-router`. The violations
 older than the rule are in `.dependency-cruiser-known-violations.json`.
 
-Imports start from the project root (`services/item-service`), through
-`baseUrl` in `tsconfig.json`. The `@/*` alias points to `app/*`; no import
-using it was found.
+Imports start from the project root (`services/item-service`), through one
+`paths` entry per folder in `tsconfig.json`: a new top-level folder needs its
+own. The `@/*` alias points to `app/*`; no import using it was found.
 
 ## Lint and format
 - ESLint 9 with `eslint-config-expo`, in `eslint.config.js`. It turns off
@@ -91,5 +91,5 @@ using it was found.
   device. None of them may hold a secret.
 - Expo puts variables named `EXPO_PUBLIC_*` in the bundle: treat them as
   public. The code reads no environment variable today.
-- AsyncStorage is not encrypted: never keep a password or token in it.
-  `expo-secure-store` is installed for that purpose and is unused.
+- AsyncStorage is not encrypted: never keep a password or token in it. No
+  package for secrets is installed (`expo-secure-store` is Expo's).

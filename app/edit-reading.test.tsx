@@ -15,6 +15,9 @@ import {
 } from 'testing/edit-screens';
 import { getLoadingIndicator } from 'testing/lookups';
 
+// Lets the spy on `router.back` see the calls of the app.
+jest.mock('expo-router', () => jest.requireActual('testing/router-back').expoRouter);
+
 describe.each(EDIT_SCREENS)('reading on the edit $screenName screen', (spec) => {
   const { route, key, record, changed, earlier, later } = spec;
   const path = `/${route}/${record.id}`;

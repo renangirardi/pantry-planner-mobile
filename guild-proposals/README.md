@@ -51,3 +51,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — Pantry Planner, 2026-12-27
 - [Make the tests ready before an upgrade](2026-12-27-tests-ready-before-upgrade.md)
   — Testing/QA — Pantry Planner, 2026-12-27
+- [Check what a removed package was configuring](2026-12-27-removed-package-native-config.md)
+  — Architecture — Pantry Planner, 2026-12-27

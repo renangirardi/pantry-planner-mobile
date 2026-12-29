@@ -7,7 +7,8 @@ class File {
   constructor(...parts: string[]) {
     this.uri = parts.join('/');
   }
-  write(content: string) {
+  // Async as in expo-file-system 58.
+  async write(content: string) {
     files.set(this.uri, content);
   }
   async text() {

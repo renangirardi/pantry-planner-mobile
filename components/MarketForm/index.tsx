@@ -29,13 +29,13 @@ export default function MarketForm({
 }: MarketFormProps) {
   const router = useRouter();
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: initialData.name || '',
     aisles:
       initialData.aisles.length > 0
         ? initialData.aisles
         : [{ id: Date.now().toString(), name: '', number: '' }],
-  });
+  }));
 
   const [isLoading, setIsLoading] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);

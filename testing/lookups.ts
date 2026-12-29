@@ -1,14 +1,9 @@
 // Finds what has no text, role or label. Only the native elements are read, because Testing
-// Library 14 does not show React components or take lookups by their type or props.
+// Library does not show React components or take lookups by their type or props.
 import { screen, within } from 'expo-router/testing-library';
 import { Feather } from '@expo/vector-icons';
 
-/** What both versions of the library give for a native element. */
-interface Element {
-  type: unknown;
-  parent: Element | null;
-  children: (Element | string)[];
-}
+type Element = NonNullable<typeof screen.root>;
 
 // Blurred screens stay mounted, and a lookup by type or props saw them too.
 const EVERYWHERE = { includeHiddenElements: true };
@@ -34,19 +29,9 @@ export function getNearestIcon(element: Element, name: keyof typeof Feather.glyp
   return within(around).getByText(glyphOf(name), EVERYWHERE);
 }
 
-function nativeElements(element: Element, type: string): Element[] {
-  const own = element.type === type ? [element] : [];
-  const inside = element.children.flatMap((child) =>
-    typeof child === 'string' ? [] : nativeElements(child, type)
-  );
-  return [...own, ...inside];
-}
-
 /** The loading indicator on any mounted screen, or `null`. Throws if there are several. */
 export function queryLoadingIndicator() {
-  let top: Element = screen.root;
-  while (top.parent) top = top.parent;
-  const found = nativeElements(top, 'ActivityIndicator');
+  const found = screen.container.queryAll((element) => element.type === 'ActivityIndicator');
   if (found.length > 1) throw new Error(`Found ${found.length} loading indicators`);
   return found[0] ?? null;
 }
@@ -57,3 +42,10 @@ export function getLoadingIndicator() {
   if (!found) throw new Error('Found no loading indicator');
   return found;
 }
+
+/**
+ * Whether the drawer menu is open, as told to its overlay. Jest cannot see the screen behind it
+ * being hidden, which Expo Router 58 does with animated props.
+ */
+export const isMenuOpen = () =>
+  screen.container.queryAll((element) => element.props.open === true).length > 0;

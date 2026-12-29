@@ -13,8 +13,8 @@ No code makes a network call or reads an environment variable.
 ## Stack
 | Choice | Reason |
 |---|---|
-| React Native 0.81, Expo SDK 54, React 19 | not recorded |
-| TypeScript 5.9, `strict` on | not recorded |
+| React Native 0.88, Expo SDK 58, React 19 | not recorded |
+| TypeScript 6.0, `strict` on | not recorded |
 | Expo Router with a drawer | not recorded |
 | NativeWind 4 (Tailwind CSS 3) | not recorded |
 | AsyncStorage 2.2 | offline use (README); why this engine: not recorded |
@@ -26,8 +26,8 @@ The lock's `stack` is `custom`. The developer keeps the current stack
 
 Installed but imported nowhere in `app/`, `components/`, `services/` or
 `utils/`: `expo-constants` and `expo-linking`, which `expo-router` requires
-as peer dependencies, and `expo-secure-store` (also a plugin in `app.json`),
-which is unused (`docs/conformance.md`, row 25).
+as peer dependencies. `expo-splash-screen` is used through its plugin in
+`app.json`, which draws the splash screen.
 
 ## Persistence
 A database engine is not used. All records are in AsyncStorage, a plain
@@ -77,6 +77,9 @@ collections; it does not merge. It writes them in one `multiSet` call, all or
 nothing on Android, and does not read what is stored, so it also replaces
 damaged data. A file with no version is an old backup: the stored categories are
 left as they are. A version above 1 is refused.
+
+The Google backup is off (`allowBackup: false` in `app.json`). On some phones Android
+can still copy the records straight to a new phone. Decided by the developer, 2026-12-27.
 
 ## Data model
 Types are in `interfaces/`. Links are ids with no integrity check:

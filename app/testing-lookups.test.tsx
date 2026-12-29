@@ -1,4 +1,5 @@
-// Brief async-ready-tests, criterion 4, and the edge cases of testing/lookups.
+// Brief async-ready-tests, criterion 4, and the edge cases of testing/lookups. `isMenuOpen` is the
+// sign that upgrade-expo-sdk authorises for the menu tests, and must fail while the menu is closed.
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { render } from '@testing-library/react-native';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
@@ -13,6 +14,7 @@ import {
   getAllIcons,
   getLoadingIndicator,
   getNearestIcon,
+  isMenuOpen,
   queryLoadingIndicator,
 } from 'testing/lookups';
 
@@ -97,4 +99,13 @@ it('takes the icon nearest to the element, not an earlier one further away', asy
   await fireEvent.press(getNearestIcon(screen.getByText('Title'), 'x'));
 
   expect(pressed.mock.calls).toEqual([['near']]);
+});
+
+it('says the drawer menu is open only after its button is pressed', async () => {
+  await renderApp({});
+  expect(isMenuOpen()).toBe(false);
+
+  await act(async () => fireEvent.press(screen.getByLabelText('Show navigation menu')));
+
+  expect(isMenuOpen()).toBe(true);
 });

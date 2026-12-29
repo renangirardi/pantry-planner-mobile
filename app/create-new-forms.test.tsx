@@ -3,6 +3,7 @@ import Toast from 'react-native-toast-message';
 
 import CreateNewShoppingList from 'app/shopping-list/create-new';
 import CreateNewItem from 'app/pantry-items/create-new';
+import CreateNewMarket from 'app/markets/create-new';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, stored, visit } from 'testing/app-router';
 import { press, seedAll } from 'testing/edit-screens';
@@ -76,5 +77,21 @@ describe('shopping list form', () => {
     expect(await stored(STORAGE_KEYS.SHOPPINGLISTS)).toContainEqual(
       expect.objectContaining({ name: 'Party', marketId: 'm2', itemsIds: ['i2'] })
     );
+  });
+});
+
+// Brief upgrade-expo-sdk, "Lint": the first aisle's id is computed once, when the form is built.
+describe('market form', () => {
+  it('stores the first aisle with the id it was built with, however late it is saved', async () => {
+    await open('markets', CreateNewMarket);
+    const built = String(Date.now());
+
+    jest.advanceTimersByTime(60_000);
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Supermarket Zaffari'), 'New shop');
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Beverages, Cleaning...'), 'Bakery');
+    await press('Create Market');
+
+    const markets = await stored(STORAGE_KEYS.MARKETS);
+    expect(markets.at(-1).aisles).toEqual([expect.objectContaining({ id: built, name: 'Bakery' })]);
   });
 });

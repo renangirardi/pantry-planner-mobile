@@ -34,7 +34,7 @@ Constraints:
 - Android, distributed through the Play Store.
 - The app keeps working without internet at the market; shared data syncs later.
 - An account is needed only to share a list. Individual use stays without login.
-- Existing stack: Expo 54, React Native, TypeScript, NativeWind, Expo Router.
+- Existing stack: Expo 58, React Native, TypeScript, NativeWind, Expo Router.
 
 Dependency not yet built: shared lists need a server and a way to identify users. Neither exists;
 all data is stored on the device today. The technology is not chosen here: that is Loremaster's
@@ -91,5 +91,7 @@ Questions to settle when the feature is forged:
 
 Leftovers not yet discussed with the developer, with no backlog entry:
 
-- `expo-secure-store` is installed and configured but unused.
 - `Category.number` is declared in `interfaces/Category.ts`, but no use of it was found.
+
+Changed at the Checkpoint of **upgrade-expo-sdk**, 2026-12-27: the stack is Expo 58, and the
+unused `expo-secure-store` was removed.

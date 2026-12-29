@@ -4,6 +4,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Drawer } from 'expo-router/drawer';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import type { ColorValue } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useEffect } from 'react';
 import { populateDatabaseWhenEmpty } from 'services/seed';
@@ -12,6 +13,9 @@ import { toastConfig } from 'utils/toastConfig';
 
 import { AREA_THEMES } from 'utils/area-themes';
 import BackButton from 'components/BackButton';
+
+/** The menu passes the hex colors set below, though its type also allows other kinds. */
+const iconColor = (color: ColorValue) => (typeof color === 'string' ? color : undefined);
 
 export default function Layout() {
   useEffect(() => {
@@ -59,7 +63,9 @@ export default function Layout() {
               },
               drawerActiveBackgroundColor: `${AREA_THEMES.default.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.default.hexColor,
-              drawerIcon: ({ color, size }) => <Feather name="home" size={size} color={color} />,
+              drawerIcon: ({ color, size }) => (
+                <Feather name="home" size={size} color={iconColor(color)} />
+              ),
             }}></Drawer.Screen>
           {/* ==================== SHOPPING ==================== */}
           <Drawer.Screen
@@ -77,7 +83,7 @@ export default function Layout() {
               drawerActiveBackgroundColor: `${AREA_THEMES.shopping.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.shopping.hexColor,
               drawerIcon: ({ color, size }) => (
-                <Feather name="shopping-cart" size={size} color={color} />
+                <Feather name="shopping-cart" size={size} color={iconColor(color)} />
               ),
             }}></Drawer.Screen>
 
@@ -97,7 +103,7 @@ export default function Layout() {
               drawerActiveBackgroundColor: `${AREA_THEMES.default.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.default.hexColor,
               drawerIcon: ({ color, size }) => (
-                <Feather name="settings" size={size} color={color} />
+                <Feather name="settings" size={size} color={iconColor(color)} />
               ),
             }}></Drawer.Screen>
           {/* ============================================================== */}
@@ -121,7 +127,9 @@ export default function Layout() {
               ),
               drawerActiveBackgroundColor: `${AREA_THEMES.market.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.market.hexColor,
-              drawerIcon: ({ color, size }) => <Feather name="map-pin" size={size} color={color} />,
+              drawerIcon: ({ color, size }) => (
+                <Feather name="map-pin" size={size} color={iconColor(color)} />
+              ),
             }}></Drawer.Screen>
           <Drawer.Screen
             name="markets/[id]/index"
@@ -174,7 +182,7 @@ export default function Layout() {
               drawerActiveBackgroundColor: `${AREA_THEMES.pantry.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.pantry.hexColor,
               drawerIcon: ({ color, size }) => (
-                <Feather name="shopping-bag" size={size} color={color} />
+                <Feather name="shopping-bag" size={size} color={iconColor(color)} />
               ),
             }}></Drawer.Screen>
           <Drawer.Screen
@@ -275,7 +283,9 @@ export default function Layout() {
               ),
               drawerActiveBackgroundColor: `${AREA_THEMES.categories.hexColor}15`,
               drawerActiveTintColor: AREA_THEMES.categories.hexColor,
-              drawerIcon: ({ color, size }) => <Feather name="package" size={size} color={color} />,
+              drawerIcon: ({ color, size }) => (
+                <Feather name="package" size={size} color={iconColor(color)} />
+              ),
             }}></Drawer.Screen>
           <Drawer.Screen
             name="categories/create-new/index"

@@ -12,14 +12,18 @@
   first failure; secret scan, branch and commit checks are not in it).
 
 ## Tools
-- Runner: `jest` 29 with the `jest-expo` 54 preset, in `jest.config.js`.
-- Components: `@testing-library/react-native` 13, with
-  `react-test-renderer` at exactly the version of `react`.
+- Runner: `jest` 29 with the `jest-expo` 58 preset, in `jest.config.js`.
+  `npm ci` warns that a package under `jest-expo` wants jest 30; nothing fails.
+- Components: `@testing-library/react-native` 14, with `test-renderer`.
+  `render`, `fireEvent` and `act` are async.
 
 ## Setup
 - Imports from the project root resolve through `modulePaths`.
 - `jest.setup.js` replaces AsyncStorage with its official fake;
   `jest.setup-after-env.js` empties it before each test.
+- `jest.config.js` uses the Jest resolver of `react-native-reanimated`.
+- A test that counts `router.back` mocks `expo-router` with
+  `testing/router-back.ts`: `useRouter()` returns a router of its own.
 - `jest-expo` stubs the native side of Expo modules. A test that depends on
   what files, sharing, the file picker or UUIDs return declares its own
   `jest.mock`.

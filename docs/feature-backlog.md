@@ -85,13 +85,14 @@ Found by reading the code, not reproduced, unless the entry says so.
   not the category list (reproduced, `components/CategoryForm/index.tsx`). A failed read on any
   edit screen does the same (`app/*/[id]/index.tsx`).
 - **fix-cancel-backup-error** — `planned`. Cancelling the folder choice when saving a backup shows
-  an error, because Android reports it as a failure (`services/backup-service.ts`).
+  an error, because Android reports it as a failure (`services/backup-service.ts`). Two quick taps
+  on an export option may write the same file at once (read in the code, `app/settings/index.tsx`).
 - **fix-import-error-log** — `planned`. Importing a broken backup logs the parser's error, which may
   quote user data (`services/backup-service.ts`, `components/ImportBackupModal/index.tsx`).
 - **fix-tutorial-reset-message** — `planned`. Settings says "Tutorials Reset!" even when the reset
   failed, because the error is hidden (`services/tutorial-service.ts`).
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
-  (`app/shopping-list/shop-now/[id]/index.tsx`).
+  (`app/shopping-list/shop-now/[id]/index.tsx`). A missing list briefly says "This list is empty".
 - **fix-nested-market-option** — `planned`. A market created inside the list form's item window is
   not in the list's market picker if that window closes unsaved (`components/ShoppingListForm/`).
 - **fix-picker-loading-text** — `planned`. While their options are being read, form pickers say that
@@ -100,8 +101,7 @@ Found by reading the code, not reproduced, unless the entry says so.
 ### Technical work
 
 - **async-ready-tests** — `done`. Prepare the tests for Testing Library 14, on SDK 54.
-- **upgrade-expo-sdk** — `planned`, after **async-ready-tests**. Move to Expo SDK 58 and clear the
-  high audit findings that keep CI red and block `/quest-ship` (13 on 2026-12-27).
+- **upgrade-expo-sdk** — `done`. Move to Expo SDK 58 and clear the high audit findings.
 - **durable-storage** — `planned`. Store records with transactions, a schema version, UUIDs and
   timestamps, moving the data already on the phone. Do it before **shared-lists**. Android may not
   read back a collection over about 2 MB (not tested; the starter items take 23 KB).

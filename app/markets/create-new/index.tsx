@@ -8,7 +8,7 @@ import { useFocusEffect } from 'expo-router';
 import MessageBar from 'components/MessageBar';
 
 export default function CreateNewMarket() {
-  const [formKey, setFormKey] = useState(Date.now().toString());
+  const [formKey, setFormKey] = useState(() => Date.now().toString());
 
   useFocusEffect(
     useCallback(() => {
