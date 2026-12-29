@@ -21,8 +21,7 @@ delayed writes (backlog). Each action waits for its write, then acts on whatever
 | Duplicate or delete on a list screen | writes `status` in the address of the screen in view |
 | Create in a shortcut window | closes that window, even if it was closed and opened again |
 
-If the screen in view is another list screen, the new `status` also makes it load again, which
-removes an open delete window.
+If the screen in view is another list screen, the new `status` also makes it load again.
 
 ## Scope
 **One rule.** An action belongs to the **visit** in which its button was pressed. A visit ends when
@@ -94,9 +93,9 @@ shown today.
    - "Repeat List" of Week is held and the user opens shopping mode for Party. When the write ends,
      Party is still open, "List restarted!" is shown and Week is stored with no checks.
    - "Duplicate List", and a delete on each of the four list screens, are held. The user closes the
-     dialog, opens another area's list screen, and opens a delete window there. When the write ends,
-     that window is still open and the address has no `status`. Going back to the first list shows
-     the copy, or no deleted record.
+     dialog and opens another area's list screen, which loads until the write ends. Its records then
+     appear and the address has no `status`. Going back to the first list shows the copy, or no
+     deleted record. (Corrected during the build: no delete window can be opened while it loads.)
 5. **A late create does not close a new window.** For a market and a category in the item form, and
    a market and an item in the list form: the create is held, the user closes the window with its X,
    opens the same window again and types "Second". When the write ends, the window is open, "Second"
