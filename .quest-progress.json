@@ -212,11 +212,43 @@
       "forgedAt": "2026-12-29T14:19:12Z",
       "baseline": { "recordedAt": "2026-12-29T14:45:26Z", "passing": 1105, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
+      "fixFindings": [
+        {
+          "file": "components/Visit/index.ts",
+          "rule": "Feature Brief, \"One rule\": an action belongs to the visit in which its button was pressed",
+          "guild": "none (Feature Brief)",
+          "summary": "1. An action pressed when its screen is already out of view counts as in its visit. Start from !navigation.isFocused(). Sentinel: reproduce it first (Repeat List of Week held, Party's menu open, write ends, Duplicate List pressed in that menu)."
+        },
+        {
+          "file": "components/ShoppingListList/index.tsx",
+          "rule": "Comments and dead code",
+          "guild": "Code Style",
+          "summary": "2. new Date().getTime() is an unexplained workaround for react-hooks/purity. Build the status in a small function outside the component, with Date.now(); the file stays at or below 169 counted lines."
+        },
+        {
+          "file": "app/late-save-windows.test.tsx",
+          "rule": "File organization",
+          "guild": "Testing/QA",
+          "summary": "3. Window and form tables repeat app/shortcut-windows-create.test.tsx and app/create-leads-to-list.test.tsx. Share them in testing/, hygiene only, no assertion changed. Sentinel."
+        },
+        {
+          "file": "docs/codemap.md",
+          "rule": "Codebase map",
+          "guild": "Architecture",
+          "summary": "4. The testing/ entry does not mention the form actions with the write held (testing/late-saves.ts)."
+        },
+        {
+          "file": "components/Visit/index.test.tsx",
+          "rule": "File organization; error and edge cases are required",
+          "guild": "Testing/QA",
+          "summary": "5. No test fails when the blur listener is not removed, and a local `act` hides the imported one. Sentinel."
+        }
+      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "artificer": { "status": "done", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
