@@ -128,6 +128,8 @@ Review of `ebac34c`; decided by the developer at the Checkpoint of 2026-12-22.
     away with **tidy-utils**.
 22. Blank names, and incomplete rows dropped without a message. Do it with
     **fix-blank-names** and **fix-dropped-rows**.
+    Done on 2026-12-29 by **fix-dropped-rows**: a half-filled aisle is refused, and a
+    location with no aisle is stored.
 23. Decide with **durable-storage**, which needs schemas for reads.
 24. Done on 2026-12-22: `@expo/vector-icons` is declared in `package.json`.
 25. Done on 2026-12-27: the package and its plugin are removed (**upgrade-expo-sdk**).

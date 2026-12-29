@@ -79,6 +79,19 @@ export default function MarketForm({
       return;
     }
 
+    // An imported backup may hold the number as a number, or not at all.
+    const unnamedAisle = formData.aisles.find(
+      (a) => !a.name.trim() && String(a.number ?? '').trim()
+    );
+    if (unnamedAisle) {
+      Toast.show({
+        type: 'customError',
+        text1: 'Validation Error',
+        text2: `Name aisle ${String(unnamedAisle.number).trim()}, or remove it.`,
+      });
+      return;
+    }
+
     const validAisles = formData.aisles.filter((a) => a.name.trim() !== '');
 
     setIsLoading(true);

@@ -166,7 +166,7 @@ export default function ItemForm({
       return;
     }
 
-    const validLocations = formData.locations?.filter((l) => l.marketId && l.aisleId) || [];
+    const validLocations = formData.locations?.filter((l) => l.marketId) || [];
 
     setIsLoading(true);
     try {

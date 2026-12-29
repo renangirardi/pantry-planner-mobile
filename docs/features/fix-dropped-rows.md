@@ -42,8 +42,8 @@ everything typed. It shows one `customError` toast: title "Validation Error", te
 
 **Shopping mode.** An item whose location in the list's market has no aisle is in "Other Items", as
 the grouping already does. If the item has several locations in that market, the first **with an
-aisle** decides its place. Today the first one does, so a location that is now kept could otherwise
-move the item out of its aisle.
+aisle** decides its place: one whose aisle still exists in the market. Today the first location
+decides, so one that is now kept could otherwise move the item out of its aisle.
 
 These rules apply to create and edit, on the screens and in the shortcut windows.
 
@@ -87,7 +87,8 @@ the categories Fridge and Shelf, the item Milk (in Corner, Dairy).
 5. **Shopping mode places the item by its aisle, if it has one.** For a list with the market Depot:
    - an item whose only location is Depot without an aisle is in "Other Items";
    - an item with two Depot locations, one without an aisle and one in Frozen, is in
-     "Aisle 9 - Frozen", in both orders.
+     "Aisle 9 - Frozen", in both orders;
+   - the same holds when the other Depot location refers to an aisle that no longer exists.
 6. **Shortcut windows follow the same rules.**
    - In the market window of the item form, an aisle with number "5" and no name is refused as in
      criterion 1. The window stays open, and the item form keeps its typed name.
@@ -141,6 +142,10 @@ The project was adopted, so this is what the tests cover today, from reading the
 - **Export and import** keep a location with `aisleId: ''`.
 
 ## Open questions / assumptions
+Decided by the developer on 2026-12-29, at the characterization Checkpoint: in shopping mode, a
+location whose aisle was deleted does not count as having one, so a later valid one decides. Set
+aside: only an empty aisle is skipped.
+
 The developer chose this feature because the app discards what the user typed without warning. They
 did not state the behavior they want, so these are proposals to confirm at the Checkpoint:
 
