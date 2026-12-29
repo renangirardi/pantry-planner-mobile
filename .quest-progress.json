@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T16:33:36Z",
+  "updatedAt": "2026-12-29T17:38:50Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -233,6 +233,19 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-removed-item-checks",
+      "brief": "docs/features/fix-removed-item-checks.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-29T17:38:50Z",
+      "baseline": { "recordedAt": "2026-12-29T17:34:19Z", "passing": 1234, "failing": [] },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
