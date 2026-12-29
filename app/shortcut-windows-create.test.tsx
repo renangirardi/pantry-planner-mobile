@@ -3,73 +3,14 @@
 import { act, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import { STORAGE_KEYS } from 'services/storage';
-import { press, pressHeld, seedAll } from 'testing/edit-screens';
-import { FORMS, open, openMarketPicker } from 'testing/form-pickers';
+import { pressHeld, seedAll } from 'testing/edit-screens';
+import { open } from 'testing/form-pickers';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
-import { newNameIn, openShortcut } from 'testing/shortcut-windows';
+import { WINDOWS } from 'testing/shortcut-window-specs';
+import { openShortcut } from 'testing/shortcut-windows';
 import { success, toasts } from 'testing/toasts';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'created' }));
-
-const { MARKETS, CATEGORIES, ITEMS } = STORAGE_KEYS;
-
-const MARKET_WINDOW = {
-  title: 'New Market',
-  key: MARKETS,
-  register: 'Register New Market',
-  button: 'Create Market',
-  created: 'Market Created!',
-  failed: 'Error saving market',
-  fill: () => newNameIn('Ex: Supermarket Zaffari', 'Newrecord'),
-};
-
-const WINDOWS = [
-  {
-    ...MARKET_WINDOW,
-    where: 'item',
-    form: FORMS.item,
-    openPicker: () => openMarketPicker(FORMS.item),
-    reopenPicker: () => press('Select a market...'),
-  },
-  {
-    where: 'item',
-    form: FORMS.item,
-    title: 'New Category',
-    key: CATEGORIES,
-    register: 'Register New Category',
-    button: 'Create Category',
-    created: 'Category Created!',
-    failed: 'Error',
-    fill: () => newNameIn('Ex: Dairy & Eggs', 'Newrecord'),
-    openPicker: () => press('Select a category...'),
-    reopenPicker: () => press('Select a category...'),
-  },
-  {
-    ...MARKET_WINDOW,
-    where: 'list',
-    form: FORMS.list,
-    openPicker: () => openMarketPicker(FORMS.list),
-    reopenPicker: () => openMarketPicker(FORMS.list),
-  },
-  {
-    where: 'list',
-    form: FORMS.list,
-    title: 'New Item',
-    key: ITEMS,
-    register: 'Register New Item',
-    button: 'Create Item',
-    created: 'Item Created!',
-    failed: 'Error saving item',
-    fill: async () => {
-      await newNameIn('Ex: Tomato Sauce', 'Newrecord');
-      await press('Select a category...');
-      await press('Fridge');
-    },
-    openPicker: () => press('Add Items'),
-    reopenPicker: () => press('Add Items'),
-  },
-];
 
 beforeEach(async () => {
   jest.spyOn(console, 'error').mockImplementation(() => {});

@@ -3,12 +3,8 @@
 import { act, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import CreateNewCategory from 'app/categories/create-new';
-import CreateNewMarket from 'app/markets/create-new';
-import CreateNewItem from 'app/pantry-items/create-new';
-import CreateNewShoppingList from 'app/shopping-list/create-new';
-import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, visit } from 'testing/app-router';
+import { CREATE_FORMS } from 'testing/create-forms';
 import { press, pressHeld, seedAll } from 'testing/edit-screens';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { storedRecords } from 'testing/record-collections';
@@ -16,45 +12,6 @@ import { newNameIn } from 'testing/shortcut-windows';
 import { success, toasts } from 'testing/toasts';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'created' }));
-
-const FORMS = [
-  {
-    route: 'shopping-list',
-    Screen: CreateNewShoppingList,
-    key: STORAGE_KEYS.SHOPPINGLISTS,
-    name: 'Ex: Sunday BBQ (Optional)',
-    button: 'Save List',
-    created: 'List Created!',
-    failed: 'Error saving list',
-  },
-  {
-    route: 'markets',
-    Screen: CreateNewMarket,
-    key: STORAGE_KEYS.MARKETS,
-    name: 'Ex: Supermarket Zaffari',
-    button: 'Create Market',
-    created: 'Market Created!',
-    failed: 'Error saving market',
-  },
-  {
-    route: 'pantry-items',
-    Screen: CreateNewItem,
-    key: STORAGE_KEYS.ITEMS,
-    name: 'Ex: Tomato Sauce',
-    button: 'Create Item',
-    created: 'Item Created!',
-    failed: 'Error saving item',
-  },
-  {
-    route: 'categories',
-    Screen: CreateNewCategory,
-    key: STORAGE_KEYS.CATEGORIES,
-    name: 'Ex: Dairy & Eggs',
-    button: 'Create Category',
-    created: 'Category Created!',
-    failed: 'Error',
-  },
-];
 
 beforeEach(async () => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -66,15 +23,15 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe.each(FORMS)('create-new form of $route, with the user staying on it', (form) => {
+describe.each(CREATE_FORMS)('create-new form of $route, with the user staying on it', (form) => {
   const path = `/${form.route}/create-new`;
 
   /** Fills the form and presses its button, with the write held. */
   async function createHeld() {
-    const app = await renderApp({ [`${form.route}/create-new/index`]: form.Screen });
+    const app = await renderApp({ [`${form.route}/create-new/index`]: form.CreateScreen });
     jest.mocked(Toast.show).mockClear();
     await visit(path);
-    await newNameIn(form.name, 'Fresh');
+    await newNameIn(form.placeholder, 'Fresh');
     // Only the item form requires a second field.
     if (form.route === 'pantry-items') {
       await press('Select a category...');

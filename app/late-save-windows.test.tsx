@@ -2,77 +2,16 @@
 // window that the user closed.
 import { act, screen } from 'expo-router/testing-library';
 
-import { STORAGE_KEYS } from 'services/storage';
 import { visit } from 'testing/app-router';
-import { press, pressHeld, seedAll } from 'testing/edit-screens';
-import { closeWindow, FORMS, open, openMarketPicker } from 'testing/form-pickers';
+import { pressHeld, seedAll } from 'testing/edit-screens';
+import { closeWindow, open } from 'testing/form-pickers';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { storedRecords } from 'testing/record-collections';
+import { WINDOWS } from 'testing/shortcut-window-specs';
 import { newNameIn, openShortcut } from 'testing/shortcut-windows';
 import { success, toasts } from 'testing/toasts';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'created' }));
-
-const { MARKETS, CATEGORIES, ITEMS } = STORAGE_KEYS;
-
-const MARKET_WINDOW = {
-  title: 'New Market',
-  key: MARKETS,
-  register: 'Register New Market',
-  placeholder: 'Ex: Supermarket Zaffari',
-  button: 'Create Market',
-  created: 'Market Created!',
-};
-const CATEGORY_WINDOW = {
-  title: 'New Category',
-  key: CATEGORIES,
-  register: 'Register New Category',
-  placeholder: 'Ex: Dairy & Eggs',
-  button: 'Create Category',
-  created: 'Category Created!',
-};
-const ITEM_WINDOW = {
-  title: 'New Item',
-  key: ITEMS,
-  register: 'Register New Item',
-  placeholder: 'Ex: Tomato Sauce',
-  button: 'Create Item',
-  created: 'Item Created!',
-};
-
-const itemMarket = {
-  ...MARKET_WINDOW,
-  where: 'item',
-  form: FORMS.item,
-  formName: 'Ex: Tomato Sauce',
-  openPicker: () => openMarketPicker(FORMS.item),
-  reopenPicker: () => press('Select a market...'),
-};
-const listMarket = {
-  ...MARKET_WINDOW,
-  where: 'list',
-  form: FORMS.list,
-  formName: 'Ex: Sunday BBQ (Optional)',
-  openPicker: () => openMarketPicker(FORMS.list),
-  reopenPicker: () => openMarketPicker(FORMS.list),
-};
-
-const WINDOWS = [
-  itemMarket,
-  {
-    ...itemMarket,
-    ...CATEGORY_WINDOW,
-    openPicker: () => press('Select a category...'),
-    reopenPicker: () => press('Select a category...'),
-  },
-  listMarket,
-  {
-    ...listMarket,
-    ...ITEM_WINDOW,
-    openPicker: () => press('Add Items'),
-    reopenPicker: () => press('Add Items'),
-  },
-];
 
 beforeEach(async () => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -88,12 +27,7 @@ type Window = (typeof WINDOWS)[number];
 
 /** In the open window: types "Newrecord", presses its button and holds the write. */
 async function createHeld(spec: Window) {
-  await newNameIn(spec.placeholder, 'Newrecord');
-  // Only the item form requires a second field.
-  if (spec.title === ITEM_WINDOW.title) {
-    await press('Select a category...');
-    await press('Fridge');
-  }
+  await spec.fill();
   const write = holdWrite(spec.key);
   await pressHeld(screen.getByText(spec.button));
   await write.reached;

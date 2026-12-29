@@ -4,11 +4,8 @@
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import Toast from 'react-native-toast-message';
 
-import CreateNewShoppingList from 'app/shopping-list/create-new';
-import CreateNewMarket from 'app/markets/create-new';
-import CreateNewItem from 'app/pantry-items/create-new';
-import CreateNewCategory from 'app/categories/create-new';
 import { renderApp, visit } from 'testing/app-router';
+import { CREATE_FORMS } from 'testing/create-forms';
 import { EDIT_SCREENS, press, pressHeld, routeOf, type EditScreen } from 'testing/edit-screens';
 import { holdWrite } from 'testing/held-storage';
 import { newNameIn } from 'testing/shortcut-windows';
@@ -19,49 +16,35 @@ const failure = (text1: string, text2 = 'Something went wrong.') => ({
   text2,
 });
 
-// In the order of `EDIT_SCREENS`.
-const FORMS = [
+// In the order of `CREATE_FORMS`.
+const CHANGES = [
   {
-    CreateScreen: CreateNewShoppingList,
-    placeholder: 'Ex: Sunday BBQ (Optional)',
-    button: 'Save List',
-    created: 'List Created!',
     updated: 'List Updated!',
     deleted: 'List Deleted!',
-    saveFailed: failure('Error saving list'),
     deleteFailed: failure('Deletion failed', 'Could not delete the shopping list.'),
   },
   {
-    CreateScreen: CreateNewMarket,
-    placeholder: 'Ex: Supermarket Zaffari',
-    button: 'Create Market',
-    created: 'Market Created!',
     updated: 'Market Updated!',
     deleted: 'Market Deleted',
-    saveFailed: failure('Error saving market'),
     deleteFailed: failure('Deletion failed', 'Could not delete.'),
   },
   {
-    CreateScreen: CreateNewItem,
-    placeholder: 'Ex: Tomato Sauce',
-    button: 'Create Item',
-    created: 'Item Created!',
     updated: 'Item Updated!',
     deleted: 'Item Deleted!',
-    saveFailed: failure('Error saving item'),
     deleteFailed: failure('Deletion failed', 'Could not delete.'),
   },
   {
-    CreateScreen: CreateNewCategory,
-    placeholder: 'Ex: Dairy & Eggs',
-    button: 'Create Category',
-    created: 'Category Created!',
     updated: 'Category Updated!',
     deleted: 'Category Deleted',
-    saveFailed: failure('Error'),
     deleteFailed: failure('Error', 'Could not delete.'),
   },
 ];
+
+const FORMS = CREATE_FORMS.map((form, index) => ({
+  ...form,
+  ...CHANGES[index],
+  saveFailed: failure(form.failed),
+}));
 
 export const AREAS = EDIT_SCREENS.map((edit, index) => ({ ...edit, ...FORMS[index] }));
 export type Area = (typeof AREAS)[number];
