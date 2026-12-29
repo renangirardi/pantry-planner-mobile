@@ -17,7 +17,8 @@ const { readdirSync } = jest.requireActual<{
 /** Every file of app/ that Expo Router turns into a screen, by its route name. */
 const ROUTES = readdirSync('app', { recursive: true, encoding: 'utf8' })
   .filter((file) => /\.tsx$/.test(file) && !/(_layout|\.test|\.spec)\.tsx$/.test(file))
-  .map((file) => file.replace(/\.tsx$/, ''));
+  // Windows separates folders with a backslash, and route names use a slash.
+  .map((file) => file.replace(/\\/g, '/').replace(/\.tsx$/, ''));
 
 // Jest does not read CSS.
 jest.mock('../global.css', () => ({}));
