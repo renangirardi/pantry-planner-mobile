@@ -57,7 +57,7 @@ Found by reading the code, not reproduced, unless the entry says so.
   copy does not start fresh (`components/ShoppingListList/index.tsx`).
 - **fix-brand-search** — `planned`. Pantry search offers to search by brand but only matches the
   item name (`services/item-service.ts`).
-- **fix-aisle-order** — `planned`. Aisle numbers accept any text, but values such as "A1" count
+- **fix-aisle-order** — `in-progress`. Aisle numbers accept any text, but values such as "A1" count
   as zero in shopping mode, so those aisles are not ordered (`utils/shopping-helpers.ts`).
 - **fix-removed-item-checks** — `planned`. Removing a checked item from a list keeps its check, so
   progress and finished status are wrong (`shop-now/[id]/index.tsx`, `ShoppingListForm`).
