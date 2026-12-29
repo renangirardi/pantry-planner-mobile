@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-27 by Artificer.
+> of truth. Updated 2026-12-29 by Artificer.
 > Short names under "Depends on": a root folder without its slash, or a
 > group of `components/` folders, named at the start of its row (`ui`,
 > `forms`, `lists`, `shopping`). `ui` covers all ten `ui` rows.
@@ -12,7 +12,7 @@
 | `interfaces/` | Types of the stored records | — |
 | `data/` | Starter data (only `default-data.json` is used) | — |
 | `services/` | Device data access, one file per record, saves in order | interfaces, data, utils |
-| `utils/` | Mixed helpers: aisle grouping, backup check, colors, toast layout | interfaces |
+| `utils/` | Mixed helpers: aisle grouping, form and backup checks, colors, toasts | interfaces |
 | `components/{Button,MiniButton,Input,Search,SelectTrigger}/` | ui: form controls | — |
 | `components/{Container,ContentBox,PageTitle,PageDescription}/` | ui: page layout | — |
 | `components/{BackButton,CallToAction,ExportButton}/` | ui: action buttons | — |
@@ -26,7 +26,7 @@
 | `components/ImportBackupModal/` | ui: import dialog and error toasts | services, utils, ui |
 | `components/ShopModeData/` | shopping: what shopping mode reads on focus | interfaces, services |
 | `components/ShopModeSave/` | shopping: saves and unsaved notice | interfaces, services |
-| `components/*Form/` | forms: create or edit one record | interfaces, services, ui |
+| `components/*Form/` | forms: create or edit one record | interfaces, services, utils, ui |
 | `components/*List/` | lists: records with their actions | interfaces, services, ui |
 | `app/` | Navigation shell, home screen | services, utils, ui |
 | `app/categories/` | Category screens | interfaces, services, ui, forms, lists |

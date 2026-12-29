@@ -6,6 +6,7 @@ import { Feather } from '@expo/vector-icons';
 
 import { createMarket, updateMarket, deleteMarket } from 'services/market-service';
 import { Aisle } from 'interfaces/Aisle';
+import { marketFormError } from 'utils/market-form-validation';
 
 import Button from 'components/Button';
 import Input from 'components/Input';
@@ -70,25 +71,9 @@ export default function MarketForm({
   };
 
   const handleSubmit = async () => {
-    if (!formData.name) {
-      Toast.show({
-        type: 'customError',
-        text1: 'Validation Error',
-        text2: 'Market name is required.',
-      });
-      return;
-    }
-
-    // An imported backup may hold the number as a number, or not at all.
-    const unnamedAisle = formData.aisles.find(
-      (a) => !a.name.trim() && String(a.number ?? '').trim()
-    );
-    if (unnamedAisle) {
-      Toast.show({
-        type: 'customError',
-        text1: 'Validation Error',
-        text2: `Name aisle ${String(unnamedAisle.number).trim()}, or remove it.`,
-      });
+    const error = marketFormError(formData);
+    if (error) {
+      Toast.show({ type: 'customError', text1: 'Validation Error', text2: error });
       return;
     }
 

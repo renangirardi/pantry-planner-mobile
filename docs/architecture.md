@@ -85,8 +85,10 @@ can still copy the records straight to a new phone. Decided by the developer, 20
 Types are in `interfaces/`. Links are ids with no integrity check:
 
 - `Item.categoryId` → `Category`
-- `Item.locations[]` → a `Market` and one of its aisles, one per market.
-  `aisleId` may be `''`, meaning "aisle not chosen"
+- `Item.locations[]` → a `Market` and one of its aisles. `aisleId` may
+  be `''`, meaning "aisle not chosen". An item may have several locations
+  in one market; in shopping mode the first whose aisle still exists
+  decides its place
 - `ShoppingList.marketId` → `Market`, optional
 - `ShoppingList.itemsIds`, `checkedItemsIds` and the keys of
   `itemQuantities` → `Item`
