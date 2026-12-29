@@ -61,3 +61,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — Pantry Planner, 2026-12-29
 - [Count only the marks of current members](2026-12-29-count-marks-of-current-members.md)
   — Data — Pantry Planner, 2026-12-29
+- [Ignore ids of deleted records, after a good read](2026-12-29-ignore-ids-of-deleted-records.md)
+  — Data — Pantry Planner, 2026-12-29
