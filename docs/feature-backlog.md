@@ -39,9 +39,9 @@ Found by reading the code, not reproduced, unless the entry says so.
   (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-overlapping-saves** — `done`. Two saves at almost the same time can erase each other,
   such as a check-off and "Update List" (reproduced with delayed writes, `services/`).
-- **fix-late-save-navigation** — `planned`. A save, delete or list restart that ends after the user
-  left still moves them to another screen, or closes a shortcut window opened since (moving to the
-  list screen reproduced with delayed writes; the forms, `components/ShoppingListList/`).
+- **fix-late-save-navigation** — `in-progress`. A save, delete or list restart that ends after the
+  user left still moves them to another screen, or closes a shortcut window opened since (moving to
+  the list screen reproduced with delayed writes; the forms, `components/ShoppingListList/`).
 - **fix-overlapping-loads** — `done`. In shopping mode, a late load can show another list or
   old checks, which the next check saves, or hide the list, show a toast or navigate after the user
   left (`components/ShopModeData/`; old checks reproduced with a delayed read).
