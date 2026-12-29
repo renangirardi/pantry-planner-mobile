@@ -89,8 +89,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   on an export option may write the same file at once (read in the code, `app/settings/index.tsx`).
 - **fix-import-error-log** — `planned`. Importing a broken backup logs the parser's error, which may
   quote user data (`services/backup-service.ts`, `components/ImportBackupModal/index.tsx`).
-- **fix-tutorial-reset-message** — `planned`. Settings says "Tutorials Reset!" even when the reset
-  failed, because the error is hidden (`services/tutorial-service.ts`).
+- **fix-tutorial-reset-message** — `planned`. "Tutorials Reset!" is shown even when the reset failed
+  (`services/tutorial-service.ts`). A reset that ends after the user left still opens Home.
 - **fix-empty-list-done** — `planned`. Shopping mode says "All done!" for a list with no items
   (`app/shopping-list/shop-now/[id]/index.tsx`). A missing list briefly says "This list is empty".
 - **fix-nested-market-option** — `planned`. A market created inside the list form's item window is
