@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T16:08:30Z",
+  "updatedAt": "2026-12-29T16:33:36Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -212,6 +212,21 @@
       "forgedAt": "2026-12-29T14:19:12Z",
       "note": "Criterion 4 was corrected during the build, approved by the developer at the code Checkpoint: no delete window can be opened while the other list loads. The first Warden review had five non-blocking findings, all fixed in a second pass; the second review was clean but for two optional points. On 2026-12-29 the developer accepted finding 1 (no test deletes or duplicates two lists in a row), which goes to fix-second-delete-refresh; finding 2 was corrected at closing. Not tested on a phone yet.",
       "baseline": { "recordedAt": "2026-12-29T14:45:26Z", "passing": 1105, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-aisle-order",
+      "brief": "docs/features/fix-aisle-order.md",
+      "status": "done",
+      "forgedAt": "2026-12-29T16:33:36Z",
+      "note": "Brief approved with all its recommendations. The first Warden review had four non-blocking findings in code and tests, all fixed in a second pass; the second review found one, which the developer accepted as-is on 2026-12-29: \"A10 5\" is read as A105, now stated in the brief. The title of an aisle with no number goes to fix-blank-aisle-title. Not tested on a phone yet.",
+      "baseline": { "recordedAt": "2026-12-29T16:42:54Z", "passing": 1207, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

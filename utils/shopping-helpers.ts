@@ -1,12 +1,36 @@
+import { Aisle } from 'interfaces/Aisle';
 import { Item } from 'interfaces/Item';
 import { Market } from 'interfaces/Market';
 import { ShoppingList } from 'interfaces/ShoppingList';
 import { Category } from 'interfaces/Category';
 
+const NATURAL = { numeric: true };
+
 export interface ShoppingSection {
   title: string;
   data: Item[];
-  aisleNumber: number;
+}
+
+// Ordering only: the title shows the number as stored. An imported backup may hold a number,
+// null or nothing where the type says text.
+function readAisleNumber(stored: Aisle['number'] | null | undefined) {
+  const text = String(stored ?? '')
+    .trim()
+    .toUpperCase();
+  // Read before the inner spaces are dropped, so that "10 5" is 10 and not 105.
+  const leading = /^[+-]?(\d+(\.\d*)?|\.\d+)/.exec(text)?.[0] ?? '';
+  const rest = text.slice(leading.length).replace(/\s+/g, '');
+  // Numbered aisles come first, then the other texts, then the blank ones.
+  const rank = leading ? 0 : text ? 1 : 2;
+
+  return { rank, value: Number(leading), rest };
+}
+
+function compareAisleNumbers(first: Aisle['number'], second: Aisle['number']): number {
+  const a = readAisleNumber(first);
+  const b = readAisleNumber(second);
+
+  return a.rank - b.rank || a.value - b.value || a.rest.localeCompare(b.rest, undefined, NATURAL);
 }
 
 export function groupItemsForShopping(
@@ -35,7 +59,6 @@ export function groupItemsForShopping(
             groupedByCategory.set(catKey, {
               title: category.name,
               data: [],
-              aisleNumber: 0,
             });
           }
 
@@ -61,14 +84,13 @@ export function groupItemsForShopping(
       categorySections.push({
         title: 'Other Items',
         data: uncategorizedItems,
-        aisleNumber: 9999,
       });
     }
 
     return categorySections;
   }
 
-  const grouped = new Map<string, ShoppingSection>();
+  const grouped = new Map<string, { aisle: Aisle; data: Item[] }>();
   const otherItems: Item[] = [];
 
   listItems.forEach((item) => {
@@ -82,11 +104,7 @@ export function groupItemsForShopping(
       const aisleKey = aisle.id;
 
       if (!grouped.has(aisleKey)) {
-        grouped.set(aisleKey, {
-          title: `Aisle ${aisle.number} - ${aisle.name}`,
-          data: [],
-          aisleNumber: Number(aisle.number) || 0,
-        });
+        grouped.set(aisleKey, { aisle, data: [] });
       }
 
       grouped.get(aisleKey)!.data.push(item);
@@ -95,7 +113,9 @@ export function groupItemsForShopping(
     }
   });
 
-  const sections = Array.from(grouped.values()).sort((a, b) => a.aisleNumber - b.aisleNumber);
+  const sections: ShoppingSection[] = Array.from(grouped.values())
+    .sort((a, b) => compareAisleNumbers(a.aisle.number, b.aisle.number))
+    .map(({ aisle, data }) => ({ title: `Aisle ${aisle.number} - ${aisle.name}`, data }));
 
   sections.forEach((section) => {
     section.data.sort((a, b) => a.name.localeCompare(b.name));
@@ -106,7 +126,6 @@ export function groupItemsForShopping(
     sections.push({
       title: 'Other Items',
       data: otherItems,
-      aisleNumber: 9999,
     });
   }
 

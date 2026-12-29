@@ -1,9 +1,9 @@
 {
   "./utils/": {
     "lines": 98,
-    "statements": 94,
-    "functions": 90,
-    "branches": 93
+    "statements": 99,
+    "functions": 100,
+    "branches": 97
   },
   "./services/": {
     "lines": 94,
