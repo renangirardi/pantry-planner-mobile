@@ -211,7 +211,5 @@ Items 1, 3, 5 and 8 are cheaper to solve before sharing than during it.
 - **pantry-stock**, **expiry-dates** — new fields on `Item` have no
   upgrade path for data already stored. Quantities are free text, so they
   can't be added or subtracted.
-- **fix-aisle-order** — `ShoppingSection.aisleNumber` is a number; ordering
-  "A1" needs a different sort key.
 - **play-store-release** — after release, stored data belongs to other
   people, and a storage change without an upgrade path would lose it.
