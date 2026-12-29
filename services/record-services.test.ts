@@ -138,3 +138,52 @@ describe('market aisles', () => {
     expect(market.aisles.map((aisle) => aisle.number)).toEqual(['1', '2', '10']);
   });
 });
+
+describe('stored fields that an update does not mention', () => {
+  const only = async (key: string) => JSON.parse((await AsyncStorage.getItem(key))!);
+  const seedOne = (key: string, row: object) => AsyncStorage.setItem(key, JSON.stringify([row]));
+
+  it('are kept in a category', async () => {
+    await seedOne(STORAGE_KEYS.CATEGORIES, { id: 'c1', name: 'Fridge', note: 'cold' });
+
+    await categories.updateCategory('c1', { name: 'Freezer' });
+
+    expect(await only(STORAGE_KEYS.CATEGORIES)).toEqual([
+      { id: 'c1', name: 'Freezer', note: 'cold' },
+    ]);
+  });
+
+  it('are kept in an item', async () => {
+    const item = { id: 'i1', name: 'Milk', brand: 'Farm', categoryId: 'c1', locations: [] };
+    await seedOne(STORAGE_KEYS.ITEMS, item);
+
+    await items.updateItem({ id: 'i1', name: 'Oat milk', categoryId: 'c1' });
+
+    expect(await only(STORAGE_KEYS.ITEMS)).toEqual([{ ...item, name: 'Oat milk' }]);
+  });
+
+  it('are kept in a market', async () => {
+    const market = { id: 'm1', name: 'Corner', aisles: [{ id: 'a1', name: 'Dairy', number: '7' }] };
+    await seedOne(STORAGE_KEYS.MARKETS, market);
+
+    await markets.updateMarket('m1', { name: 'Depot' });
+
+    expect(await only(STORAGE_KEYS.MARKETS)).toEqual([{ ...market, name: 'Depot' }]);
+  });
+
+  it('are dropped from a shopping list, whose record is replaced whole', async () => {
+    const list = {
+      id: 'l1',
+      name: 'Week',
+      marketId: 'm1',
+      itemsIds: ['i1'],
+      createdAt: '2026-01-01',
+    };
+    await seedOne(STORAGE_KEYS.SHOPPINGLISTS, list);
+    const replacement = { id: 'l1', name: 'Month', itemsIds: [], createdAt: '2026-01-01' };
+
+    await lists.updateShoppingList(replacement);
+
+    expect(await only(STORAGE_KEYS.SHOPPINGLISTS)).toEqual([replacement]);
+  });
+});
