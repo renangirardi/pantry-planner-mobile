@@ -7,6 +7,7 @@ import { createCategory, updateCategory, deleteCategory } from 'services/categor
 import Button from 'components/Button';
 import Input from 'components/Input';
 import Modal from 'components/Modal';
+import reportSaveError from 'components/SaveError';
 
 interface CategoryFormProps {
   isEditing?: boolean;
@@ -63,8 +64,7 @@ export default function CategoryForm({
         }
       }
     } catch (error) {
-      console.error(error);
-      Toast.show({ type: 'customError', text1: 'Error', text2: 'Something went wrong.' });
+      reportSaveError(error, 'Error', 'category');
     } finally {
       setIsLoading(false);
     }

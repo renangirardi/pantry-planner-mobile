@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
-import Toast from 'react-native-toast-message';
 
 import { updateShoppingList } from 'services/shopping-list-service';
 import { ShoppingList } from 'interfaces/ShoppingList';
+import reportSaveError from 'components/SaveError';
 
 type Edit = (current: ShoppingList) => ShoppingList;
 
@@ -40,23 +40,19 @@ export default function useShopModeSave() {
 
     const savedIn = load.current;
     const thisSave = ++savedIn.saves;
-    // services/storage.ts logs the cause.
-    const isRefused = await updateShoppingList(updated).then(
-      () => false,
-      () => true
+    const refusal = await updateShoppingList(updated).then(
+      () => null,
+      (error: unknown) => ({ error })
     );
     // A newer save of the same load carries the same changes, so only its result counts.
     if (thisSave !== savedIn.saves) return;
 
-    if (isRefused) {
-      Toast.show({
-        type: 'customError',
-        text1: 'Error saving list',
-        text2: 'Your latest changes are not saved.',
-      });
+    if (refusal) {
+      const otherwise = 'Your latest changes are not saved.';
+      reportSaveError(refusal.error, 'Error saving list', 'list', otherwise);
     }
     // A list loaded since then shows what is stored, so the notice no longer applies to it.
-    if (savedIn === load.current) setIsUnsaved(isRefused);
+    if (savedIn === load.current) setIsUnsaved(refusal !== null);
   };
 
   return { list, isUnsaved, reset, change, save };

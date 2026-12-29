@@ -28,6 +28,7 @@ import MarketForm from 'components/MarketForm';
 import ItemForm from 'components/ItemForm';
 import usePickerOptions from 'components/PickerOptions';
 import MiniButton from 'components/MiniButton';
+import reportSaveError from 'components/SaveError';
 
 interface ShoppingListFormProps {
   isEditing?: boolean;
@@ -142,12 +143,7 @@ export default function ShoppingListForm({
         router.replace({ pathname: '/shopping-list/', params: { status: 'created' } });
       }
     } catch (error) {
-      console.error(error);
-      Toast.show({
-        type: 'customError',
-        text1: 'Error saving list',
-        text2: 'Something went wrong.',
-      });
+      reportSaveError(error, 'Error saving list', 'list');
     } finally {
       setIsLoading(false);
     }

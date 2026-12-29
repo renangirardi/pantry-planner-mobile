@@ -7,6 +7,13 @@ export const STORAGE_KEYS = {
   CATEGORIES: '@app_categories',
 };
 
+/** An update of a record that is not stored, as opposed to a failed write or read. */
+export class MissingRecordError extends Error {
+  constructor() {
+    super('The record to update is not stored.');
+  }
+}
+
 export async function getStorageData<T>(key: string): Promise<T[]> {
   return (await readStorageData<T>(key)) ?? [];
 }

@@ -1,4 +1,4 @@
-import { STORAGE_KEYS, getStorageData, setStorageData } from './storage';
+import { MissingRecordError, STORAGE_KEYS, getStorageData, setStorageData } from './storage';
 import { readAfterSaves, saveInTurn } from './save-order';
 import { Category } from 'interfaces/Category';
 import * as Crypto from 'expo-crypto';
@@ -38,11 +38,10 @@ export async function updateCategory(
   return saveInTurn(async () => {
     const categories = await readCategories();
     const index = categories.findIndex((c) => c.id === categoryId);
+    if (index === -1) throw new MissingRecordError();
 
-    if (index !== -1) {
-      categories[index] = { ...categories[index], ...categoryUpdated };
-      await setStorageData(STORAGE_KEYS.CATEGORIES, categories);
-    }
+    categories[index] = { ...categories[index], ...categoryUpdated };
+    await setStorageData(STORAGE_KEYS.CATEGORIES, categories);
   });
 }
 

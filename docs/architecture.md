@@ -45,6 +45,9 @@ key-value store, as one JSON array per key (`services/storage.ts`):
 How it behaves:
 - **Every write rewrites a whole collection**: the service reads the
   array, changes one record and saves the array again.
+- **An update of a record that is not stored is an error** (`MissingRecordError`
+  in `services/storage.ts`): it writes nothing, so a delete is final. The caller
+  says that the record no longer exists (`components/SaveError/`).
 - **Only backup import and the first-launch seed write several keys at once**
   (one transaction on Android). No other write covers two keys.
 - **Saves run one at a time** (`services/save-order.ts`), in the order they were

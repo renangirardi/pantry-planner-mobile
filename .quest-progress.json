@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "mobile",
-  "updatedAt": "2026-12-29T13:05:35Z",
+  "updatedAt": "2026-12-29T14:10:30Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -182,6 +182,21 @@
       "forgedAt": "2026-12-29T12:17:52Z",
       "note": "At the characterization Checkpoint, 2026-12-29, the developer decided that in shopping mode a location whose aisle was deleted does not count. The first Warden review had one blocking finding (MarketForm grew), fixed with its other findings in a second pass; the second review found only two unused imports, removed at closing. Not tested on a phone yet.",
       "baseline": { "recordedAt": "2026-12-29T12:36:07Z", "passing": 945, "failing": [] },
+      "characterization": { "status": "done", "checkpoint": "approved" },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "fix-false-save-success",
+      "brief": "docs/features/fix-false-save-success.md",
+      "status": "done",
+      "forgedAt": "2026-12-29T13:15:23Z",
+      "note": "Warden found nothing blocking. On 2026-12-29 the developer accepted findings 3 (a helper repeated in tests) and 4 (a failed write in shopping mode is logged twice) as-is. Finding 2 and the branch name for the pull request were corrected at closing. Not tested on a phone yet.",
+      "baseline": { "recordedAt": "2026-12-29T13:47:24Z", "passing": 1006, "failing": [] },
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },

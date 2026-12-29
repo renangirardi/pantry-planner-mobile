@@ -12,6 +12,7 @@ import {
 } from 'services/shopping-list-service';
 
 import Modal from 'components/Modal';
+import reportSaveError from 'components/SaveError';
 import ShoppingListListItem from './ShoppingListListItem';
 import ShoppingListOptionsModal from './ShopplingListListOptionsModal';
 
@@ -45,12 +46,7 @@ export default function ShoppingListsList({ lists }: ShoppingListsListProps) {
 
       router.push(`/shopping-list/shop-now/${list.id}`);
     } catch (error) {
-      console.error(error);
-      Toast.show({
-        type: 'customError',
-        text1: 'Error restarting the list.',
-        text2: 'Please try again.',
-      });
+      reportSaveError(error, 'Error restarting the list.', 'list', 'Please try again.');
     }
   };
 
