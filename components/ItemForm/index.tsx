@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import * as Crypto from 'expo-crypto';
 
@@ -22,6 +21,7 @@ import usePickerOptions from 'components/PickerOptions';
 import MarketForm from 'components/MarketForm';
 import reportSaveError from 'components/SaveError';
 
+import useVisit from 'components/Visit';
 import ItemLocationCard from './ItemLocationCard';
 import MiniButton from 'components/MiniButton';
 
@@ -34,7 +34,7 @@ interface ItemFormProps {
     categoryId?: string;
     locations?: ItemLocation[];
   };
-  onSuccess?: () => void;
+  onSuccess?: (isSameOpening: boolean) => void;
 }
 
 export default function ItemForm({
@@ -42,7 +42,7 @@ export default function ItemForm({
   initialData = { name: '' },
   onSuccess,
 }: ItemFormProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
 
   const [formData, setFormData] = useState({
     name: initialData.name || '',
@@ -148,7 +148,7 @@ export default function ItemForm({
     return [];
   }, [selectorState, availableMarkets, availableCategories, formData.locations]);
 
-  const handleSubmit = async () => {
+  const handleSubmit = inVisit(async (visit) => {
     if (!formData.name) {
       Toast.show({
         type: 'customError',
@@ -183,9 +183,9 @@ export default function ItemForm({
         });
 
         if (onSuccess) {
-          onSuccess();
+          onSuccess(visit.isOpen());
         } else {
-          router.replace({ pathname: '/pantry-items/', params: { status: 'updated' } });
+          visit.replace({ pathname: '/pantry-items/', params: { status: 'updated' } });
         }
       } else {
         const id = Crypto.randomUUID();
@@ -199,9 +199,9 @@ export default function ItemForm({
         });
 
         if (onSuccess) {
-          onSuccess();
+          onSuccess(visit.isOpen());
         } else {
-          router.replace({ pathname: '/pantry-items/', params: { status: 'created' } });
+          visit.replace({ pathname: '/pantry-items/', params: { status: 'created' } });
         }
       }
     } catch (error) {
@@ -209,9 +209,9 @@ export default function ItemForm({
     } finally {
       setIsLoading(false);
     }
-  };
+  });
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!initialData.id) return;
     setIsDeleting(true);
     try {
@@ -223,7 +223,7 @@ export default function ItemForm({
         text2: 'The item was successfully deleted.',
         props: { area: 'pantry', icon: 'shopping-bag' },
       });
-      router.replace({ pathname: '/pantry-items/', params: { status: 'deleted' } });
+      visit.replace({ pathname: '/pantry-items/', params: { status: 'deleted' } });
     } catch (error) {
       console.error(error);
       setShowDeleteModal(false);
@@ -231,7 +231,7 @@ export default function ItemForm({
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   const getLabelFor = (type: 'MARKET' | 'AISLE', loc: ItemLocation) => {
     if (type === 'MARKET') {
@@ -371,8 +371,8 @@ export default function ItemForm({
         onClose={() => setShowCategoryModal(false)}
         title="New Category">
         <CategoryForm
-          onSuccess={() => {
-            setShowCategoryModal(false);
+          onSuccess={(isSameOpening) => {
+            if (isSameOpening) setShowCategoryModal(false);
             reload();
           }}
         />
@@ -383,8 +383,8 @@ export default function ItemForm({
         onClose={() => setShowMarketModal(false)}
         title="New Market">
         <MarketForm
-          onSuccess={() => {
-            setShowMarketModal(false);
+          onSuccess={(isSameOpening) => {
+            if (isSameOpening) setShowMarketModal(false);
             reload();
           }}
         />

@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView, TextInput, Pressable } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import { Feather } from '@expo/vector-icons';
 import * as Crypto from 'expo-crypto';
@@ -29,6 +28,7 @@ import ItemForm from 'components/ItemForm';
 import usePickerOptions from 'components/PickerOptions';
 import MiniButton from 'components/MiniButton';
 import reportSaveError from 'components/SaveError';
+import useVisit from 'components/Visit';
 
 interface ShoppingListFormProps {
   isEditing?: boolean;
@@ -39,7 +39,7 @@ export default function ShoppingListForm({
   isEditing = false,
   initialData,
 }: ShoppingListFormProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
 
   const [formData, setFormData] = useState({
     name: initialData?.name || '',
@@ -96,7 +96,7 @@ export default function ShoppingListForm({
     setQuantities((prev) => ({ ...prev, [itemId]: value }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = inVisit(async (visit) => {
     const finalName = formData.name.trim()
       ? formData.name
       : `Shopping List - ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
@@ -120,7 +120,7 @@ export default function ShoppingListForm({
             icon: 'shopping-cart',
           },
         });
-        router.replace({ pathname: '/shopping-list/', params: { status: 'updated' } });
+        visit.replace({ pathname: '/shopping-list/', params: { status: 'updated' } });
       } else {
         await createShoppingList({
           id: Crypto.randomUUID(),
@@ -140,16 +140,16 @@ export default function ShoppingListForm({
             icon: 'shopping-cart',
           },
         });
-        router.replace({ pathname: '/shopping-list/', params: { status: 'created' } });
+        visit.replace({ pathname: '/shopping-list/', params: { status: 'created' } });
       }
     } catch (error) {
       reportSaveError(error, 'Error saving list', 'list');
     } finally {
       setIsLoading(false);
     }
-  };
+  });
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!initialData?.id) return;
     setIsDeleting(true);
     try {
@@ -164,7 +164,7 @@ export default function ShoppingListForm({
           icon: 'shopping-cart',
         },
       });
-      router.replace({ pathname: '/shopping-list/', params: { status: 'deleted' } });
+      visit.replace({ pathname: '/shopping-list/', params: { status: 'deleted' } });
     } catch (error) {
       console.error(error);
       setShowDeleteModal(false);
@@ -176,7 +176,7 @@ export default function ShoppingListForm({
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   const selectedMarketName = markets.find((m) => m.id === formData.marketId)?.name || '';
 
@@ -314,8 +314,8 @@ export default function ShoppingListForm({
         onClose={() => setShowMarketModal(false)}
         title="New Market">
         <MarketForm
-          onSuccess={() => {
-            setShowMarketModal(false);
+          onSuccess={(isSameOpening) => {
+            if (isSameOpening) setShowMarketModal(false);
             reload();
           }}
         />
@@ -326,8 +326,8 @@ export default function ShoppingListForm({
         onClose={() => setShowItemModal(false)}
         title="New Item">
         <ItemForm
-          onSuccess={() => {
-            setShowItemModal(false);
+          onSuccess={(isSameOpening) => {
+            if (isSameOpening) setShowItemModal(false);
             reload();
           }}
         />

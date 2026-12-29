@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 import { Market } from 'interfaces/Market';
 import { deleteMarket } from 'services/market-service';
 
 import Modal from 'components/Modal';
+import useVisit from 'components/Visit';
 import MarketListItem from './MarketListItem';
 
 interface MarketListProps {
@@ -14,13 +14,13 @@ interface MarketListProps {
 }
 
 export default function MarketList({ markets }: MarketListProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
   const [marketIdToDelete, setMarketIdToDelete] = useState<string | undefined>(undefined);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const marketBeingDeleted = markets?.find((m) => m.id === marketIdToDelete);
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!marketIdToDelete) return;
 
     setIsDeleting(true);
@@ -34,7 +34,7 @@ export default function MarketList({ markets }: MarketListProps) {
         props: { area: 'market', icon: 'map-pin' },
       });
 
-      router.setParams({ status: 'market-deleted' });
+      visit.setParams({ status: 'market-deleted' });
       setMarketIdToDelete(undefined);
     } catch (error) {
       console.error(error);
@@ -46,7 +46,7 @@ export default function MarketList({ markets }: MarketListProps) {
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   return (
     <View className="mt-4 w-full overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900 shadow-sm">

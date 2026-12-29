@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 
 import { createCategory, updateCategory, deleteCategory } from 'services/category-service';
@@ -8,6 +7,7 @@ import Button from 'components/Button';
 import Input from 'components/Input';
 import Modal from 'components/Modal';
 import reportSaveError from 'components/SaveError';
+import useVisit from 'components/Visit';
 
 interface CategoryFormProps {
   isEditing?: boolean;
@@ -15,7 +15,7 @@ interface CategoryFormProps {
     id?: string;
     name: string;
   };
-  onSuccess?: () => void;
+  onSuccess?: (isSameOpening: boolean) => void;
 }
 
 export default function CategoryForm({
@@ -23,14 +23,14 @@ export default function CategoryForm({
   initialData = { name: '' },
   onSuccess,
 }: CategoryFormProps) {
-  const router = useRouter();
+  const { inVisit } = useVisit();
 
   const [name, setName] = useState(initialData.name || '');
   const [isLoading, setIsLoading] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const handleSubmit = async () => {
+  const handleSubmit = inVisit(async (visit) => {
     if (!name.trim()) {
       Toast.show({
         type: 'customError',
@@ -49,7 +49,7 @@ export default function CategoryForm({
           text1: 'Category Updated!',
           text2: 'Saved successfully.',
         });
-        router.replace({ pathname: '/categories/', params: { status: 'updated' } });
+        visit.replace({ pathname: '/categories/', params: { status: 'updated' } });
       } else {
         await createCategory({ name });
         Toast.show({
@@ -58,9 +58,9 @@ export default function CategoryForm({
           text2: 'Saved successfully.',
         });
         if (onSuccess) {
-          onSuccess();
+          onSuccess(visit.isOpen());
         } else {
-          router.replace({ pathname: '/categories/', params: { status: 'created' } });
+          visit.replace({ pathname: '/categories/', params: { status: 'created' } });
         }
       }
     } catch (error) {
@@ -68,9 +68,9 @@ export default function CategoryForm({
     } finally {
       setIsLoading(false);
     }
-  };
+  });
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = inVisit(async (visit) => {
     if (!initialData.id) return;
     setIsDeleting(true);
     try {
@@ -81,7 +81,7 @@ export default function CategoryForm({
         text1: 'Category Deleted',
         text2: 'Deleted successfully.',
       });
-      router.back();
+      visit.back();
     } catch (error) {
       console.error(error);
       setShowDeleteModal(false);
@@ -89,7 +89,7 @@ export default function CategoryForm({
     } finally {
       setIsDeleting(false);
     }
-  };
+  });
 
   return (
     <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
