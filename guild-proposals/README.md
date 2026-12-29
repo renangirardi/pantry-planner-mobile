@@ -55,3 +55,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Architecture — Pantry Planner, 2026-12-27
 - [A save never drops input without saying so](2026-12-29-save-never-drops-input.md)
   — UX/Frontend — Pantry Planner, 2026-12-29
+- [An update that finds no record is an error](2026-12-29-update-of-missing-record-is-error.md)
+  — Data — Pantry Planner, 2026-12-29

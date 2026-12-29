@@ -32,8 +32,8 @@ Found by reading the code, not reproduced, unless the entry says so.
   checks and added items can be lost unnoticed (`app/shopping-list/shop-now/[id]/index.tsx`).
 - **fix-dropped-rows** — `done`. Saving silently discarded aisles without a name and locations
   without an aisle (`components/MarketForm/`, `components/ItemForm/`).
-- **fix-false-save-success** — `planned`. Saving a record that is no longer found writes nothing but
-  still shows "Updated!" (the update functions in `services/`).
+- **fix-false-save-success** — `in-progress`. Saving a record that is no longer found writes nothing
+  but still shows "Updated!" (the update functions in `services/`).
 - **fix-failed-shop-reload** — `done`, with **fix-storage-read-failure**. If shopping mode fails to
   reload a list, the next check saves the older copy with only that check
   (`app/shopping-list/shop-now/[id]/index.tsx`).
