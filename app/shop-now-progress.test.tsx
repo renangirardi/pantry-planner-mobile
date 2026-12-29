@@ -1,24 +1,30 @@
 // Brief fix-removed-item-checks, characterization: the header, progress bar and "Finish"
-// dialog of shopping mode, when every check belongs to an item in the list.
+// dialog of shopping mode. The criteria of the brief: checks of items out of the list do not
+// count.
 import { screen } from 'expo-router/testing-library';
 
 import ShopNow from 'app/shopping-list/shop-now/[id]';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
 import { items, list, press, seedAll } from 'testing/edit-screens';
+import { raw } from 'testing/unreadable';
 
 const AWESOME = 'Awesome! You got everything on the list. Ready to checkout?';
 const eggs = { ...items[1], id: 'i3', name: 'Eggs' };
 const two = ['i1', 'i2'];
 const three = ['i1', 'i2', 'i3'];
 
-async function open(itemsIds: string[], checkedItemsIds: string[]) {
+async function open(
+  itemsIds: string[] | null | undefined,
+  checkedItemsIds: string[],
+  pantry = [...items, eggs]
+) {
   await seedAll();
-  await seed(STORAGE_KEYS.ITEMS, [...items, eggs]);
+  await seed(STORAGE_KEYS.ITEMS, pantry);
   await seed(STORAGE_KEYS.SHOPPINGLISTS, [{ ...list, itemsIds, checkedItemsIds }]);
   await renderApp({ 'shopping-list/shop-now/[id]/index': ShopNow });
   await visit('/shopping-list/shop-now/l1');
-  await screen.findByText(/Milk/);
+  await screen.findByText(itemsIds?.includes('i1') ? /Milk/ : list.name);
 }
 
 describe('shopping mode with items left', () => {
@@ -80,5 +86,48 @@ describe('shopping mode with every item checked', () => {
     expect(screen.getByText('All done!')).toBeTruthy();
     expect(screen.getByText('100%')).toBeTruthy();
     expect(screen.getByText('Finish Shopping!')).toBeTruthy();
+  });
+});
+
+describe('shopping mode on a stored list with checks that do not count', () => {
+  it('criterion 5: an old check of an item out of the list: "0 of 1 items"', async () => {
+    await open(['i2'], ['i1']);
+    const before = await raw(STORAGE_KEYS.SHOPPINGLISTS);
+
+    expect(screen.getByText('0 of 1 items')).toBeTruthy();
+    expect(screen.getByText("Let's get everything.")).toBeTruthy();
+    expect(await raw(STORAGE_KEYS.SHOPPINGLISTS)).toBe(before);
+  });
+
+  it('criterion 5: every item checked beside an old check: "1 of 1 items" and "All done!"', async () => {
+    await open(['i2'], ['i1', 'i2']);
+    const before = await raw(STORAGE_KEYS.SHOPPINGLISTS);
+
+    expect(screen.getByText('1 of 1 items')).toBeTruthy();
+    expect(screen.getByText('All done!')).toBeTruthy();
+    expect(await raw(STORAGE_KEYS.SHOPPINGLISTS)).toBe(before);
+  });
+
+  it.each([
+    { eggsAre: 'in the pantry', pantry: [...items, eggs] },
+    { eggsAre: 'deleted from the pantry', pantry: items },
+  ])('criterion 6: shows "1 of 3 items" and "33%" with Eggs $eggsAre', async ({ pantry }) => {
+    await open(three, ['i1', 'i1', 'i9'], pantry);
+
+    expect(screen.getByText('1 of 3 items')).toBeTruthy();
+    expect(screen.getByText('33%')).toBeTruthy();
+    await press('End Shopping Early');
+    expect(screen.getByText('You still have 2 items left. End anyway?')).toBeTruthy();
+  });
+
+  // The header and dialog of a list with no items belong to fix-empty-list-done.
+  it.each([
+    { how: 'missing', itemsIds: undefined },
+    { how: 'null', itemsIds: null },
+  ])('criterion 6: with `itemsIds` $how: "0 of 0 items" and "0%"', async ({ itemsIds }) => {
+    await open(itemsIds, ['i1']);
+
+    expect(screen.getByText('0 of 0 items')).toBeTruthy();
+    expect(screen.getByText('0%')).toBeTruthy();
   });
 });
