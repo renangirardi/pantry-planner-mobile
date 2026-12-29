@@ -125,6 +125,10 @@ export const routeOf = ({ route }: EditScreen) => `/${route}/[id]/index`.slice(1
 export const press = async (text: string | RegExp) =>
   act(async () => fireEvent.press(screen.getByText(text)));
 
+/** For a button whose write is held: `press` would wait for the handler, which waits for it. */
+export const pressHeld = async (element: Parameters<typeof fireEvent.press>[0]) =>
+  act(async () => void fireEvent.press(element));
+
 /** Includes blurred screens, which the drawer keeps mounted and queries skip by default. */
 export const everywhere = { includeHiddenElements: true };
 
