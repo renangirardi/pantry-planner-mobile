@@ -14,6 +14,7 @@ import {
 } from 'services/shopping-list-service';
 import { getMarkets } from 'services/market-service';
 import { getItems } from 'services/item-service';
+import { toggleListItem } from 'utils/list-checks';
 
 import Button from 'components/Button';
 import Input from 'components/Input';
@@ -45,6 +46,7 @@ export default function ShoppingListForm({
     name: initialData?.name || '',
     marketId: initialData?.marketId || '',
     itemsIds: initialData?.itemsIds || [],
+    checkedItemsIds: initialData?.checkedItemsIds || [],
   });
 
   const [quantities, setQuantities] = useState<Record<string, string>>(
@@ -73,9 +75,7 @@ export default function ShoppingListForm({
 
   const handleItemToggle = (itemId: string) => {
     setFormData((prev) => {
-      const isSelected = prev.itemsIds.includes(itemId);
-
-      if (isSelected) {
+      if (prev.itemsIds.includes(itemId)) {
         setQuantities((qPrev) => {
           const newQ = { ...qPrev };
           delete newQ[itemId];
@@ -83,12 +83,7 @@ export default function ShoppingListForm({
         });
       }
 
-      return {
-        ...prev,
-        itemsIds: isSelected
-          ? prev.itemsIds.filter((id) => id !== itemId)
-          : [...prev.itemsIds, itemId],
-      };
+      return { ...prev, ...toggleListItem(prev, itemId) };
     });
   };
 
@@ -109,6 +104,7 @@ export default function ShoppingListForm({
           name: finalName,
           marketId: formData.marketId,
           itemsIds: formData.itemsIds,
+          checkedItemsIds: formData.checkedItemsIds,
           itemQuantities: quantities,
         });
         Toast.show({
