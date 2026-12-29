@@ -2,23 +2,23 @@ import { ReactNode, useCallback, useState } from 'react';
 import { View, ActivityIndicator, Text } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 
-interface Props<T> {
+interface Props<T extends object> {
   /** Must keep its identity between renders, or the list is read again on each one. */
-  read: (query: string) => Promise<T[]>;
+  read: (query: string) => Promise<T>;
   noun: 'shopping lists' | 'markets' | 'items' | 'categories';
   loadingText: string;
   color: string;
-  children: (records: T[]) => ReactNode;
+  children: (records: T) => ReactNode;
 }
 
 /**
  * `undefined` while reading; without `records` when the read failed. Only the latest load has
  * any effect, so a late one cannot bring back an old list that could then be saved again.
  */
-function useListOnFocus<T>(read: Props<T>['read'], noun: Props<T>['noun']) {
+function useListOnFocus<T extends object>(read: Props<T>['read'], noun: Props<T>['noun']) {
   // A duplicate or delete sets `status`, to have the list read again.
   const { query, status } = useLocalSearchParams();
-  const [result, setResult] = useState<{ records?: T[] }>();
+  const [result, setResult] = useState<{ records?: T }>();
 
   useFocusEffect(
     useCallback(() => {
@@ -52,7 +52,13 @@ function useListOnFocus<T>(read: Props<T>['read'], noun: Props<T>['noun']) {
  * Shows a loading indicator, `children` for the records, or that they could not be read. The
  * list is read again on each focus and when the search changes.
  */
-export default function ListLoader<T>({ read, noun, loadingText, color, children }: Props<T>) {
+export default function ListLoader<T extends object>({
+  read,
+  noun,
+  loadingText,
+  color,
+  children,
+}: Props<T>) {
   const result = useListOnFocus(read, noun);
 
   if (!result) {

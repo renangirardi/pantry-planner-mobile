@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { list, press } from 'testing/edit-screens';
+import { items, list, press } from 'testing/edit-screens';
 import { storedRecords } from 'testing/record-collections';
 import { toastTitles } from 'testing/unreadable';
 
@@ -29,6 +29,7 @@ const other = {
 let app: Awaited<ReturnType<typeof renderApp>>;
 
 beforeEach(async () => {
+  await seed(STORAGE_KEYS.ITEMS, items);
   await seed(SHOPPINGLISTS, [finished, other]);
   app = await renderApp({
     'shopping-list/index': ShoppingLists,

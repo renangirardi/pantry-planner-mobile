@@ -5,10 +5,13 @@ import { screen } from 'expo-router/testing-library';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { list } from 'testing/edit-screens';
+import { items, list } from 'testing/edit-screens';
 import { raw } from 'testing/unreadable';
 
+const eggs = { id: 'i3', name: 'Eggs', categoryId: 'c1', locations: [] };
+
 async function open(itemsIds?: string[] | null, checkedItemsIds?: string[] | null) {
+  await seed(STORAGE_KEYS.ITEMS, [...items, eggs]);
   await seed(STORAGE_KEYS.SHOPPINGLISTS, [{ ...list, itemsIds, checkedItemsIds }]);
   await renderApp({ 'shopping-list/index': ShoppingLists });
   await visit('/shopping-list');

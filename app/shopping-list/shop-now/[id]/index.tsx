@@ -121,7 +121,7 @@ export default function ActiveShopping() {
     );
   }
 
-  const progress = listProgress(list);
+  const progress = listProgress(list, allItems);
 
   return (
     <View className="flex-1 bg-zinc-950">

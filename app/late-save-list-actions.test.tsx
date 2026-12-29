@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { everywhere, list, press, pressHeld } from 'testing/edit-screens';
+import { everywhere, items as pantry, list, press, pressHeld } from 'testing/edit-screens';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { records, SCREENS, type Spec } from 'testing/list-screens';
 import { getAllIcons, getNearestIcon } from 'testing/lookups';
@@ -27,6 +27,7 @@ describe('"Repeat List" of Week, when the user opened shopping mode for Party', 
   const party = { ...list, id: 'l2', name: 'Party', itemsIds: ['i1', 'i2'] };
 
   it('keeps Party open, says "List restarted!" and stores Week with no checks', async () => {
+    await seed(STORAGE_KEYS.ITEMS, pantry);
     await seed(SHOPPINGLISTS, [week, party]);
     const app = await renderApp({
       'shopping-list/index': ShoppingLists,
@@ -53,6 +54,7 @@ describe('a menu of Party still open over shopping mode, which "Repeat List" of 
   const party = { ...list, id: 'l2', name: 'Party', itemsIds: ['i1', 'i2'] };
 
   it('copies Party from "Duplicate List" there, and leaves shopping mode as it is', async () => {
+    await seed(STORAGE_KEYS.ITEMS, pantry);
     await seed(SHOPPINGLISTS, [party, week]);
     const app = await renderApp({
       'shopping-list/index': ShoppingLists,

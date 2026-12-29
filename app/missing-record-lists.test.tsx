@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { holdReads, list, press } from 'testing/edit-screens';
+import { holdReads, items, list, press } from 'testing/edit-screens';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { getIcon, getNearestIcon } from 'testing/lookups';
 import { both, notice, open, tap, toasts } from 'testing/shop-mode';
@@ -37,6 +37,7 @@ describe('"Repeat List"', () => {
   let app: Awaited<ReturnType<typeof renderApp>>;
 
   beforeEach(async () => {
+    await seed(STORAGE_KEYS.ITEMS, items);
     await seed(SHOPPINGLISTS, [finished]);
     app = await renderApp({
       'shopping-list/index': ShoppingLists,

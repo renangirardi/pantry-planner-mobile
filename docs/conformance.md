@@ -80,8 +80,9 @@ means it was added to `docs/feature-backlog.md` by this adoption.
    and 292 of 377 starter ids are short codes. Part of **durable-storage**.
 6. Only lists have `createdAt`, set by the UI; nothing has `updatedAt`.
    Part of **durable-storage**.
-7. Items are **fix-deleted-item-refs**. Deleted markets, aisles and
-   categories also leave ids behind; decide all of them in that entry.
+7. Items: decided in **fix-deleted-item-refs**. The delete is allowed, lists
+   keep the id and do not count it. Deleted markets, aisles and categories also
+   leave ids behind, and stay as they are: nothing gets stuck.
 8. List rules sit in `app/shopping-list/shop-now/[id]/index.tsx`,
    `components/ShoppingListForm/` and `components/ShoppingListList/`. Move
    each rule out with the `fix-*` entry that changes it, not all at once.

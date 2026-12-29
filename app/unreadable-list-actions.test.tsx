@@ -7,7 +7,7 @@ import PantryItems from 'app/pantry-items';
 import Categories from 'app/categories';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { list, press } from 'testing/edit-screens';
+import { items, list, press } from 'testing/edit-screens';
 import { UNREADABLE, raw, repairReads, toastTitles } from 'testing/unreadable';
 import { getIcon } from 'testing/lookups';
 
@@ -53,6 +53,7 @@ const LIST_ACTIONS = [
 
 describe.each(UNREADABLE)('a shopping list action after $how', ({ damage }) => {
   it.each(LIST_ACTIONS)('$action writes nothing and toasts only the error', async (spec) => {
+    await seed(STORAGE_KEYS.ITEMS, items);
     await seed(SHOPPINGLISTS, [finished]);
     await open('shopping-list', ShoppingLists, finished.name);
     await damage(SHOPPINGLISTS);

@@ -96,11 +96,12 @@ Types are in `interfaces/`. Links are ids with no integrity check:
 - `ShoppingList.itemsIds`, `checkedItemsIds` and the keys of
   `itemQuantities` → `Item`
 
-A check counts only if its item is in `itemsIds`, whether or not the item still
-exists in the pantry. Removing an item from a list removes its check, and an
+An id in `itemsIds` counts only if its item exists, and a check counts only if
+its id does. Without a successful read of the pantry, no feature may treat an id
+as deleted or remove it. Removing an item from a list removes its check, and an
 added item starts unchecked, but stored lists may still hold other checks. Never
-use the length of `checkedItemsIds` as a count: use `listProgress` in
-`utils/list-checks.ts`.
+use the length of `itemsIds` or `checkedItemsIds` as a count: use
+`listProgress` in `utils/list-checks.ts`, with the pantry.
 
 Where ids come from:
 
@@ -115,7 +116,8 @@ Where ids come from:
 has `updatedAt`. Quantities are free text. `Category.number` is unused.
 
 Deleting a record leaves the ids that point to it:
-- item: still counted in its lists (**fix-deleted-item-refs**);
+- item: its lists keep the id, its check and its quantity in storage, and every
+  screen ignores them;
 - market: its lists fall back to grouping by category;
 - category: its items show under "Other Items" in that grouping.
 

@@ -23,6 +23,7 @@
 | `components/SaveError/` | ui: log and toast of a refused save | services |
 | `components/RecordLoader/` | ui: an edit screen's record, read again on each focus | — |
 | `components/ListLoader/` | ui: a list screen's records, read again on each focus | — |
+| `components/ListProgress/` | lists: a list's figures against the pantry read | interfaces, utils |
 | `components/PickerOptions/` | ui: a form's picker options, read again on each focus | — |
 | `components/Visit/` | ui: stops an action that ends late from moving the user | — |
 | `components/ImportBackupModal/` | ui: import dialog and error toasts | services, utils, ui |

@@ -205,7 +205,7 @@ export default function ShoppingListForm({
             <Text className="mb-2 text-sm font-bold text-zinc-400">Items to Buy</Text>
 
             <View className="min-h-[100px] rounded-md border border-zinc-800 bg-zinc-900/50 px-4 py-2">
-              {formData.itemsIds.length === 0 ? (
+              {(allItems.length ? selectedItemsDetails : formData.itemsIds).length === 0 ? (
                 <Text className="my-6 text-center text-zinc-500">No items selected yet.</Text>
               ) : (
                 <View className="flex-col">

@@ -7,7 +7,7 @@ import Toast from 'react-native-toast-message';
 import ShoppingLists from 'app/shopping-list';
 import { STORAGE_KEYS } from 'services/storage';
 import { renderApp, seed, visit } from 'testing/app-router';
-import { list, press, pressHeld } from 'testing/edit-screens';
+import { items, list, press, pressHeld } from 'testing/edit-screens';
 import { holdWrite, releaseStorage } from 'testing/held-storage';
 import { openApp, records, SCREENS, typeSearch, type Spec } from 'testing/list-screens';
 import { getAllIcons } from 'testing/lookups';
@@ -102,6 +102,7 @@ describe('"Repeat List" when the user searched while its write was held', () => 
     { searched: 'a term that matches the list', term: 'wee' },
     { searched: 'a term that matches no list', term: 'zzz' },
   ])('opens shopping mode after $searched', async ({ term }) => {
+    await seed(STORAGE_KEYS.ITEMS, items);
     await seed(SHOPPINGLISTS, [finished]);
     const app = await renderApp({
       'shopping-list/index': ShoppingLists,

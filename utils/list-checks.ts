@@ -1,3 +1,4 @@
+import { Item } from 'interfaces/Item';
 import { ShoppingList } from 'interfaces/ShoppingList';
 
 type ListContents = Pick<ShoppingList, 'itemsIds' | 'checkedItemsIds'>;
@@ -16,12 +17,18 @@ export function toggleListItem(list: ListContents, itemId: string) {
   };
 }
 
+/** The items as last read. An empty one was read: it is not the same as no pantry at all. */
+export type Pantry = readonly Pick<Item, 'id'>[];
+
 /**
- * The figures of a list. A check counts only if its item is in `itemsIds`: stored lists may hold
- * others. An id repeated in `itemsIds` counts each time, in both figures.
+ * The figures of a list. An id counts only if its item is in `pantry`; without a pantry nothing is
+ * known to be deleted, so every id counts. A check counts only if its id does: stored lists may
+ * hold others. An id repeated in `itemsIds` counts each time, in both figures.
  */
-export function listProgress(list: ListContents | null) {
-  const ids = list?.itemsIds || [];
+export function listProgress(list: ListContents | null, pantry?: Pantry) {
+  const existing = pantry && new Set(pantry.map((item) => item.id));
+  const listed = list?.itemsIds || [];
+  const ids = existing ? listed.filter((id) => existing.has(id)) : listed;
   const checks = new Set(list?.checkedItemsIds || []);
   const checked = ids.filter((id) => checks.has(id)).length;
   return { total: ids.length, checked, left: ids.length - checked };

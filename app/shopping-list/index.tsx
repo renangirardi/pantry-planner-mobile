@@ -2,6 +2,7 @@ import { View, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { getShoppingLists, searchShoppingLists } from 'services/shopping-list-service';
+import { getItems } from 'services/item-service';
 
 import Search from 'components/Search';
 import Container from 'components/Container';
@@ -10,12 +11,22 @@ import Button from 'components/Button';
 import ShoppingListsList from 'components/ShoppingListList';
 import MessageBar from 'components/MessageBar';
 import ListLoader from 'components/ListLoader';
+import { PantryContext } from 'components/ListProgress';
 
-// Newest first.
+// Newest first, with the pantry that says which of their ids count. Both reads end before either
+// is used.
 async function readShoppingLists(query: string) {
-  const lists = await (query ? searchShoppingLists(query) : getShoppingLists());
+  const [found, items] = await Promise.allSettled([
+    query ? searchShoppingLists(query) : getShoppingLists(),
+    getItems(),
+  ]);
+  if (found.status === 'rejected') throw found.reason;
 
-  return lists.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const lists = found.value.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  // The service logs a failed read of the items; then no id is taken as deleted.
+  return { lists, pantry: items.status === 'fulfilled' ? items.value : undefined };
 }
 
 export default function ShoppingLists() {
@@ -54,7 +65,11 @@ export default function ShoppingLists() {
             noun="shopping lists"
             loadingText="Loading your lists..."
             color="#2b7fff">
-            {(lists) => <ShoppingListsList lists={lists} />}
+            {({ lists, pantry }) => (
+              <PantryContext.Provider value={pantry}>
+                <ShoppingListsList lists={lists} />
+              </PantryContext.Provider>
+            )}
           </ListLoader>
         </View>
       </ScrollView>

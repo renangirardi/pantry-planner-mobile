@@ -109,15 +109,28 @@ describe('shopping mode on a stored list with checks that do not count', () => {
   });
 
   it.each([
-    { eggsAre: 'in the pantry', pantry: [...items, eggs] },
-    { eggsAre: 'deleted from the pantry', pantry: items },
-  ])('criterion 6: shows "1 of 3 items" and "33%" with Eggs $eggsAre', async ({ pantry }) => {
+    {
+      eggsAre: 'in the pantry',
+      pantry: [...items, eggs],
+      shown: '1 of 3 items',
+      percent: '33%',
+      left: 2,
+    },
+    // fix-deleted-item-refs, criterion 1: a deleted item does not count.
+    {
+      eggsAre: 'deleted from the pantry',
+      pantry: items,
+      shown: '1 of 2 items',
+      percent: '50%',
+      left: 1,
+    },
+  ])('criterion 6: shows "$shown" with Eggs $eggsAre', async ({ pantry, shown, percent, left }) => {
     await open(three, ['i1', 'i1', 'i9'], pantry);
 
-    expect(screen.getByText('1 of 3 items')).toBeTruthy();
-    expect(screen.getByText('33%')).toBeTruthy();
+    expect(screen.getByText(shown)).toBeTruthy();
+    expect(screen.getByText(percent)).toBeTruthy();
     await press('End Shopping Early');
-    expect(screen.getByText('You still have 2 items left. End anyway?')).toBeTruthy();
+    expect(screen.getByText(`You still have ${left} items left. End anyway?`)).toBeTruthy();
   });
 
   // The header and dialog of a list with no items belong to fix-empty-list-done.
